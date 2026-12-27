@@ -14,3 +14,10 @@ Append only. One dated line per decision and per finished phase.
 - 2026-12-27 **The operator reviews the first weeks.** For the first few weeks the operator reviews each script and its audio before publishing, and distribution is held. How distribution will work is still to be researched before it opens (operator).
 - 2026-12-27 **Bootstrap approved.** The operator said go to the agentic-sdlc setup plan: git init, bootstrap with `/dogfood` and the trace, a private GitHub repository, no push (operator).
 - 2026-12-27 **Phase 1 gaps covered.** Four more workers (survey/survey-E to -H), sources S-82–S-241; research.md §2.7, §1, §5, §6 updated. Still unreachable: Reddit, EUR-Lex (mirrors used), S-2. Red flag: injected instructions reported on S-192, not followed.
+- 2026-12-27 **The operator is the editor.** The operator reviews every script and its audio daily until confident in the process, and is the named human holding editorial responsibility (operator). This is the basis for the Art. 50(4) human-review exemption while it lasts (research.md §2.7.2).
+- 2026-12-27 **Find a better open-source voice.** Kokoro-82M is not settled; research a better open-source model that meets every requirement (operator).
+- 2026-12-27 **UK and EU law on named people.** The operator is based in the UK. Stories are expected to name mainly researchers and developers; UK and EU law on named people is followed either way (operator).
+- 2026-12-27 **RunPod excluded.** Stop checking RunPod; no more research or fetches of its pages (operator), after the red flag on S-192.
+- 2026-12-27 **Marking idea to check.** The operator proposes marking AI text with a Claude watermark; whether one exists and whether text marking covers audio is being researched (operator).
+- 2026-12-27 **First trusted source: TLDR AI.** The pipeline starts from the TLDR AI newsletter (sample in sources/S-242); how the agent receives it daily is being researched (operator).
+- 2026-12-27 **Reddit, EUR-Lex and the Commission PDFs retried.** The operator asked why Reddit is blocked and how to test it, a deeper EUR-Lex search, and another try at the Commission's Art. 50 PDFs (operator).

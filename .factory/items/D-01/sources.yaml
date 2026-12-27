@@ -2266,3 +2266,12 @@
   claim: >-
     Backlog pointless for news shows
   report: survey/survey-H-verifier-review-distribution.md
+- id: S-242
+  url: null
+  local: sources/S-242-tldr-ai-sample.md
+  title: "TLDR AI newsletter, issue of 2026-12-25 (operator sample)"
+  kind: operator
+  read: 2026-12-27
+  status: "full"
+  claim: >-
+    The first trusted source: about 15 one-paragraph items in six sections (headlines, deep dives, engineering, miscellaneous, quick links), each a pointer to an original article. The pasted plain text carries no article URLs, so the pipeline needs the HTML email or the web issue to reach the originals.

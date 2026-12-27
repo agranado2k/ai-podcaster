@@ -666,3 +666,1603 @@
   claim: >-
     PDF to dialogue MP3 with structured LLM output plus MeloTTS/Bark; no limitations documented. README only.
   report: survey/survey-D-prior-art.md
+- id: S-82
+  url: https://news.ycombinator.com/item?id=34990229
+  title: "HackerFM – AI Generated HN Podcast (HN, 2023-03-02)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full thread via summarizer"
+  claim: >-
+    Voices praised; banter, slowness, factual errors and "git hoob" criticized
+  report: survey/survey-E-forums.md
+- id: S-83
+  url: https://news.ycombinator.com/item?id=39642855
+  title: "Show HN: Simply News (HN, 2024-03-08)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full (6 comments)"
+  claim: >-
+    Natural audio; auditability and bias claims challenged
+  report: survey/survey-E-forums.md
+- id: S-84
+  url: https://news.ycombinator.com/item?id=41234550
+  title: "Show HN: Digest.fm (HN, 2024-08-13)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    Auto-publishes to Spotify, Apple and YouTube; little engagement
+  report: survey/survey-E-forums.md
+- id: S-85
+  url: https://news.ycombinator.com/item?id=37900775
+  title: "GPT daily 5-minute AI news podcast (HN, 2023-10-16)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    Positive comments, no lessons; possible astroturf [inference]
+  report: survey/survey-E-forums.md
+- id: S-86
+  url: https://discuss.huggingface.co/t/i-used-gpt-to-build-a-daily-5-minute-ai-news-podcast-for-me/58690
+  title: "Same project (HF Forums, 2023-10-16)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    Same; replies within minutes, similar usernames
+  report: survey/survey-E-forums.md
+- id: S-87
+  url: https://news.ycombinator.com/item?id=36097357
+  title: "Is anybody listening to AI generated podcasts (HN, 2023-05-27)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    Maker unsure anyone listens beyond the novelty
+  report: survey/survey-E-forums.md
+- id: S-88
+  url: https://news.ycombinator.com/item?id=36317084
+  title: "HN Recap opens up its numbers (HN, 2023-06-13)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full; linked article 404"
+  claim: >-
+    Use OP3; Spotify data is a black box
+  report: survey/survey-E-forums.md
+- id: S-89
+  url: https://news.ycombinator.com/item?id=44595898
+  title: "15,000+ AI-generated fake podcasts (HN, 2025-07-17)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    Listen Notes flags AI podcasts as spam
+  report: survey/survey-E-forums.md
+- id: S-90
+  url: https://news.ycombinator.com/item?id=46276851
+  title: "Podcast industry under siege as AI bots flood airways (HN, 2025-12-15)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    Castro de-indexed Inception Point; AI shows lack personality
+  report: survey/survey-E-forums.md
+- id: S-91
+  url: https://news.ycombinator.com/item?id=48997941
+  title: "Show HN: Orate (Kokoro on-device) (HN, ~2026-07-21)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    Kokoro "mostly-natural"; Chatterbox more expressive
+  report: survey/survey-E-forums.md
+- id: S-92
+  url: https://hn.algolia.com/api/v1/search?query=AI%20generated%20podcast&tags=story
+  title: "Algolia listing (HN Algolia, Query 2026-12-27)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "40 of 197 hits"
+  claim: >-
+    Inventory of AI podcast posts, 2021–2026
+  report: survey/survey-E-forums.md
+- id: S-93
+  url: https://hn.algolia.com/api/v1/search_by_date?query=AI%20podcast%20news%20daily&tags=story
+  title: "Algolia listing (HN Algolia, Query 2026-12-27)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "First 100k characters"
+  claim: >-
+    Many daily AI news Show HNs with low engagement
+  report: survey/survey-E-forums.md
+- id: S-94
+  url: https://github.com/hexgrad/kokoro/issues/367
+  title: "Truncation warning muted (GitHub, 2026-08-30)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    Silent truncation above 510 phonemes
+  report: survey/survey-E-forums.md
+- id: S-95
+  url: https://github.com/hexgrad/kokoro/issues/249
+  title: "Voice fading at end of long sentences (GitHub, 2025-08-07 / 2026-10-04)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    Tail fade near the phoneme limit; ~400-phoneme chunking fixes it
+  report: survey/survey-E-forums.md
+- id: S-96
+  url: https://github.com/hexgrad/kokoro/issues/228
+  title: "Titles and short lines sound weird (GitHub, 2025-06-30)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    Short-line prosody artifacts, no generic fix
+  report: survey/survey-E-forums.md
+- id: S-97
+  url: https://github.com/hexgrad/kokoro/issues?q=is%3Aissue+long
+  title: "Kokoro issue search (GitHub, Query 2026-12-27)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Page 1 of 2"
+  claim: >-
+    Inventory of long-text and pronunciation issues
+  report: survey/survey-E-forums.md
+- id: S-98
+  url: https://github.com/souzatharsis/podcastfy/issues/202
+  title: "Duplicate content on long form (GitHub, 2024-11-30)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    Chunked generation repeats content
+  report: survey/survey-E-forums.md
+- id: S-99
+  url: https://github.com/souzatharsis/podcastfy/issues/218
+  title: "Narrator saying \"person 1 greater than\" (GitHub, 2024-12-28)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    Speaker tags read aloud
+  report: survey/survey-E-forums.md
+- id: S-100
+  url: https://issues.ecosyste.ms/hosts/GitHub/repositories/souzatharsis%2Fpodcastfy/issues
+  title: "podcastfy issue mirror (ecosyste.ms, Relative dates)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Page 1"
+  claim: >-
+    Empty audio, quota, markup-reading issues
+  report: survey/survey-E-forums.md
+- id: S-101
+  url: https://github.com/alex0ptr/aigude
+  title: "AI Gude README (GitHub, 2025–2026)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full README"
+  claim: >-
+    RSS → Firecrawl → Gemini script and TTS → ffmpeg; per-page crawl cost
+  report: survey/survey-E-forums.md
+- id: S-102
+  url: https://dev.to/portia-ai/how-i-built-an-ai-agent-that-turns-daily-ai-news-into-a-commute-sized-podcast-44pg
+  title: "Portia daily AI news podcast (dev.to, 2025-08-01)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    Podcastfy-based; no lessons on errors
+  report: survey/survey-E-forums.md
+- id: S-103
+  url: https://dev.to/qua_lekuch_8b2a126c50c656/when-ai-hosts-hallucinate-failure-modes-weve-seen-and-how-three-tier-review-catches-them-ndp
+  title: "When AI hosts hallucinate (dev.to (vendor), 2026-06-08)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    Phonetic, prosodic and factual failure taxonomy; three-tier review
+  report: survey/survey-E-forums.md
+- id: S-104
+  url: https://hackernoon.com/how-i-built-an-automated-ai-podcast-generator-for-pound003-per-episode
+  title: "£0.03 per episode AI podcast (HackerNoon, 2026-12-01)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    Claude + Kokoro + ffmpeg; no stage directions
+  report: survey/survey-E-forums.md
+- id: S-105
+  url: https://flaviocopes.com/private-podcast.md
+  title: "Private AI morning podcast (Blog, 2026-12-10)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    Filter inputs; −16 LUFS; idempotent runs; spend cap
+  report: survey/survey-E-forums.md
+- id: S-106
+  url: https://www.yahoo.com/news/articles/iterate-why-washington-post-launched-020042644.html
+  title: "Why WaPo launched an error-ridden AI product (Semafor/Yahoo, 2025-12-15)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    68–84% of scripts failed; fabricated quotes shipped
+  report: survey/survey-E-forums.md
+- id: S-107
+  url: https://indicator.media/p/this-ai-generated-podcast-network-publishes-11-000-episodes-a-day-it-s-also-ripping-off-media-outlet
+  title: "AI podcast network ripping off outlets (Indicator, 2026-02-25)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Partial (paywall)"
+  claim: >-
+    News re-voiced minutes after publication; called plagiarism
+  report: survey/survey-E-forums.md
+- id: S-108
+  url: https://podnews.net/update/ai-slop-overtakes-humans
+  title: "More new AI podcasts than human ones (Podnews, 2026-04-15)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    45.7% of new feeds AI; `/recent/problematic` "low-effort AI"
+  report: survey/survey-E-forums.md
+- id: S-109
+  url: https://podnews.net/directory/company/podcast-index
+  title: "Podcast Index directory items (Podnews, Dec 3 (year not shown))"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    Overcast blocks feeds the Index lists as AI
+  report: survey/survey-E-forums.md
+- id: S-110
+  url: https://podnews.net/update/ai-disclosures
+  title: "AI disclosure site (Podnews, 2026-03-09)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    Disclosure based on substance, not tools
+  report: survey/survey-E-forums.md
+- id: S-111
+  url: https://podnews.net/update/ai-slop
+  title: "AI slop (Podnews, 2025-09-10)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    $1 per episode; profit at 20 listeners; no disclosure
+  report: survey/survey-E-forums.md
+- id: S-112
+  url: https://podnews.net/update/inception-point-pr-stunt
+  title: "Inception Point PR stunt (Podnews, 2026-09-29)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    About 300 shows left; stopped monetizing
+  report: survey/survey-E-forums.md
+- id: S-113
+  url: https://extra.podnews.net/2105583/episodes/15465580
+  title: "Startup Daily / Quickie (Podnews Extra, 2024-07-26)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Episode notes"
+  claim: >-
+    Automated show grew; pivoted to an app
+  report: survey/survey-E-forums.md
+- id: S-114
+  url: https://podnews.net/podcast/iafw8
+  title: "Hacker News Recap (Podnews, Undated)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    4.4 from 49 ratings; AI disclosed
+  report: survey/survey-E-forums.md
+- id: S-115
+  url: https://www.tubefilter.com/2026/07/13/youtube-inauthentic-content-monetization-policy-update/
+  title: "YouTube inauthentic content update (Tubefilter, 2026-07-13)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    Templated or repetitive AI content demonetized
+  report: survey/survey-E-forums.md
+- id: S-116
+  url: https://newsroom.spotify.com/2026-05-19/podcast-verification-trust-creators-listeners/
+  title: "Podcast verification (Spotify, 2026-05-19)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    Impersonation removed; verified badge; no AI disclosure rule
+  report: survey/survey-E-forums.md
+- id: S-117
+  url: https://pacific-content.com/ai-failures-in-podcasting-working-out-the-weak-points/
+  title: "AI failures in podcasting (Pacific Content, 2025-08-20)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    Invented facts and URLs; fact-check against primary sources
+  report: survey/survey-E-forums.md
+- id: S-118
+  url: https://futurism.com/artificial-intelligence/ai-podcast-glitches
+  title: "AI podcast glitches (Futurism, 2025-10-21)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    Garbled loops and monotone delivery in Quiet Please shows
+  report: survey/survey-E-forums.md
+- id: S-119
+  url: https://www.producthunt.com/products/the-automated-daily/launches
+  title: "The Automated Daily (Product Hunt, 2023-11-02)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    2 upvotes, no comments
+  report: survey/survey-E-forums.md
+- id: S-120
+  url: https://help.rss.com/en/support/solutions/articles/44002518955-ai-generated-content-in-podcasting
+  title: "AI content in podcasting (RSS.com help, \"Oct 20\" (year not shown))"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    Flag AI content when AI does the creative work
+  report: survey/survey-E-forums.md
+- id: S-121
+  url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50
+  title: "Article 50 (European Commission AI Act Service Desk (official mirror), consolidated incl. Omnibus)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "50(2), (4), (5) verbatim"
+  claim: >-
+    Text of the marking and disclosure duties and the human-review exemption
+  report: survey/survey-F-eu-texts.md
+- id: S-122
+  url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-3
+  title: "Article 3 (EC Service Desk, consolidated)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Requested definitions verbatim"
+  claim: >-
+    Provider, deployer, putting into service ("for own use"), deep fake
+  report: survey/survey-F-eu-texts.md
+- id: S-123
+  url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-2
+  title: "Article 2 (EC Service Desk, consolidated)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "2(1)(a–c), 2(10), 2(12) verbatim"
+  claim: >-
+    Personal-use and open-source exceptions; Art. 50 not exempt for open source
+  report: survey/survey-F-eu-texts.md
+- id: S-124
+  url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113
+  title: "Article 113 (EC Service Desk, consolidated)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    Applies 2 Aug 2026; Omnibus-amended dates
+  report: survey/survey-F-eu-texts.md
+- id: S-125
+  url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-111
+  title: "Article 111 (EC Service Desk, consolidated)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "111(2), (4)"
+  claim: >-
+    New Art. 50(2) grace period to 2 Dec 2026 for pre-2 Aug 2026 systems
+  report: survey/survey-F-eu-texts.md
+- id: S-126
+  url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-133
+  title: "Recital 133 (EC Service Desk, —)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    Marking techniques; model-level marking helps downstream providers
+  report: survey/survey-F-eu-texts.md
+- id: S-127
+  url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-134
+  title: "Recital 134 (EC Service Desk, —)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    Deepfake labelling and the public-interest text rule
+  report: survey/survey-F-eu-texts.md
+- id: S-128
+  url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-132
+  title: "Recital 132 (EC Service Desk, —)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    Interaction and biometric notices
+  report: survey/survey-F-eu-texts.md
+- id: S-129
+  url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-53
+  title: "Article 53 (EC Service Desk, —)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "53(1)(c)"
+  claim: >-
+    Copyright and TDM-opt-out policy for GPAI model providers
+  report: survey/survey-F-eu-texts.md
+- id: S-130
+  url: https://artificialintelligenceact.eu/article/50/
+  title: "Article 50 (Future of Life Institute site (mirror), —)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Summary only (no verbatim)"
+  claim: >-
+    Paraphrase of 50(1), (3), (6), (7)
+  report: survey/survey-F-eu-texts.md
+- id: S-131
+  url: https://artificialintelligenceact.eu/article/3/
+  title: "Article 3 (FLI mirror, —)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Summary"
+  claim: >-
+    Corroborates definitions
+  report: survey/survey-F-eu-texts.md
+- id: S-132
+  url: https://artificialintelligenceact.eu/ai-act-explorer/digital-omnibus/
+  title: "Digital Omnibus on AI (FLI, 2026)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "First 100k characters of 187k"
+  claim: >-
+    Reg. 2026/1744 in force 27 Jul 2026; Art. 111 transition
+  report: survey/survey-F-eu-texts.md
+- id: S-133
+  url: https://www.cuatrecasas.com/en/global/intellectual-property/art/digital-omnibus-ai-has-been-published
+  title: "Digital Omnibus on AI has been published (Cuatrecasas, 2026)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    Reg. 2026/1744, OJ 24 Jul 2026; Art. 50(2) transition to 2 Dec 2026
+  report: survey/survey-F-eu-texts.md
+- id: S-134
+  url: https://digital-strategy.ec.europa.eu/en/policies/code-practice-ai-generated-content
+  title: "Code of Practice on Transparency of AI-generated Content (European Commission, updated 2026)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full page"
+  claim: >-
+    Timeline; structure; voluntary Code, binding obligations; links
+  report: survey/survey-F-eu-texts.md
+- id: S-135
+  url: https://digital-strategy.ec.europa.eu/en/policies/guidelines-transparency-ai-generated-content
+  title: "Guidelines on Transparency of AI-generated Content (European Commission, updated 1 Dec 2026)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full page"
+  claim: >-
+    Not adhering to the Code means demonstrating compliance yourself
+  report: survey/survey-F-eu-texts.md
+- id: S-136
+  url: https://digital-strategy.ec.europa.eu/en/library/guidelines-transparency-obligations-providers-and-deployers-ai-systems
+  title: "Guidelines on transparency obligations… (European Commission, 20 Jul 2026, updated 5 Nov 2026)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Landing page"
+  claim: >-
+    "The Commission adopted these guidelines"
+  report: survey/survey-F-eu-texts.md
+- id: S-137
+  url: https://digital-strategy.ec.europa.eu/en/library/draft-guidelines-implementation-transparency-obligations-certain-ai-systems-under-article-50-ai-act
+  title: "Draft guidelines (European Commission, 8 May 2026)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Landing page"
+  claim: >-
+    Draft published; consultation until 3 June
+  report: survey/survey-F-eu-texts.md
+- id: S-138
+  url: https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act
+  title: "Q&A on Art. 50 (European Commission, 2026)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    Human-reviewed text need not be labelled; audible labels; first exposure
+  report: survey/survey-F-eu-texts.md
+- id: S-139
+  url: https://docs.modulos.ai/frameworks/eu-ai-act/commission-guidance/transparency
+  title: "Commission Guidance on Art. 50 (Modulos (secondary), late 2026)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    Guidelines paras 11, 15, 23–24, 27, 74, 131–138, 117 quoted
+  report: survey/survey-F-eu-texts.md
+- id: S-140
+  url: https://ishighriskai.com/articles/article-50-guidelines-final
+  title: "Art. 50 Guidelines: Final vs May Draft (ishighriskai (secondary), 2026)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    Paras 92, 113–114, 134–138, 153–154; summaries need marking
+  report: survey/survey-F-eu-texts.md
+- id: S-141
+  url: https://ai-resources.eu/soft-law/transparency-guidelines-art-50/
+  title: "Article 50 Guidelines (AI Resources (secondary), 2026)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    C(2026) 5054 of 20 Jul 2026; open source still in scope; retroactivity
+  report: survey/survey-F-eu-texts.md
+- id: S-142
+  url: https://complexdiscovery.com/an-ai-agent-can-write-the-story-but-eu-law-asks-whether-a-human-reviewed-it/
+  title: "An AI agent can write the story… (ComplexDiscovery, 2026)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    AI-reviewing-AI does not count; cursory sign-off fails; Redazione Zero example
+  report: survey/survey-F-eu-texts.md
+- id: S-143
+  url: https://www.jonesday.com/en/insights/2026/06/european-commission-publishes-final-code-of-practice-on-marking-and-labelling-aigenerated-content
+  title: "Commission Publishes Final Code… (Jones Day, Jun 2026)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    Multi-layer marking; audio disclaimers as an alternative
+  report: survey/survey-F-eu-texts.md
+- id: S-144
+  url: https://www.dlapiper.com/en/insights/publications/2026/07/what-the-eus-new-code-of-practice-means
+  title: "What the EU's new Code of Practice means… (DLA Piper, Jul 2026)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    Two layers (signed metadata + watermark); spoken disclaimer at the start for audio
+  report: survey/survey-F-eu-texts.md
+- id: S-145
+  url: https://conventuslaw.com/report/taking-the-eu-ai-act-to-practice-how-wrapping-a-third-party-model-can-trigger-the-output-marking-and-detection-obligation/
+  title: "How Wrapping a Third-Party Model Can Trigger… (Bird & Bird via Conventus Law, 3 Aug 2026)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    API use is not the dividing line; own use can trigger provider status
+  report: survey/survey-F-eu-texts.md
+- id: S-146
+  url: https://lawcel.com/blog/ai-act-article-50-transparency-august-2026
+  title: "Article 50 applies on 2 August 2026… (Lawcel, 30 Jul 2026, updated 27 Aug 2026)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    Downstream shipper is the provider; reliance on the vendor without transfer
+  report: survey/survey-F-eu-texts.md
+- id: S-147
+  url: https://www.regulation-ai.eu/en/academy/ai-act-gpai/module-6/
+  title: "Module 6: Building Downstream (Regulation AI, updated 7 Dec 2026)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    Building on a third-party model makes you the provider (Art. 3(3))
+  report: survey/survey-F-eu-texts.md
+- id: S-148
+  url: https://www.legislation.gov.uk/eudr/2019/790/article/4
+  title: "DSM Directive Art. 4 (legislation.gov.uk (UK mirror), 2019 text)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    TDM exception, opt-out
+  report: survey/survey-F-eu-texts.md
+- id: S-149
+  url: https://www.legislation.gov.uk/eudr/2019/790/article/15
+  title: "DSM Directive Art. 15 (legislation.gov.uk, 2019 text)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    Press publishers' right; exclusions; 2-year term
+  report: survey/survey-F-eu-texts.md
+- id: S-150
+  url: https://www.legislation.gov.uk/eudr/2019/790/article/2
+  title: "DSM Directive Art. 2 (legislation.gov.uk, 2019 text)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Points 2 and 4"
+  claim: >-
+    TDM and press-publication definitions
+  report: survey/survey-F-eu-texts.md
+- id: S-151
+  url: https://www.legislation.gov.uk/eudr/2019/790/article/3
+  title: "DSM Directive Art. 3 (legislation.gov.uk, 2019 text)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "3(1)"
+  claim: >-
+    Research-only TDM exception
+  report: survey/survey-F-eu-texts.md
+- id: S-152
+  url: https://blogs.law.ox.ac.uk/oblb/blog-post/2026/11/first-ai-opinion-and-bargaining-position-it-assumes-company-v-google-c-25025
+  title: "The first AI opinion… (C-250/25) (Oxford Business Law Blog (T. Schrepel), 26 Nov 2026)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    AG: chatbot output infringes where expression is recognisable enough to replace the original
+  report: survey/survey-F-eu-texts.md
+- id: S-153
+  url: https://ceadigilaw.org/en/blog/like-company-advocate-general-ai-chatbots-press/
+  title: "Like Company: AG on AI chatbots and press (CEA Digital Law, Nov 2026)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    Art. 15 protects expression, not facts
+  report: survey/survey-F-eu-texts.md
+- id: S-154
+  url: https://cms.law/en/deu/legal-updates/gema-vs.-openai-munich-regional-court-i-issues-landmark-copyright-decision
+  title: "GEMA vs. OpenAI (CMS, 19 Nov 2025)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    TDM does not cover memorisation or regurgitation; user risk if publishing unchecked
+  report: survey/survey-F-eu-texts.md
+- id: S-155
+  url: https://legalblogs.wolterskluwer.com/copyright-blog/laion-round-2-machine-readable-but-still-not-actionable-the-lack-of-progress-on-tdm-opt-outs-part-1/
+  title: "LAION Round 2 (Kluwer Copyright Blog (P. Keller), 17 Dec 2025)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    OLG Hamburg: machine-readable means machine-interpretable for blocking TDM
+  report: survey/survey-F-eu-texts.md
+- id: S-156
+  url: https://gdpr-info.eu/art-85-gdpr/
+  title: "Art. 85 GDPR (gdpr-info.eu (Intersoft), n/a)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full article text (fragments)"
+  claim: >-
+    States must legislate journalism exemptions from Ch. II–VII and IX.
+  report: survey/survey-G-gdpr-dsa.md
+- id: S-157
+  url: https://gdpr-info.eu/recitals/no-153/
+  title: "Recital 153 (gdpr-info.eu, n/a)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Key sentences"
+  claim: >-
+    Journalism read broadly; news archives covered.
+  report: survey/survey-G-gdpr-dsa.md
+- id: S-158
+  url: https://gdpr-info.eu/art-6-gdpr/
+  title: "Art. 6 (gdpr-info.eu, n/a)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "6(1)(f) only"
+  claim: >-
+    Legitimate-interest basis wording.
+  report: survey/survey-G-gdpr-dsa.md
+- id: S-159
+  url: https://gdpr-info.eu/art-5-gdpr/
+  title: "Art. 5 (gdpr-info.eu, n/a)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "5(1)(d) only"
+  claim: >-
+    Accuracy principle; rectify without delay.
+  report: survey/survey-G-gdpr-dsa.md
+- id: S-160
+  url: https://gdpr-info.eu/art-16-gdpr/
+  title: "Art. 16 (gdpr-info.eu, n/a)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    Right to rectification and supplementary statement.
+  report: survey/survey-G-gdpr-dsa.md
+- id: S-161
+  url: https://gdpr-info.eu/art-17-gdpr/
+  title: "Art. 17 (gdpr-info.eu, n/a)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "17(1), (1)(c), (2), (3)(a)"
+  claim: >-
+    Erasure; notify other controllers; free-expression exemption.
+  report: survey/survey-G-gdpr-dsa.md
+- id: S-162
+  url: https://gdpr-info.eu/art-22-gdpr/
+  title: "Art. 22 (gdpr-info.eu, n/a)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "22(1) fragment"
+  claim: >-
+    Automated-decision right (opening words).
+  report: survey/survey-G-gdpr-dsa.md
+- id: S-163
+  url: https://gdpr-info.eu/art-9-gdpr/
+  title: "Art. 9 (gdpr-info.eu, n/a)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "9(1), 9(2)(e), (g)"
+  claim: >-
+    Special-category prohibition and exceptions.
+  report: survey/survey-G-gdpr-dsa.md
+- id: S-164
+  url: https://gdpr-info.eu/art-10-gdpr/
+  title: "Art. 10 (gdpr-info.eu, n/a)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Excerpts and paraphrase"
+  claim: >-
+    Criminal data only under official authority or by law.
+  report: survey/survey-G-gdpr-dsa.md
+- id: S-165
+  url: https://verfassungsblog.de/the-gdprs-journalistic-exemption-and-its-side-effects/
+  title: "The GDPR's journalistic exemption and its side effects (Verfassungsblog (N. Bitiukova), 16 Jun 2023)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Summary of full article"
+  claim: >-
+    Fragmented national regimes; functional CJEU test; Austrian ruling 2023.
+  report: survey/survey-G-gdpr-dsa.md
+- id: S-166
+  url: https://bookdown.org/fede_caruso/bookdown/annex-ii.html
+  title: "Data protection in journalism, Annex II (bookdown (based on Bird & Bird), Reviewed 2018–2019)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Country entries (comparison table was an image, unread)"
+  claim: >-
+    Per-country Art. 85 implementations (DE, FR, IE, NL, ES).
+  report: survey/survey-G-gdpr-dsa.md
+- id: S-167
+  url: https://lxgesetze.de/mstv/23
+  title: "MStV §23 (LX Gesetze (unofficial), Amended 14 Mar 2025)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full section summary and quotes"
+  claim: >-
+    German media privilege limited to broadcasters and press; correction/counter-statement rights.
+  report: survey/survey-G-gdpr-dsa.md
+- id: S-168
+  url: https://www.cipil.law.cam.ac.uk/projectseuropean-data-protection-laws-and-freedom-expression/portugal
+  title: "Data Protection Laws and FoE: Portugal (Univ. of Cambridge CIPIL, Undated (access date 2021))"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full page"
+  claim: >-
+    Lei 58/2019 Art. 24; no exemption from legal basis or sensitive data.
+  report: survey/survey-G-gdpr-dsa.md
+- id: S-169
+  url: https://www.donneespersonnelles.fr/article-85-rgpd
+  title: "Article 85 RGPD : liberté d'expression et journalisme (donneespersonnelles.fr (T. Devergranne), Updated 27 Sep 2026)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full page"
+  claim: >-
+    French Art. 80 targets professional journalism within deontology.
+  report: survey/survey-G-gdpr-dsa.md
+- id: S-170
+  url: https://revisedacts.lawreform.ie/eli/2018/act/7/section/43/revised/en/html
+  title: "DPA 2018 s.43 (revised) (Law Reform Commission (IE), Revised to 2026)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "s.43(1), (2), (5) fragments"
+  claim: >-
+    Irish exemption is broad, excludes Art. 5(1)(f).
+  report: survey/survey-G-gdpr-dsa.md
+- id: S-171
+  url: https://dataprotection.ie/en/dpc-guidance/decisions/inquiry-concerning-mediahuis-ireland-group-limited
+  title: "Inquiry concerning Mediahuis Ireland (Irish DPC, 7 Jun 2024)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full summary"
+  claim: >-
+    DPC applied s.43; public-interest and public/private tests.
+  report: survey/survey-G-gdpr-dsa.md
+- id: S-172
+  url: https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673
+  title: "Ley Orgánica 3/2018 (BOE (official), Consolidated)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Arts. 85, 93, 94 only (1st and 3rd chunks)"
+  claim: >-
+    Spanish rectification and right-to-be-forgotten provisions.
+  report: survey/survey-G-gdpr-dsa.md
+- id: S-173
+  url: https://fra.europa.eu/en/caselaw-reference/cjeu-case-c-34517-judgment
+  title: "CJEU C-345/17 Buivids (EU FRA, 14 Feb 2019 judgment)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Operative part only"
+  claim: >-
+    Publication can be journalistic if its sole object is public disclosure.
+  report: survey/survey-G-gdpr-dsa.md
+- id: S-174
+  url: https://www.pinsentmasons.com/out-law/news/ecj-defines-relationship-between-data-protection-and-press-freedom
+  title: "ECJ defines relationship… (Pinsent Masons Out-Law, 17 Dec 2008)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    Satamedia: any medium, non-media, for-profit can be journalism.
+  report: survey/survey-G-gdpr-dsa.md
+- id: S-175
+  url: https://noyb.eu/node/1532
+  title: "AI hallucinations: ChatGPT created a fake child murderer (noyb, 20 Mar 2025)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    Art. 5(1)(d) complaint; disclaimers no cure.
+  report: survey/survey-G-gdpr-dsa.md
+- id: S-176
+  url: https://nope.net/incidents/2025-holmen-norway-gdpr
+  title: "Holmen GDPR incident (nope.net tracker, Reviewed 1 Nov 2026)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    No decision reported by 1 Nov 2026.
+  report: survey/survey-G-gdpr-dsa.md
+- id: S-177
+  url: https://www.eu-digital-services-act.com/Digital_Services_Act_Article_3.html
+  title: "DSA Art. 3 (eu-digital-services-act.com (unofficial mirror), n/a)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "(g), (h), (i), (k)"
+  claim: >-
+    Intermediary, platform and dissemination definitions.
+  report: survey/survey-G-gdpr-dsa.md
+- id: S-178
+  url: https://www.eu-digital-services-act.com/Digital_Services_Act_Article_6.html
+  title: "DSA Art. 6 (same, n/a)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "6(1), 6(2)"
+  claim: >-
+    Hosting shield lost on knowledge unless expeditious removal.
+  report: survey/survey-G-gdpr-dsa.md
+- id: S-179
+  url: https://www.eu-digital-services-act.com/Digital_Services_Act_Article_16.html
+  title: "DSA Art. 16 (same, n/a)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "16(1)–(3), (6)"
+  claim: >-
+    Notice-and-action elements; notice gives knowledge.
+  report: survey/survey-G-gdpr-dsa.md
+- id: S-180
+  url: https://www.eu-digital-services-act.com/Digital_Services_Act_Article_17.html
+  title: "DSA Art. 17 (same, n/a)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "17(1), (3)"
+  claim: >-
+    Statement of reasons to affected uploader.
+  report: survey/survey-G-gdpr-dsa.md
+- id: S-181
+  url: https://www.eu-digital-services-act.com/Digital_Services_Act_Article_22.html
+  title: "DSA Art. 22 (same, n/a)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "22(1)"
+  claim: >-
+    Trusted flaggers prioritised.
+  report: survey/survey-G-gdpr-dsa.md
+- id: S-182
+  url: https://www.eu-digital-services-act.com/Digital_Services_Act_Article_23.html
+  title: "DSA Art. 23 (same, n/a)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "23(1), (2)"
+  claim: >-
+    Suspension for frequent manifestly illegal content.
+  report: survey/survey-G-gdpr-dsa.md
+- id: S-183
+  url: https://digital-strategy.ec.europa.eu/en/policies/list-designated-vlops-and-vloses
+  title: "Designated VLOPs and VLOSEs (European Commission, Updated 17 Dec 2026)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full list"
+  claim: >-
+    YouTube is a VLOP; Spotify not listed.
+  report: survey/survey-G-gdpr-dsa.md
+- id: S-184
+  url: https://reason.com/volokh/2025/05/20/openai-wins-libel-lawsuit-brought-by-gun-rights-activist-over-hallucinated-embezzlement-claims/
+  title: "OpenAI Wins Libel Lawsuit… (Reason / Volokh Conspiracy, 20 May 2025)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Order excerpts"
+  claim: >-
+    Walters: reasonable reader, disclaimers, no negligence, no damages.
+  report: survey/survey-G-gdpr-dsa.md
+- id: S-185
+  url: https://www.clearygottlieb.com/news-and-insights/publication-listing/georgia-court-dismisses-defamation-lawsuit-against-openai-over-chatgpt-output
+  title: "Georgia Court Dismisses Defamation Lawsuit… (Cleary Gottlieb, 27 May 2025)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Excerpt only"
+  claim: >-
+    Summary judgment for OpenAI.
+  report: survey/survey-G-gdpr-dsa.md
+- id: S-186
+  url: https://inforrm.org/2026/07/24/ai-one-year-on-what-walters-v-openai-tells-us-about-ai-hallucinations-and-defamation-liability-nataly-tedone/
+  title: "AI one year on: Walters v OpenAI (Inforrm (N. Tedone), 24 Jul 2026)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    Walters limits; publisher question open; UK serious-harm angle.
+  report: survey/survey-G-gdpr-dsa.md
+- id: S-187
+  url: https://www.quinnemanuel.com/the-firm/publications/client-alert-defamation-in-the-ai-era/
+  title: "Client Alert: Defamation in the AI Era (Quinn Emanuel, 20 Feb 2026)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    Case roundup and mitigation recommendations.
+  report: survey/survey-G-gdpr-dsa.md
+- id: S-188
+  url: https://www.echr.coe.int/w/grand-chamber-judgment-concerning-belgium
+  title: "Hurbain v. Belgium GC (ECtHR, 4 Jul 2023)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Short page"
+  claim: >-
+    Archive anonymisation order did not violate Art. 10.
+  report: survey/survey-G-gdpr-dsa.md
+- id: S-189
+  url: https://inforrm.org/2023/07/26/case-law-strasbourg-hurbain-v-belgium-grand-chamber-upholds-decision-that-order-anonymising-newspaper-archive-did-not-violate-article-10-hugh-tomlinson-kc/
+  title: "Hurbain v Belgium… (Inforrm (H. Tomlinson KC), 26 Jul 2023)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Criteria section"
+  claim: >-
+    Seven criteria for altering online archives.
+  report: survey/survey-G-gdpr-dsa.md
+- id: S-190
+  url: https://replicate.com/pricing
+  title: "Pricing (Replicate, Undated; read 2026-12-27)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Hardware table"
+  claim: >-
+    CPU $0.0001/s, T4 $0.000225/s.
+  report: survey/survey-G-gdpr-dsa.md
+- id: S-191
+  url: https://www.runpod.io/pricing
+  title: "Pricing (RunPod, Undated; read 2026-12-27)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Partial (pods and serverless headline)"
+  claim: >-
+    A5000 pod $0.27/h; 16 GB serverless $0.58/h.
+  report: survey/survey-G-gdpr-dsa.md
+- id: S-192
+  url: https://docs.runpod.io/serverless/pricing
+  title: "Serverless pricing (RunPod docs, Undated)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    Per-second billing, cold start and idle billed.
+  report: survey/survey-G-gdpr-dsa.md
+- id: S-193
+  url: https://developers.openai.com/api/docs/pricing
+  title: "API Pricing (OpenAI, ≥2026-07-30)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    gpt-6.x IDs and prices
+  report: survey/survey-H-verifier-review-distribution.md
+- id: S-194
+  url: https://developers.openai.com/api/docs/models
+  title: "Models (OpenAI, n.d.)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    1.05M context, 128K output; Astra recommended
+  report: survey/survey-H-verifier-review-distribution.md
+- id: S-195
+  url: https://developers.openai.com/api/docs/guides/structured-outputs
+  title: "Structured Outputs (OpenAI, n.d.)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Partial (100k/156k)"
+  claim: >-
+    Strict JSON schema, refusals excepted
+  report: survey/survey-H-verifier-review-distribution.md
+- id: S-196
+  url: https://openai.com/api/pricing/
+  title: "Pricing (OpenAI, 2026)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    Now shows seats only
+  report: survey/survey-H-verifier-review-distribution.md
+- id: S-197
+  url: https://aistudio.google.com/docs/pricing
+  title: "Gemini API pricing (Google, n.d.)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Partial (100k/124k)"
+  claim: >-
+    Gemini 4 prices; 3.8 Flash doubles 2027-01-01
+  report: survey/survey-H-verifier-review-distribution.md
+- id: S-198
+  url: https://aistudio.google.com/docs/models
+  title: "Models (Google, n.d.)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    1M context for 4-carbon, neon, helium
+  report: survey/survey-H-verifier-review-distribution.md
+- id: S-199
+  url: https://aistudio.google.com/docs/structured-output
+  title: "Structured outputs (Google, API rev 2026-05-20)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    response_format schema, subset of JSON Schema
+  report: survey/survey-H-verifier-review-distribution.md
+- id: S-200
+  url: https://docs.mistral.ai/inference/pricing
+  title: "Pricing (Mistral, n.d.)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    Large 4 $0.7/$2.1; hosted GLM and DeepSeek
+  report: survey/survey-H-verifier-review-distribution.md
+- id: S-201
+  url: https://mistral.ai/pricing
+  title: "Pricing (Mistral, 2026)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    "Mistral Large" $0.5/$1.5 (conflicts with #8)
+  report: survey/survey-H-verifier-review-distribution.md
+- id: S-202
+  url: https://docs.mistral.ai/inference/conversations/structured-output/custom
+  title: "Custom Structured Outputs (Mistral, n.d.)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    json_schema, strict
+  report: survey/survey-H-verifier-review-distribution.md
+- id: S-203
+  url: https://www.together.ai/pricing
+  title: "Pricing (Together AI, n.d.)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    Open-weight serverless prices
+  report: survey/survey-H-verifier-review-distribution.md
+- id: S-204
+  url: https://arxiv.org/abs/2404.13076
+  title: "LLM Evaluators Recognize and Favor Their Own Generations (arXiv / NeurIPS, 2024-04-15)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Abstract"
+  claim: >-
+    Self-recognition causes self-preference
+  report: survey/survey-H-verifier-review-distribution.md
+- id: S-205
+  url: https://arxiv.org/abs/2410.21819
+  title: "Self-Preference Bias in LLM-as-a-Judge (arXiv, 2024-10-29 / 2025-06-21)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Abstract"
+  claim: >-
+    Bias tied to low perplexity
+  report: survey/survey-H-verifier-review-distribution.md
+- id: S-206
+  url: https://arxiv.org/abs/2609.17857
+  title: "Who Judges Matters (arXiv, 2026-09-15)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Abstract"
+  claim: >-
+    Same-family lift 3.4–8.4 pp
+  report: survey/survey-H-verifier-review-distribution.md
+- id: S-207
+  url: https://arxiv.org/abs/2604.22891
+  title: "Quantifying and Mitigating SPB of LLM Judges (arXiv, 2026-06-02 (v4))"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Abstract"
+  claim: >-
+    Capability does not mean low bias; −31.5% with mitigation
+  report: survey/survey-H-verifier-review-distribution.md
+- id: S-208
+  url: https://arxiv.org/abs/2604.23178
+  title: "Judging the Judges (arXiv / TMLR, 2026-06-24 (v2))"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Abstract"
+  claim: >-
+    Debiased mid-tier judge beats frontier judge
+  report: survey/survey-H-verifier-review-distribution.md
+- id: S-209
+  url: https://arxiv.org/abs/2305.14251
+  title: "FActScore (arXiv / EMNLP, 2023)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Abstract"
+  claim: >-
+    Atomic facts, <2% estimator error
+  report: survey/survey-H-verifier-review-distribution.md
+- id: S-210
+  url: https://arxiv.org/abs/2403.18802
+  title: "Long-form factuality (SAFE) (arXiv / NeurIPS, 2024-11-07 (v4))"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Abstract"
+  claim: >-
+    72% human agreement, >20× cheaper
+  report: survey/survey-H-verifier-review-distribution.md
+- id: S-211
+  url: https://arxiv.org/abs/2404.10774
+  title: "MiniCheck (arXiv / EMNLP, 2024-10-01 (v2))"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Abstract"
+  claim: >-
+    GPT-4-level at 400× lower cost
+  report: survey/survey-H-verifier-review-distribution.md
+- id: S-212
+  url: https://llm-aggrefact.github.io/
+  title: "LLM-AggreFact leaderboard (UT Austin, n.d.)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    Bespoke-MiniCheck-7B 77.4, near frontier
+  report: survey/survey-H-verifier-review-distribution.md
+- id: S-213
+  url: https://arxiv.org/abs/2502.10855
+  title: "Towards Effective Extraction and Evaluation of Factual Claims (Claimify) (arXiv / ACL, 2025-06-06 (v2))"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Abstract"
+  claim: >-
+    Ambiguity-aware claim extraction
+  report: survey/survey-H-verifier-review-distribution.md
+- id: S-214
+  url: https://www.niemanlab.org/2023/08/not-a-replacement-of-journalists-in-any-way-ap-clarifies-standards-around-generative-ai/
+  title: "AP clarifies standards (Nieman Lab, 2023-08-16)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    AI output is unvetted source material
+  report: survey/survey-H-verifier-review-distribution.md
+- id: S-215
+  url: https://talkingbiznews.com/media-news/what-reuters-is-telling-its-journalists-about-using-artificial-intelligence/
+  title: "What Reuters is telling its journalists about AI (Talking Biz News, 2023-05-14)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    Verify; automation only once reliable
+  report: survey/survey-H-verifier-review-distribution.md
+- id: S-216
+  url: https://niemanlab.org/2026/07/how-three-newsrooms-are-charting-different-paths-for-ai-use
+  title: "How three newsrooms are charting different paths for AI use (Nieman Lab, 2026-07-29)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    BBC, Reuters and Guardian human approval
+  report: survey/survey-H-verifier-review-distribution.md
+- id: S-217
+  url: https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.slack/approvals
+  title: "Slack approvals (n8n, n.d.)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    One-click approve, responder logged
+  report: survey/survey-H-verifier-review-distribution.md
+- id: S-218
+  url: https://support.transistor.fm/en/article/whats-the-difference-between-unlisted-podcasts-and-private-podcasts-1x6pegc/
+  title: "Unlisted vs private (Transistor, 2026-11-20)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    Private feeds, quotas, switching
+  report: survey/survey-H-verifier-review-distribution.md
+- id: S-219
+  url: https://support.transistor.fm/en/article/how-to-use-the-unlisted-podcasts-feature-5kax2i
+  title: "Unlisted podcasts (Transistor, 2026-11-02)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    Can't submit unlisted to Spotify; uncheck to go public
+  report: survey/survey-H-verifier-review-distribution.md
+- id: S-220
+  url: https://developers.transistor.fm/
+  title: "Transistor API (Transistor, n.d.)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    Create, upload, publish, subscribers
+  report: survey/survey-H-verifier-review-distribution.md
+- id: S-221
+  url: https://www.statology.org/a-concise-guide-to-the-statistical-rule-of-three/
+  title: "Rule of three (Statology, 2025-07-29)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    3/n upper bound
+  report: survey/survey-H-verifier-review-distribution.md
+- id: S-222
+  url: https://support.spotify.com/us/creators/article/claiming-your-podcast-on-spotify-for-creators/
+  title: "Claiming your podcast (Spotify, n.d.)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    RSS claim with 8-digit code
+  report: survey/survey-H-verifier-review-distribution.md
+- id: S-223
+  url: https://newsroom.spotify.com/2026-05-19/podcast-verification-trust-creators-listeners/
+  title: "Podcast verification (Spotify, 2026-05-19)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    Impersonation ban; no AI label rule
+  report: survey/survey-H-verifier-review-distribution.md
+- id: S-224
+  url: https://creators.spotify.com/resources/create/ai-in-podcasting
+  title: "AI in podcasting (Spotify, 2023-08-18)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    Human supervision advised
+  report: survey/survey-H-verifier-review-distribution.md
+- id: S-225
+  url: https://support.spotify.com/us/creators/article/spotify-partner-program/
+  title: "Spotify Partner Program (Spotify, n.d.)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    Must host on Spotify for Creators; thresholds
+  report: survey/survey-H-verifier-review-distribution.md
+- id: S-226
+  url: https://newsroom.spotify.com/2026-01-07/spotify-partner-program-updates
+  title: "Partner Program updates (Spotify, 2026-01-07)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    Lower thresholds; Distribution API announced
+  report: survey/survey-H-verifier-review-distribution.md
+- id: S-227
+  url: https://creators.spotify.com/resources/expanding-video-partners-and-platforms
+  title: "Expanding video partners (Spotify, 2026-05-14)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    5 hosts live on Distribution API
+  report: survey/survey-H-verifier-review-distribution.md
+- id: S-228
+  url: https://support.google.com/youtube/answer/13525207?hl=en
+  title: "Deliver podcasts using an RSS feed (YouTube, n.d.)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    Static image, no ads, upload rules
+  report: survey/survey-H-verifier-review-distribution.md
+- id: S-229
+  url: https://developers.google.com/youtube/v3/docs/videos
+  title: "Videos resource (Google, n.d.)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    containsSyntheticMedia
+  report: survey/survey-H-verifier-review-distribution.md
+- id: S-230
+  url: https://developers.google.com/youtube/v3/docs/videos/insert
+  title: "Videos: insert (Google, n.d.)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    Uploads quota bucket, 100/day
+  report: survey/survey-H-verifier-review-distribution.md
+- id: S-231
+  url: https://support.google.com/youtube/answer/14328491?hl=en
+  title: "Disclosing altered or synthetic content (YouTube, n.d.)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    When disclosure is required; Studio "AI use"
+  report: survey/survey-H-verifier-review-distribution.md
+- id: S-232
+  url: https://support.google.com/youtube/answer/1311392?hl=en
+  title: "YPP policies (YouTube, 2025-07-15 update)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    Inauthentic and reused content
+  report: survey/survey-H-verifier-review-distribution.md
+- id: S-233
+  url: https://techcrunch.com/2026/07/20/youtube-clarifies-policies-around-ai-slop-and-upsetting-videos/
+  title: "YouTube clarifies AI slop policies (TechCrunch, 2026-07-20)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    Three categories, effective 2026-07-16
+  report: survey/survey-H-verifier-review-distribution.md
+- id: S-234
+  url: https://www.tubefilter.com/2026/07/13/youtube-inauthentic-content-monetization-policy-update/
+  title: "Inauthentic content update (Tubefilter, 2026-07-13)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    AI podcast host example
+  report: survey/survey-H-verifier-review-distribution.md
+- id: S-235
+  url: https://www.pcworld.com/article/2845159/youtube-cracks-down-on-ai-slop-while-enabling-ai-slop.html
+  title: "YouTube cracks down on AI slop (PCWorld (opinion), 2025-07-10)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    AI-narrated podcasts violate the policy
+  report: survey/survey-H-verifier-review-distribution.md
+- id: S-236
+  url: https://podcasters.apple.com/support/891-content-and-subscription-guidelines
+  title: "Content requirements (Apple, n.d.)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    1.11 disclosure, 1.12 no fabrication
+  report: survey/survey-H-verifier-review-distribution.md
+- id: S-237
+  url: https://help.rss.com/en/support/solutions/articles/44002518955-ai-generated-content-in-podcasting
+  title: "AI-generated content (RSS.com, Oct (year not shown))"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    AI allowed; per-episode flag
+  report: survey/survey-H-verifier-review-distribution.md
+- id: S-238
+  url: https://help.rss.com/en/support/solutions/articles/44002773969
+  title: "Guidelines for labeling AI content (RSS.com, Oct 23 (year not shown))"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    Platform requirements summary
+  report: survey/survey-H-verifier-review-distribution.md
+- id: S-239
+  url: https://help.rss.com/en/support/solutions/articles/44002648949-api-access
+  title: "API Access (RSS.com, Nov 6 (year not shown))"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    API on Max plan
+  report: survey/survey-H-verifier-review-distribution.md
+- id: S-240
+  url: https://github.com/buzzsprout/buzzsprout-api
+  title: "Buzzsprout API (Buzzsprout, n.d.)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    Create, upload, publish flow
+  report: survey/survey-H-verifier-review-distribution.md
+- id: S-241
+  url: https://theaudacitytopodcast.com/?p=14564
+  title: "Should you launch with multiple episodes? (Daniel J. Lewis, 2017-10-31)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: >-
+    Backlog pointless for news shows
+  report: survey/survey-H-verifier-review-distribution.md

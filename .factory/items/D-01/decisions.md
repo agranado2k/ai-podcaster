@@ -13,3 +13,4 @@ Append only. One dated line per decision and per finished phase.
 - 2026-12-27 **The checker is from another provider.** The script is checked by a model from a different provider than the writer's (operator). This settles research.md §1's cross-family recommendation.
 - 2026-12-27 **The operator reviews the first weeks.** For the first few weeks the operator reviews each script and its audio before publishing, and distribution is held. How distribution will work is still to be researched before it opens (operator).
 - 2026-12-27 **Bootstrap approved.** The operator said go to the agentic-sdlc setup plan: git init, bootstrap with `/dogfood` and the trace, a private GitHub repository, no push (operator).
+- 2026-12-27 **Phase 1 gaps covered.** Four more workers (survey/survey-E to -H), sources S-82–S-241; research.md §2.7, §1, §5, §6 updated. Still unreachable: Reddit, EUR-Lex (mirrors used), S-2. Red flag: injected instructions reported on S-192, not followed.

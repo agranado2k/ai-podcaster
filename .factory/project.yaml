@@ -1,0 +1,12 @@
+# Factory project manifest. Read by `factory` and by agents working in this repo.
+id: ai-podcaster
+name: ai-podcaster
+repo: .
+execution_host: local
+acceptance_tests_since: 2026-12-26
+agents:
+  default: claude-code
+stages:
+  discovery: [exploring, shaped, closed]
+  prd: [draft, review, approved, done]
+  ticket: [proposed, ready, build, review, qa, done]

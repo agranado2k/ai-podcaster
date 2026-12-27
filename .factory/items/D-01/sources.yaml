@@ -1,0 +1,668 @@
+# Sources for D-01. kind: operator (given by the operator) or literature (found in the survey).
+# `read` is the date a source was read in full; it is omitted while a source is unread.
+
+- id: S-1
+  url: https://claude.ai/code/project/thread/cshk_012JhHHmuCnPs7iNHEv53CxjSjhRXDHiHdErWVc2eWmPEg
+  title: "Build spec: fully automated daily AI news podcast (operator handoff, research dated 2026-12-13)"
+  kind: operator
+  read: 2026-12-26
+  local: sources/S-1-build-spec.md
+  claim: >-
+    A daily, unattended pipeline (gather → rank → write → fact-check → TTS → assemble → QA →
+    publish) producing a 5–10 minute AI news episode distributed via one RSS feed, with
+    mandatory AI disclosure and a fail-safe rule: skip doubtful stories or publish nothing.
+  note: >-
+    The thread link could not be read from this session (it needs a claude.ai sign-in); the
+    operator pasted its text, which is kept verbatim in the local file.
+
+- id: S-2
+  url: null
+  title: "Automated daily AI news podcast: tools and pipeline research (report cited by S-1)"
+  kind: operator
+  claim: >-
+    The full research report behind S-1, with its sources. Not yet located: S-1 names it but
+    gives no link.
+
+# The reference links S-1 §11 cites. Unread until phase 2.
+- id: S-3
+  url: https://platform.claude.com/docs/en/about-claude/pricing
+  title: Claude API pricing and model IDs (Anthropic)
+  kind: operator
+- id: S-4
+  url: https://elevenlabs.io/pricing/api
+  title: ElevenLabs API pricing
+  kind: operator
+- id: S-5
+  url: https://elevenlabs.io/docs/eleven-creative/voices/voice-cloning/professional-voice-cloning
+  title: ElevenLabs Professional Voice Cloning docs
+  kind: operator
+- id: S-6
+  url: https://cloud.google.com/text-to-speech/pricing
+  title: Google Text-to-Speech and Gemini TTS pricing
+  kind: operator
+- id: S-7
+  url: https://developers.openai.com/api/docs/models/gpt-4o-mini-tts
+  title: OpenAI gpt-4o-mini-tts model page
+  kind: operator
+- id: S-8
+  url: https://modal.com/blog/open-source-tts
+  title: Open-source TTS overview — Kokoro, Chatterbox, Higgs, Dia (Modal blog)
+  kind: operator
+  phase1: >-
+    Surveyed in phase 1: its Higgs Audio license label (Apache-2.0) is wrong per S-38.
+- id: S-9
+  url: https://developers.transistor.fm/
+  title: Transistor API docs
+  kind: operator
+- id: S-10
+  url: https://transistor.fm/pricing/
+  title: Transistor pricing
+  kind: operator
+- id: S-11
+  url: https://support.spotify.com/us/creators/article/your-rss-feed/
+  title: Spotify for Creators — your RSS feed
+  kind: operator
+  phase1: >-
+    Surveyed in phase 1 (S-47 context).
+- id: S-12
+  url: https://support.google.com/youtube/answer/13525207
+  title: YouTube Studio RSS delivery for podcasts
+  kind: operator
+  phase1: >-
+    Surveyed in phase 1: 98 countries; static show-art video; published audio can't be edited; says podcast content cannot contain advertisements.
+- id: S-13
+  url: https://help.soundcloud.com/hc/en-us/articles/115003448147-Transfer-Podcast-Host-Ownership-to-SoundCloud
+  title: SoundCloud — transfer podcast host ownership
+  kind: operator
+- id: S-14
+  url: https://podnews.net/article/lufs-lkfs-for-podcasters
+  title: LUFS/LKFS for podcasters (Podnews)
+  kind: operator
+  phase1: >-
+    Surveyed in phase 1: −16 LUFS, true peak ≤ −1 dBTP; Spotify and YouTube normalize to −14.
+- id: S-15
+  url: https://hackernoon.com/your-github-actions-cron-job-can-disappear-without-failing
+  title: Your GitHub Actions cron job can disappear without failing (HackerNoon)
+  kind: operator
+- id: S-16
+  url: https://www.github.com/normand1/HyperFeeder
+  title: HyperFeeder — open-source automated podcast pipeline (GitHub)
+  kind: operator
+  phase1: >-
+    Phase 1: HTTP 404 on 2026-12-26 with and without www — the link is dead.
+- id: S-17
+  url: https://n8n.io/workflows/6945-convert-rss-feeds-into-a-podcast-with-google-gemini-kokoro-tts-and-ffmpeg/
+  title: n8n workflow — RSS feeds to podcast with Gemini, Kokoro TTS and ffmpeg
+  kind: operator
+  phase1: >-
+    Surveyed in phase 1: a delivery-to-self demo with no fact-check, QA, length control or RSS publishing.
+- id: S-18
+  url: https://podcasters.apple.com/support/891-content-and-subscription-guidelines
+  title: Apple Podcasts content and subscription guidelines (1.11, 1.12 on AI disclosure)
+  kind: operator
+  phase1: >-
+    Surveyed in phase 1: 1.11 requires prominent AI disclosure, synthetic voices included, in content and metadata of every episode and the show.
+
+# Phase 1 survey sources (2026-12-26). Gathered by research workers; reports in survey/.
+# `read` is the date a page was read through the fetch tool's summary; `status` says how much.
+
+- id: S-19
+  url: https://arxiv.org/abs/2404.10774
+  title: "MiniCheck: Efficient Fact-Checking of LLMs on Grounding Documents (Tang, Laban, Durrett; EMNLP 2024)"
+  kind: literature
+  read: 2026-12-26
+  status: "partial"
+  claim: >-
+    Small trained grounding checkers reach GPT-4-level claim-vs-document accuracy at ~400x lower cost; introduces the LLM-AggreFact benchmark. Abstract only.
+  report: survey/survey-A-factcheck.md
+- id: S-20
+  url: https://arxiv.org/html/2501.14883v2
+  title: "Verify with Caution: The Pitfalls of Relying on Imperfect Factuality Metrics (Godbole & Jia, 2025-01-30)"
+  kind: literature
+  read: 2026-12-26
+  status: "partial"
+  claim: >-
+    Top verifiers score ~77% balanced accuracy but flag different claims (IoU <50% on 5/14 datasets); catching unsupported claims (TNR) trails TPR by >10 pts on 9/14; validate verifiers on your own domain.
+  report: survey/survey-A-factcheck.md
+- id: S-21
+  url: https://arxiv.org/abs/2403.18802
+  title: "Long-form factuality in LLMs — LongFact / SAFE (Wei et al., Google DeepMind; NeurIPS 2024)"
+  kind: literature
+  read: 2026-12-26
+  status: "partial"
+  claim: >-
+    Splitting text into atomic facts and checking each agreed with crowd annotators 72% of the time, won 76% of disagreements, >20x cheaper than humans.
+  report: survey/survey-A-factcheck.md
+- id: S-22
+  url: https://arxiv.org/abs/2404.13076
+  title: "LLM Evaluators Recognize and Favor Their Own Generations (Panickssery, Bowman, Feng; NeurIPS 2024)"
+  kind: literature
+  read: 2026-12-26
+  status: "partial"
+  claim: >-
+    Self-recognition correlates with self-preference bias: a same-family judge is a weak independent check.
+  report: survey/survey-A-factcheck.md
+- id: S-23
+  url: https://arxiv.org/abs/2404.18796
+  title: "Replacing Judges with Juries — PoLL (Verga et al., Cohere, 2024-04-29)"
+  kind: literature
+  read: 2026-12-26
+  status: "partial"
+  claim: >-
+    A panel of smaller judges from disjoint model families beat a single GPT-4 judge, >7x cheaper, with less family bias.
+  report: survey/survey-A-factcheck.md
+- id: S-24
+  url: https://www.ebu.ch/news/2025/10/ai-s-systemic-distortion-of-news-is-consistent-across-languages-and-territories-international-study-by-public-service-broadcaste
+  title: "EBU/BBC News Integrity in AI Assistants (2025-10-22)"
+  kind: literature
+  read: 2026-12-26
+  status: "full"
+  claim: >-
+    Of 3,000+ assistant answers on news, 45% had a significant issue, 31% sourcing problems, 20% major accuracy issues.
+  report: survey/survey-A-factcheck.md
+- id: S-25
+  url: null
+  title: "Apple Intelligence notification summary falsely reporting a BBC story (Dec 2024 – Jan 2025; 9to5mac, Daring Fireball, Simon Willison coverage)"
+  kind: literature
+  status: "secondary — search summaries only"
+  claim: >-
+    An AI summary of a bundle of BBC alerts inverted a story; Apple paused news summaries in the iOS 18.3 betas. Search summaries only.
+  report: survey/survey-A-factcheck.md
+- id: S-26
+  url: https://www.engadget.com/cnet-corrected-41-of-its-77-ai-written-articles-201519489.html
+  title: "CNET corrected 41 of its 77 AI-written articles (Engadget, 2023-01-25)"
+  kind: literature
+  read: 2026-12-26
+  status: "full"
+  claim: >-
+    CNET corrected 41/77 AI-written articles, some for unoriginal phrasing, and paused the tool.
+  report: survey/survey-A-factcheck.md
+- id: S-27
+  url: https://blog.google/products/search/ai-overviews-update-may-2024/
+  title: "AI Overviews: About last week (Google, Liz Reid, 2024-05-30)"
+  kind: literature
+  read: 2026-12-26
+  status: "full"
+  claim: >-
+    AI Overviews failures came from data voids, republished satire and troll forum posts used as sources; fixed by restricting sources.
+  report: survey/survey-A-factcheck.md
+- id: S-28
+  url: null
+  title: "AP generative AI standards (2023-08-16; Nieman Lab, Fortune coverage)"
+  kind: literature
+  status: "secondary — search summaries only"
+  claim: >-
+    AP treats generative AI output as unvetted source material and does not publish it. Search summaries only.
+  report: survey/survey-A-factcheck.md
+- id: S-29
+  url: https://platform.claude.com/docs/en/build-with-claude/citations
+  title: "Claude Citations API docs (Anthropic, live doc)"
+  kind: literature
+  read: 2026-12-26
+  status: "partial"
+  claim: >-
+    Citations are guaranteed valid pointers into the provided documents — a valid pointer is not proof the text supports the sentence.
+  report: survey/survey-A-factcheck.md
+- id: S-30
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10500312/
+  title: "High level of correspondence across news domain quality rating sets (Lin et al., PNAS Nexus, 2023-09)"
+  kind: literature
+  status: "unread — could not be fetched"
+  claim: >-
+    Aggregate quality score for 11,520 news domains. PMC served a CAPTCHA; known from search summaries only.
+  report: survey/survey-A-factcheck.md
+- id: S-31
+  url: https://iptc.org/standards/media-topics/
+  title: "IPTC Media Topics (IPTC, live standard)"
+  kind: literature
+  read: 2026-12-26
+  status: "full"
+  claim: >-
+    A news taxonomy of 1,200+ terms in 17 top-level categories; a cybersecurity term was not checked.
+  report: survey/survey-A-factcheck.md
+- id: S-32
+  url: https://arxiv.org/abs/2406.10552
+  title: "LLM Enhanced Clustering for News Event Detection (Tarekegn, 2024)"
+  kind: literature
+  read: 2026-12-26
+  status: "partial"
+  claim: >-
+    LLM embeddings and LLM-written labels improved news event clustering. Abstract only, no numbers.
+  report: survey/survey-A-factcheck.md
+- id: S-33
+  url: https://artificialanalysis.ai/text-to-speech/leaderboard/open-weights
+  title: "Artificial Analysis Speech Arena — open-weights leaderboard (2026)"
+  kind: literature
+  read: 2026-12-26
+  status: "full"
+  claim: >-
+    Blind-preference Elo of 20 open TTS models; Fish Audio Drama 3 leads (1281), Kokoro-82M 1060 with the most samples.
+  report: survey/survey-B-tts-distribution.md
+- id: S-34
+  url: https://huggingface.co/hexgrad/Kokoro-82M
+  title: "Kokoro-82M model card (hexgrad, v1.0 2025-01-27)"
+  kind: literature
+  read: 2026-12-26
+  status: "full"
+  claim: >-
+    Apache-2.0 weights, 82M params, 54 preset voices, no cloning, no watermark.
+  report: survey/survey-B-tts-distribution.md
+- id: S-35
+  url: https://raw.githubusercontent.com/gauravvij/kokoro-tts-vs-supertonic-3-tts/main/results/benchmark_report.md
+  title: "CPU benchmark: Kokoro-82M vs Supertonic-3 (gauravvij, 2026-07-06)"
+  kind: literature
+  read: 2026-12-26
+  status: "full"
+  claim: >-
+    Kokoro RTF ~0.64 on a 4-core CPU (about 1.5x real time), predicted MOS ~4.45. Single unreviewed run.
+  report: survey/survey-B-tts-distribution.md
+- id: S-36
+  url: https://github.com/resemble-ai/chatterbox
+  title: "Resemble AI Chatterbox repository"
+  kind: literature
+  read: 2026-12-26
+  status: "full"
+  claim: >-
+    Retired and unmaintained since August 2026; MIT code; PerTh watermark on every output.
+  report: survey/survey-B-tts-distribution.md
+- id: S-37
+  url: https://github.com/microsoft/VibeVoice
+  title: "Microsoft VibeVoice repository"
+  kind: literature
+  read: 2026-12-26
+  status: "full"
+  claim: >-
+    MIT but research-only; Microsoft removed the TTS code on 2025-09-05 after misuse.
+  report: survey/survey-B-tts-distribution.md
+- id: S-38
+  url: https://huggingface.co/bosonai/higgs-audio-v2-generation-3B-base/blob/main/LICENSE
+  title: "Boson Higgs Audio 2 Community License (2025-06-20)"
+  kind: literature
+  read: 2026-12-26
+  status: "full"
+  claim: >-
+    Llama-3-based community license, not Apache-2.0: commercial use capped at 100k annual active users, attribution required. Contradicts S-8.
+  report: survey/survey-B-tts-distribution.md
+- id: S-39
+  url: https://huggingface.co/mistralai/Voxtral-4B-TTS-2603
+  title: "Mistral Voxtral-4B-TTS model card (2026-03)"
+  kind: literature
+  read: 2026-12-26
+  status: "full"
+  claim: >-
+    CC-BY-NC-4.0 weights: non-commercial; needs ≥16 GB VRAM.
+  report: survey/survey-B-tts-distribution.md
+- id: S-40
+  url: https://huggingface.co/kyutai/tts-1.6b-en_fr
+  title: "Kyutai TTS-1.6B model card (2025-09)"
+  kind: literature
+  read: 2026-12-26
+  status: "full"
+  claim: >-
+    CC-BY 4.0 weights; English/French; ships no watermark by design, arguing watermarks are removable in open models.
+  report: survey/survey-B-tts-distribution.md
+- id: S-41
+  url: https://huggingface.co/fishaudio/s2-pro/blob/main/LICENSE.md
+  title: "Fish Audio Research License (S2 Pro, 2026-03)"
+  kind: literature
+  status: "secondary — search summaries only"
+  claim: >-
+    Research and non-commercial use only; commercial use needs a written deal. Search snippets only.
+  report: survey/survey-B-tts-distribution.md
+- id: S-42
+  url: https://support.google.com/youtube/answer/14328491
+  title: "YouTube Help — disclosing altered or synthetic content"
+  kind: literature
+  read: 2026-12-26
+  status: "full"
+  claim: >-
+    Disclosure required only for realistic synthetic depictions; AI scripts and cloning one's own voice are exempt; set in Studio, no RSS or API path named.
+  report: survey/survey-B-tts-distribution.md
+- id: S-43
+  url: https://support.google.com/youtube/answer/1311392
+  title: "YouTube channel monetization policies — inauthentic and reused content (2025-07-15)"
+  kind: literature
+  read: 2026-12-26
+  status: "full"
+  claim: >-
+    Non-monetizable: templated mass-produced AI content, static slideshows, and content that exclusively reads other materials such as news feeds.
+  report: survey/survey-B-tts-distribution.md
+- id: S-44
+  url: https://techcrunch.com/2026/07/20/youtube-clarifies-policies-around-ai-slop-and-upsetting-videos/
+  title: "YouTube clarifies policies around AI slop (TechCrunch, 2026-07-20)"
+  kind: literature
+  read: 2026-12-26
+  status: "full"
+  claim: >-
+    The inauthentic-content policy split into three buckets, including AI personas on sensitive topics.
+  report: survey/survey-B-tts-distribution.md
+- id: S-45
+  url: https://newsroom.spotify.com/2026-05-19/podcast-verification-trust-creators-listeners/
+  title: "Spotify — podcast verification and trust (2026-05-19)"
+  kind: literature
+  read: 2026-12-26
+  status: "full"
+  claim: >-
+    Verified badges need sustained listening; impersonating a creator's likeness, including by AI voice clone, is removed. No AI-disclosure rule.
+  report: survey/survey-B-tts-distribution.md
+- id: S-46
+  url: https://www.spotify.com/safetyandprivacy/platform-rules/
+  title: "Spotify Platform Rules (live page)"
+  kind: literature
+  read: 2026-12-26
+  status: "full"
+  claim: >-
+    Bans misleading impersonation and synthetic media presented as authentic. No podcast AI-disclosure rule.
+  report: survey/survey-B-tts-distribution.md
+- id: S-47
+  url: https://creators.spotify.com/resources/news/expanding-video-partners-and-platforms
+  title: "Spotify for Creators — expanding video partners (2026-05-14)"
+  kind: literature
+  read: 2026-12-26
+  status: "full"
+  claim: >-
+    Video is not delivered by RSS, only via partner hosts (Libsyn, Podigee, Audioboom, Audiomeans, Podspace); Transistor, RSS.com and Buzzsprout are not partners.
+  report: survey/survey-B-tts-distribution.md
+- id: S-48
+  url: https://castos.com/ai-content-disclosure/
+  title: "Castos — AI content disclosure (2026-11-05)"
+  kind: literature
+  read: 2026-12-26
+  status: "full"
+  claim: >-
+    Hosts write <podcast:txt purpose="ai-content">; RSS.com and Spreaker do too; no major app displays it.
+  report: survey/survey-B-tts-distribution.md
+- id: S-49
+  url: https://modal.com/pricing
+  title: "Modal pricing (live page)"
+  kind: literature
+  read: 2026-12-26
+  status: "full"
+  claim: >-
+    L4 GPU about $0.74/h; Starter plan includes $30/month credit.
+  report: survey/survey-B-tts-distribution.md
+- id: S-50
+  url: https://docs.github.com/en/actions/reference/runners/github-hosted-runners
+  title: "GitHub-hosted runners reference"
+  kind: literature
+  read: 2026-12-26
+  status: "full"
+  claim: >-
+    ubuntu-latest is 4 vCPU/16 GB for public repos but 2 vCPU/8 GB for private repos; GPU runners need Team/Enterprise.
+  report: survey/survey-B-tts-distribution.md
+- id: S-51
+  url: https://indicator.media/p/this-podcast-company-went-all-in-on-ai-it-shows
+  title: "This podcast company went all in on AI. It shows. (Indicator, 2025-09-24)"
+  kind: literature
+  read: 2026-12-26
+  status: "partial"
+  claim: >-
+    Inception Point AI's ~3,000 episodes a week: reviewers heard groans, repeated words and garbled sentences. Paywalled after the intro.
+  report: survey/survey-B-tts-distribution.md
+- id: S-52
+  url: https://artificialintelligenceact.eu/article/50/
+  title: "EU AI Act Article 50 (artificialintelligenceact.eu mirror)"
+  kind: literature
+  read: 2026-12-26
+  status: "full"
+  claim: >-
+    Art. 50(4): deployers publishing AI-generated public-interest text must disclose it unless a human reviewed it and someone holds editorial responsibility; 50(5): clear, at first exposure. Unofficial mirror; EUR-Lex unread.
+  report: survey/survey-C-compliance.md
+- id: S-53
+  url: https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act
+  title: "European Commission FAQ — Article 50 transparency obligations (2026-07-24)"
+  kind: literature
+  read: 2026-12-26
+  status: "full"
+  claim: >-
+    Human review means a person examining the substance; superficial or procedural checks don't count; deployers can't rely on provider watermarks; visible or audible labels are examples.
+  report: survey/survey-C-compliance.md
+- id: S-54
+  url: https://digital-strategy.ec.europa.eu/en/policies/code-practice-ai-generated-content
+  title: "European Commission — Code of Practice on AI-generated content (2026-11-25)"
+  kind: literature
+  read: 2026-12-26
+  status: "full"
+  claim: >-
+    Final Code published 2026-06-10, voluntary; optional EU icons for deployers. Code PDF not read.
+  report: survey/survey-C-compliance.md
+- id: S-55
+  url: https://www.dlapiper.com/en-hk/insights/publications/2026/08/the-eus-new-guidelines-on-ai-transparency
+  title: "DLA Piper — the EU's new guidelines on AI transparency (2026-08-10)"
+  kind: literature
+  read: 2026-12-26
+  status: "full"
+  claim: >-
+    Guidelines adopted 2026-07-20; a rubber-stamp review doesn't earn the exemption; invisible marking alone is not disclosure; non-EU deployers targeting the EU are covered.
+  report: survey/survey-C-compliance.md
+- id: S-56
+  url: https://www.reedsmith.com/our-insights/blogs/viewpoints/102nfqg/always-read-the-label-eu-ai-transparency-rules-and-questions-that-remain-unanswe/
+  title: "Reed Smith — Always read the label (2026-08-04)"
+  kind: literature
+  read: 2026-12-26
+  status: "full"
+  claim: >-
+    A realistic synthetic voiceover may need disclosure with no intent to deceive; the guidelines don't say how often to disclose.
+  report: survey/survey-C-compliance.md
+- id: S-57
+  url: https://www.gibsondunn.com/eu-ai-act-omnibus-agreement
+  title: "Gibson Dunn — EU AI Act Omnibus agreement (2026-05-27)"
+  kind: literature
+  read: 2026-12-26
+  status: "full"
+  claim: >-
+    Only Art. 50(2) marking got a grace period (to 2026-12-02); the other Art. 50 duties apply from 2026-08-02. Adoption as Reg. 2026/1744 known from snippets only.
+  report: survey/survey-C-compliance.md
+- id: S-58
+  url: https://www.loeb.com/en/insights/publications/2025/11/advanced-local-media-llc--v-cohere-inc
+  title: "Loeb & Loeb — Advance Local Media v. Cohere (S.D.N.Y., 2025-11-13)"
+  kind: literature
+  read: 2026-12-26
+  status: "full"
+  claim: >-
+    Claims over substitutive summaries and over invented text shown under publishers' marks survived a motion to dismiss.
+  report: survey/survey-C-compliance.md
+- id: S-59
+  url: null
+  title: "Dow Jones v. Perplexity and NYT v. OpenAI/Microsoft — status (Aug 2025 – Oct 2026)"
+  kind: literature
+  status: "secondary — search summaries only"
+  claim: >-
+    No merits ruling on AI news summaries yet; NYT summary judgment briefed by about 2026-11-20. Search snippets only.
+  report: survey/survey-C-compliance.md
+- id: S-60
+  url: https://www.scl.org/advocate-general-gives-opinion-on-ai-chatbots-using-online-news-articles/
+  title: "SCL — AG Szpunar's opinion in C-250/25 Like Company v Google (2026-11-25)"
+  kind: literature
+  read: 2026-12-26
+  status: "full"
+  claim: >-
+    Facts are free, but answers that reuse an article's expression so the reader no longer needs it may infringe press publishers' rights. Opinion not binding; opinion text not read.
+  report: survey/survey-C-compliance.md
+- id: S-61
+  url: https://inforrm.org/2026/07/24/ai-one-year-on-what-walters-v-openai-tells-us-about-ai-hallucinations-and-defamation-liability-nataly-tedone/
+  title: "Inforrm — what Walters v OpenAI tells us about AI defamation (2026-07-24)"
+  kind: literature
+  read: 2026-12-26
+  status: "full"
+  claim: >-
+    AI disclaimers may limit defamation liability, but that is unsettled; who the publisher is remains hard.
+  report: survey/survey-C-compliance.md
+- id: S-62
+  url: https://eur-lex.europa.eu/eli/dir/2019/790/oj/eng
+  title: "Directive (EU) 2019/790 — DSM copyright directive (EUR-Lex)"
+  kind: literature
+  status: "unread — could not be fetched"
+  claim: >-
+    Art. 15 press publishers' right and Art. 4 text-and-data-mining opt-out. EUR-Lex returned empty pages.
+  report: survey/survey-C-compliance.md
+- id: S-63
+  url: https://www.europarl.europa.eu/news/en/press-room/20250725IPR29818/
+  title: "European Media Freedom Act (Reg. 2024/1083)"
+  kind: literature
+  status: "secondary — search summaries only"
+  claim: >-
+    Mostly applies since 2025-08-08; unclear whether a podcast is a media service. Search snippets only.
+  report: survey/survey-C-compliance.md
+- id: S-64
+  url: https://futurism.com/artificial-intelligence/ai-podcast-glitches.md
+  title: "Futurism — AI podcast glitches at Quiet Please (2025-10-21)"
+  kind: literature
+  read: 2026-12-26
+  status: "full"
+  claim: >-
+    Concrete TTS failures on air; about $1 an episode and ~20 listeners an episode to break even.
+  report: survey/survey-D-prior-art.md
+- id: S-65
+  url: https://podnews.net/article/lazy-luddite
+  title: "Podnews — The Battle Cry of the Lazy Luddite (2025-09-16)"
+  kind: literature
+  read: 2026-12-26
+  status: "full"
+  claim: >-
+    Critique by a competing producer: audiences won't return to content that isn't worthwhile.
+  report: survey/survey-D-prior-art.md
+- id: S-66
+  url: https://podnews.net/update/ai-slop-overtakes-humans
+  title: "Podnews — AI slop overtakes humans (2026-04-15)"
+  kind: literature
+  read: 2026-12-26
+  status: "full"
+  claim: >-
+    45.7% of new shows in one day were potentially AI-produced; Podcast Index exposes a /recent/problematic API listing low-effort AI feeds, criteria unpublished.
+  report: survey/survey-D-prior-art.md
+- id: S-67
+  url: https://futurism.com/artificial-intelligence/half-ai-podcasts-slop
+  title: "Futurism — nearly half of new podcasts are AI slop (2026-05-05)"
+  kind: literature
+  read: 2026-12-26
+  status: "full"
+  claim: >-
+    39% of 10,871 new feeds in nine days looked AI-generated; RSS.com demonetizes or removes shows it deems slop.
+  report: survey/survey-D-prior-art.md
+- id: S-68
+  url: https://news.ycombinator.com/item?id=46276851
+  title: "Hacker News — podcast industry under siege as AI bots flood airways (2025-12-15)"
+  kind: literature
+  read: 2026-12-26
+  status: "full"
+  claim: >-
+    Castro removed Inception Point AI's shows; commenters dismiss AI presenters as having no personality.
+  report: survey/survey-D-prior-art.md
+- id: S-69
+  url: https://news.ycombinator.com/item?id=31460931
+  title: "Show HN — a fully automated podcast (2022-05-21)"
+  kind: literature
+  read: 2026-12-26
+  status: "full"
+  claim: >-
+    A fully automated daily show read the wrong date on air; the author proposed a generated=true RSS flag.
+  report: survey/survey-D-prior-art.md
+- id: S-70
+  url: https://news.ycombinator.com/item?id=47143324
+  title: "Show HN threads for daily AI news podcasts (Intellegix, Unread, HF papers; 2025-08 to 2026-03)"
+  kind: literature
+  read: 2026-12-26
+  status: "full"
+  claim: >-
+    Several daily AI news podcasts launched on HN with 0–2 comments each; one found ElevenLabs too expensive and Gemini TTS the best balance. Also items 47281055 and 45004337.
+  report: survey/survey-D-prior-art.md
+- id: S-71
+  url: https://clearintelligence.substack.com/p/podcast-as-an-engineering-problem
+  title: "Clear Intelligence — Podcast as an Engineering Problem (Daily Circuit, 2026-12-21)"
+  kind: literature
+  read: 2026-12-26
+  status: "full"
+  claim: >-
+    TTS appended ~67 s of invented speech; a full Whisper transcript diffed against the script now gates publishing. Self-reported and AI-written.
+  report: survey/survey-D-prior-art.md
+- id: S-72
+  url: https://dev.to/d33ply/how-i-built-an-ai-pipeline-that-produces-daily-investigative-podcasts-27pn
+  title: "dev.to — an AI pipeline for daily investigative podcasts (2026-02-15)"
+  kind: literature
+  read: 2026-12-26
+  status: "full"
+  claim: >-
+    QA transcribes each section and diffs it against the script (WER, missing/extra words, long pauses); ~7 sections instead of 30+ chunks fixed runaway length; ~$0.91 an episode.
+  report: survey/survey-D-prior-art.md
+- id: S-73
+  url: https://hackernoon.com/how-i-built-an-automated-ai-podcast-generator-for-pound003-per-episode
+  title: "HackerNoon — automated AI podcast generator for £0.03 an episode (2026-12-01)"
+  kind: literature
+  read: 2026-12-26
+  status: "full"
+  claim: >-
+    Claude JSON script plus local Kokoro and ffmpeg at £0.02–0.03 an episode; Kokoro reads stage directions aloud, so the prompt must forbid them.
+  report: survey/survey-D-prior-art.md
+- id: S-74
+  url: https://www.freecodecamp.org/news/how-to-turn-your-favorite-blogs-into-personal-podcast/
+  title: "freeCodeCamp — turn your favorite blogs into a personal podcast (2026-01-21)"
+  kind: literature
+  read: 2026-12-26
+  status: "full"
+  claim: >-
+    Prefer RSS to scraping and normalize text for speech; the sample overwrites its feed with no GUIDs.
+  report: survey/survey-D-prior-art.md
+- id: S-75
+  url: https://www.stavros.io/posts/making-ai-podcast/
+  title: "Stavros' Stuff — making an AI-generated sleep podcast (2021-12)"
+  kind: literature
+  read: 2026-12-26
+  status: "full"
+  claim: >-
+    Bought background music turned out to be copyrighted, forcing episodes to be remade.
+  report: survey/survey-D-prior-art.md
+- id: S-76
+  url: https://www.futurity.org/ai-generated-podcasts-3323312/
+  title: "Futurity — AI podcasts are prone to errors (Univ. of Pittsburgh NotebookLM study, 2026-02-24)"
+  kind: literature
+  read: 2026-12-26
+  status: "full"
+  claim: >-
+    NotebookLM overviews of three papers extrapolated beyond them, and every error was in the closing part.
+  report: survey/survey-D-prior-art.md
+- id: S-77
+  url: https://www.listennotes.com/blog/notebook-lm-a-threat-to-the-podcasting-world-79
+  title: "Listen Notes — NotebookLM: a threat to the podcasting world (2024-10-07)"
+  kind: literature
+  read: 2026-12-26
+  status: "full"
+  claim: >-
+    Listen Notes deleted 500+ NotebookLM-made shows in one weekend.
+  report: survey/survey-D-prior-art.md
+- id: S-78
+  url: https://techcrunch.com/2026/05/22/audio-generation-app-huxe-founded-by-former-notebooklm-developers-shuts-down/
+  title: "TechCrunch — Huxe shuts down (2026-05-22)"
+  kind: literature
+  read: 2026-12-26
+  status: "full"
+  claim: >-
+    An AI daily-briefing app that raised $4.6M shut down a day after Spotify launched a similar feature.
+  report: survey/survey-D-prior-art.md
+- id: S-79
+  url: https://rss.com/blog/ai-disclosure-in-podcasting-what-it-is-why-it-matters-and-how-to-do-it/
+  title: "RSS.com — AI disclosure in podcasting (2026-03-09)"
+  kind: literature
+  read: 2026-12-26
+  status: "full"
+  claim: >-
+    AI disclosure lives in podcast:txt; the exact syntax isn't given; claims Spotify uses three AI tiers, unconfirmed by Spotify.
+  report: survey/survey-D-prior-art.md
+- id: S-80
+  url: https://github.com/souzatharsis/podcastfy/issues
+  title: "podcastfy issue tracker (2024-10 to 2026-10)"
+  kind: literature
+  read: 2026-12-26
+  status: "partial"
+  claim: >-
+    Length settings ignored, 429 quotas, TTS voice errors, and unauthenticated SSRF and local-file-read holes (#317, #318). First page only.
+  report: survey/survey-D-prior-art.md
+- id: S-81
+  url: https://github.com/gabrielchua/open-notebooklm
+  title: "open-notebooklm (gabrielchua)"
+  kind: literature
+  read: 2026-12-26
+  status: "partial"
+  claim: >-
+    PDF to dialogue MP3 with structured LLM output plus MeloTTS/Bark; no limitations documented. README only.
+  report: survey/survey-D-prior-art.md

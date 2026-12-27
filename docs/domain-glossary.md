@@ -1,0 +1,120 @@
+# Domain glossary — Ubiquitous Language
+
+The registry of canonical terms for ai-podcaster. Use these spellings and
+meanings consistently across **code** (type names, function names, table names),
+commit messages, PR titles, ADRs, the diary, and conversations with agents.
+
+One name per concept. An agent given two names for one thing will invent a
+distinction between them.
+
+**Adding a term** — introduce it in the same change that first uses it in code.
+Say what it *is*, not what it does, and cross-reference the ADR or spec section
+that defines its behavior.
+
+**Changing a term** — rename across the whole codebase in a single change, and
+update this file in the same commit. Do **not** leave aliases: the point of a
+ubiquitous language is that there is exactly one name per concept.
+
+**Retiring a term** — keep the entry, mark it _(superseded by `NewName`)_, and
+say what replaced it. A deleted entry loses the fact that the old name ever
+meant something, which is exactly what a reader of old code needs.
+
+> **Source of truth.** This file is canonical for domain *language*. Where other
+> documents disagree on a name, this one wins and they are synced to it. They
+> still win on architecture — this carve-out is for naming only.
+
+---
+
+<!--
+Group terms by bounded context (or by module, or by subsystem — whatever your
+seams actually are). One `##` per context. Within a context, no particular
+order; alphabetical stops being useful past about thirty terms, and grouping by
+aggregate reads better.
+
+Entry shape:
+
+  - **Term** — what it is, in one or two sentences. Its kind (Aggregate root /
+    Entity / Value Object / read type / port / adapter). Where it is persisted,
+    if it is. Ref: <ADR-NNNN or spec section>.
+    - _Avoid_: <the near-synonym people reach for, and why it is wrong>
+
+Keep definitions short enough to read in a session-start scan. When one needs a
+page of explanation, that page is an ADR and the entry points at it.
+-->
+
+## <Context name>
+
+- **<Term>** — <what it is>. <Kind>. Ref: <ADR-NNNN>.
+  - _Avoid_: <near-synonym> (<why>).
+
+## <Second context name>
+
+- **<Term>** — <what it is>. <Kind>. Ref: <ADR-NNNN>.
+
+---
+
+## Context map
+
+<!--
+The edges between the contexts above — which context's model flows into
+which, and on what terms. One line per edge, in the shape
+
+  - **<Context A> → <Context B>**: <relationship> — <role>; <what crosses>.
+
+and EVERY edge is declared from both sides, each under the context that is
+speaking: the same relationship word on both lines, and only the role
+differs (upstream on one, downstream on the other). Two declarations of one
+edge that name different relationships are the disagreement itself, made
+visible before it becomes a bug. An edge declared from one side only is half
+a decision — a reader can tell, because the other context's block does not
+mention it.
+
+The relationships are Evans's set. Name exactly one per edge:
+
+  - upstream / downstream — not a relationship but the two ROLES on any
+    edge: the upstream's model flows to the downstream, and the downstream
+    has no veto.
+  - conformist — the downstream adopts the upstream's model as-is, no
+    translation.
+  - anti-corruption layer — the downstream translates the upstream's model
+    into its own at the edge, and nothing upstream leaks past it.
+  - published language — a documented interchange model both sides
+    translate to and from, owned by neither.
+  - shared kernel — a small, named subset of the model owned jointly and
+    changed only by agreement of both; the roles are then "co-owner".
+  - separate ways — no integration at all; duplication accepted on purpose.
+
+The design brief writes this section; the grilling loop keeps it current.
+-->
+
+### <Context name>
+
+- **<Context name> → <Second context name>**: conformist — upstream;
+  publishes `<Event>`, spelled exactly as the term above.
+
+### <Second context name>
+
+- **<Second context name> → <Context name>**: conformist — downstream;
+  consumes `<Event>` as-is and keeps no model of its own for it.
+
+---
+
+## Words this project does not use
+
+<!--
+The other half of a ubiquitous language, and the half that is usually missing:
+the terms that are ambiguous here and are therefore banned. Each line names the
+banned word and the word to use instead. The docs gate reads this section: every
+use of a banned word in the manual layer, the skills, and this glossary's own
+entries is a warning (the banned-words advisory); this section and every
+`_Avoid_` line are the exceptions, because writing the word is their job. A word that is legitimate in ONE sense keeps that sense
+with an `Except:` clause naming the permitted phrases as code spans — see the
+example below; a use inside one of those phrases is silent.
+-->
+
+- **strategic design** — ambiguous here: Evans's name for the work above, and
+  Ousterhout's "strategic" (design as continuous investment) is the sense the
+  engineering article's design brief uses. Use **context map** for the edges
+  and **subdomain classification** for the core / supporting / generic split.
+- **<banned word>** — ambiguous here (<why>). Use **<term>** or **<term>**.
+  Except: **<the legitimate sense>** — `<phrase>`, `<phrase>`.

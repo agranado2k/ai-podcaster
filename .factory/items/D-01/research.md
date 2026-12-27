@@ -1,7 +1,7 @@
 # D-01 research — fully automated daily AI news podcast
 
-Date: 2026-12-26; gaps covered 2026-12-27 (§2.7, from reports E–H in `survey/`). Phase 1
-(survey) is written; phase 2 (deep read of the operator's sources) fills §3–§4.
+Date: 2026-12-26; gaps covered 2026-12-27 (§2.7 from reports E–H, §2.8 from reports I–M, in
+`survey/`). Phase 1 (survey) is written; phase 2 (deep read of the operator's sources) fills §3–§4.
 
 **Conventions.** Every claim cites a source id from `sources.yaml` or an operator answer as
 `(operator, <date>)`. **[inference]** marks our own reasoning, built only on those. "Read" means
@@ -33,10 +33,13 @@ rules and EU law (operator, 2026-12-26)?
    speech that was not in the script (about 67 s in one case), garbling and skipping words; the
    working fix is transcribing the audio and diffing it against the script (S-71, S-72). S-1 §4.7
    already plans this.
-4. **Kokoro-82M is the realistic open-source starting voice.** Apache-2.0, mid-table on the open
-   leaderboard, CPU-capable at about 1.5x real time (S-33, S-34, S-35). Several stronger models
-   are non-commercial, unmaintained or capped (S-36–S-41), which matters because S-1 §1 keeps ads
-   possible later.
+4. **Kokoro-82M is a baseline, not the answer.** Apache-2.0 and CPU-capable (S-33, S-34, S-35),
+   but unreleased since January 2025 with 196 open issues (S-254, S-256). The operator asked for a
+   better model (operator, 2026-12-27). The commercially licensed shortlist: Gradium Phonon 31M
+   (Apache-2.0, CPU at 11.6x real time, 15 British presets, arena Elo 1105 vs Kokoro's 1060, but
+   no pronunciation control) and inclusionAI Ming-3.0-tts (MIT, Elo 1175, GPU only, one British
+   preset) (S-243, S-247, S-248, S-249, S-252). Most higher-ranked models fail the licence test,
+   and Chatterbox is retired (S-253, S-257, S-258). No candidate has been heard yet.
 5. **Disclosure is legally required in every episode, out loud, and the audio needs marking.**
    EU AI Act Art. 50 has applied since 2 Aug 2026, and the Digital Omnibus left it unchanged
    (S-124, S-132, S-133). Building the pipeline very likely makes the operator a *provider*
@@ -47,7 +50,11 @@ rules and EU law (operator, 2026-12-26)?
    holding editorial responsibility; an AI checker does not count (S-121, S-138, S-142). The
    operator's review weeks (operator, 2026-12-27) may qualify, but end when review ends, and it is
    unsettled whether TTS audio is "text" at all [inference from S-140]. Apple requires disclosure
-   in audio and metadata (S-18, S-236).
+   in audio and metadata (S-18, S-236). **Confirmed from the primary texts (§2.8.3):** a UK
+   operator is in scope when output is used in the EU (S-321 Art. 2(1)(c); S-325 paras 10, 13);
+   the review exemption covers text only, so the audio still needs two marking layers and a
+   spoken disclaimer at the start (S-325 paras 133–138; S-326 Measures 1.1, 1.2.3). Claude's own
+   text watermark marks the script, not the audio (S-331, S-333).
 6. **Spotify and YouTube take one RSS feed, with two catches.** Spotify video does not come by
    RSS and Transistor is not a video partner (S-47). YouTube turns each episode into a static-image
    video and its monetization rules exclude templated AI content and readings of news feeds
@@ -66,7 +73,14 @@ rules and EU law (operator, 2026-12-26)?
    varies by country and may not cover a fully automated show (S-165, S-166, S-169, S-170,
    S-168); wrong statements must be correctable (S-159, S-160), and an archive may be ordered to
    anonymise a name (S-188, S-189). A news show cannot lean on the chatbot "no reasonable reader"
-   defence that won Walters (S-184, S-186) [inference].
+   defence that won Walters (S-184, S-186) [inference]. The operator is in the UK (operator,
+   2026-12-27): the UK GDPR journalism exemption is not limited to professionals and rewards a
+   documented decision process (S-279), the Defamation Act 2013 s.4 public-interest defence
+   weighs verification (S-287, S-288), and "the AI said it" is no defence (S-298).
+10. **TLDR AI arrives without email; Reddit cannot be a source.** TLDR publishes each issue at
+   `tldr.tech/ai/YYYY-MM-DD` with an RSS feed, and its robots.txt allows both (S-374, S-375,
+   S-376, S-377). Reddit is refused by Anthropic's tools under robots.txt, and Reddit closed RSS,
+   anonymous JSON and new API sign-ups in late 2026 (S-363, S-366, S-367, S-368).
 
 **Recommendations so far** (to test in phases 2–5, not decisions):
 
@@ -208,6 +222,9 @@ URL-fetching endpoint.
 | Spoken and metadata disclosure only (§9) | Also machine-readable marking of the audio (operator likely a provider) | S-143, S-144, S-145, S-147 |
 | Kokoro on whole sections (§4.5) | Chunk at ~400 phonemes; normalise numbers and acronyms first | S-94, S-95 |
 | Publish to YouTube by RSS (§4.8) | RSS can't set the AI flag; the Data API can (`containsSyntheticMedia`) | S-228, S-229 |
+| Kokoro-82M as the voice (operator 2026-12-26) | Reopened; Phonon 31M and Ming-3.0-tts shortlisted, Kokoro the baseline | operator 2026-12-27; S-243, S-247, S-252 |
+| Sources: a configured list (§4.1) | First source TLDR AI, read from its RSS feed and web issues, linking to originals | operator 2026-12-27; S-374, S-376 |
+| No marking beyond disclosure (§9) | AudioSeal watermark + signed C2PA manifest on the audio; Claude's text watermark on the script | S-326, S-331, S-335, S-348 |
 
 ### 2.7 Gaps covered (2026-12-27)
 
@@ -336,6 +353,128 @@ the DSM Directive from legislation.gov.uk, both mirrors.
   (S-237, S-238), API on its Max plan (S-239); Buzzsprout has a publish API (S-240); no AI policy
   found for Transistor, Buzzsprout or Captivate. A backlog is "almost pointless" for news (S-241).
 
+### 2.8 Second gap round (2026-12-27)
+
+The operator's follow-ups: a better voice, UK law, deeper EU texts, marking, Reddit and the TLDR
+intake (operator, 2026-12-27). Five workers (`survey/survey-I` to `-M`); sources S-243–S-390.
+
+#### 2.8.1 Voice (S-243–S-274)
+
+- **Leaderboard** (Artificial Analysis open weights, read today): Fish Drama 3 leads, but most
+  models above the shortlist fail the licence test (S-243). TTS Arena V2 showed no rankings
+  (S-245).
+- **Gradium Phonon 31M** — Apache-2.0 weights, tokenizer and voices; 11.6x real time on one CPU
+  core; 15 British presets; Elo 1105; released 2026-10-20. Reads raw text with no phoneme
+  conversion or dictionary, splits into sentences; other sizes are CC BY-NC; whether the presets
+  derive from real people is not stated (S-247, S-248, S-249, S-251).
+- **inclusionAI Ming-3.0-tts 0.5B** — MIT, Elo 1175, best-ranked commercially usable model found,
+  claims top pronunciation robustness; GPU only, young repository, one British preset
+  (UK_George) (S-252).
+- **Kokoro-82M** — Elo 1060; British voices graded B- to D by its author; no release since
+  v1.0 (S-254, S-255, S-256).
+- **Out:** Chatterbox retired Aug 2026 (S-253); Voxtral CC BY-NC (S-257); Higgs TTS 3 research
+  licence (S-258); Magpie US voices only, 20 s a call (S-259, S-260); Qwen3-TTS and VoxCPM2 GPU and
+  no British presets (S-261, S-262); NeuTTS 30 s a call (S-265); Dia2 2-minute cap (S-266);
+  Orpheus stale (S-267); Piper's maintained fork is GPL (S-268). Pocket TTS and Kitten 2 Mini
+  not assessed for British voices (S-263, S-264).
+- **GPU cost for Ming** (not RunPod): Modal L4 $0.000206/s, HF Endpoint L4 $0.70–0.80/h,
+  Replicate T4 $0.81/h (S-272, S-273, S-274): roughly 3–6 cents an episode [inference, no
+  measured speed].
+- None of the three watermarks its output (S-247, S-252, S-254).
+
+#### 2.8.2 UK law (S-275–S-320)
+
+Statute quotes are fragments through a summarising fetch tool; check legislation.gov.uk.
+
+- **Named people.** Legitimate interests is "likely to be the most appropriate basis" for
+  journalism (S-280). The special-purposes exemption (DPA 2018 Sch 2 Pt 5 para 26) needs a
+  reasonable belief that publication is in the public interest and regard to the Editors' Code,
+  Ofcom code or BBC guidelines (S-275, S-279). Journalism "is not limited to professional
+  journalists"; keep a clear decision process and a record (S-279). Correct what was wrong when
+  published; archives carry a strong public interest (S-282, S-283). The Data (Use and Access) Act
+  2025 changed only cross-references in para 26; the journalism code is under review (S-275,
+  S-278). A complaints route for controllers since June 2026 is from search snippets only.
+- **Defamation.** Serious harm (S-284); truth, honest opinion, public interest (S-285, S-286,
+  S-287); s.4 weighs "all the circumstances", with verification and right of reply still relevant
+  after Economou (S-288). s.5 covers only others' posts (S-289). One-year limit and single
+  publication rule (S-290, S-291); Scotland similar (S-294, S-295, S-296). No UK AI-defamation
+  judgment; the UK Jurisdiction Taskforce treats AI output as words the user adopts (S-297,
+  S-298).
+- **Copyright.** s.30(2) fair dealing for reporting current events, any work but photographs,
+  with sufficient acknowledgement (S-299, S-300); s.29A TDM is non-commercial only (S-302);
+  headlines and extracts can be protected (S-303, NLA v Meltwater). The March 2026 report
+  announced no TDM legislation (S-304, S-305).
+- **AI labelling in the UK.** No statutory duty (S-306). The Online Safety Act does not reach a
+  publisher's own content [inference from S-307, S-308]; Ofcom's on-demand regime covers moving or
+  still images or legible text, so audio-only is likely out and the YouTube still-image version
+  is a grey area (S-309, S-310).
+- **EU reach.** AI Act Art. 2(1)(c) covers non-EU providers and deployers whose output is used in
+  the Union (S-311, S-312); deployers need no EU representative. EU GDPR needs offering or
+  monitoring (S-318); plain publishing is likely out, analytics or an email list could change
+  that [inference] (S-319).
+
+#### 2.8.3 EU primary texts (S-321–S-330)
+
+EUR-Lex still returned empty pages on every route; the Publications Office archive served the
+official OJ PDFs (`publications.europa.eu/resource/celex/<CELEX>`, then
+`.../cellar/<id>.0006.01/DOC_1`), read in full or in part (S-321–S-324). Both Commission PDFs were
+read this time (S-325, S-326).
+
+- **Guidelines, C(2026) 7702 final, 5.11.2026** (S-325; the July C(2026) 5054 version is no longer
+  served). Third-country providers and deployers are in scope where output is used in the EU,
+  including by posting on the globally accessible internet (paras 10, 13). Modifying a system and
+  running it under your own name makes you its provider; one entity can be provider and deployer
+  (para 15). Open-source systems under Art. 50 must comply (paras 23–24). Reliance on upstream
+  marking is allowed, responsibility stays (para 74). The 50(4) exemption is for text only;
+  fact-checking is the minimum; automated review and cursory approval fail; the responsible
+  person is published (paras 133–138). A voice clone of a newspaper podcast's presenters is a deep
+  fake; a synthetic narrator with no deception as to identity is not (p. 36, para 113(iii)).
+- **Code of Practice, 10 June 2026** (S-326). Two machine-readable layers: signed, time-stamped
+  metadata (1.1.1) and an imperceptible watermark (1.1.2); fingerprinting or logging alone is "not
+  considered sufficient"; a public detection solution (2.1); robustness to common alterations
+  (3.3). Audio-only: a short audible plain-language disclaimer at the beginning, reminders in
+  long-form content "where appropriate" and at least after interruptions (1.1, 1.2.3).
+- **Digital Omnibus** (S-322): replaces 50(7) only; adds Art. 111(4) (pre-August systems had until
+  2 Dec 2026); Art. 99(4)(g) keeps the EUR 15m / 3% cap, with "whichever is lower" for SMEs and
+  small mid-caps.
+- The Service Desk mirror matched the OJ text in the parts compared (S-330).
+
+#### 2.8.4 Marking (S-331–S-362)
+
+- **Claude's text watermark** exists: announced 14 Aug 2026, SynthID-style word-choice marking,
+  automatic, no hidden characters; may be absent on some older models with non-default sampling;
+  detection is a private preview; C2PA only on images Claude generates (S-331, S-332, S-333;
+  the docs page confirmed through Anthropic's documentation search, 2026-12-27). Text watermarks
+  degrade under paraphrase (S-334). It does not mark the audio [inference].
+- **Audio watermarks:** AudioSeal (MIT incl. weights, public detector, survives MP3 and
+  resampling, weak to speed change) (S-335, S-336, S-337); Timbre most robust but GPL (S-344);
+  SilentCipher weights licence unstated (S-342); WavMark fails MP3 (S-343); Perth vendor-only
+  evidence (S-340); AlignMark unbenchmarked (S-345). No scheme survives all distortions (S-337,
+  S-339); no Spotify or YouTube transcoding study found.
+- **Metadata:** c2pa-rs supports MP3 (ID3), WAV, M4A, FLAC; c2patool 0.29.1 (S-346, S-347,
+  S-348); YouTube can label from C2PA (S-350); Apple 1.11 (S-351); `podcast:txt ai-content`
+  (S-352).
+- A stack to test [inference]: default sampling for the Claude watermark; spoken disclaimer;
+  AudioSeal; MP3 at 128 kbps or more; signed C2PA with `trainedAlgorithmicMedia`; feed tag and
+  description line; re-download each platform's copy daily and run the detectors.
+
+#### 2.8.5 Reddit and the TLDR intake (S-363–S-390)
+
+- **Reddit.** All four attempts were refused on Anthropic's side; Anthropic's tools honour
+  robots.txt (S-363, S-364, S-365). Reddit's robots.txt has blocked crawlers without an agreement
+  since 2024; it licenses data to Google and OpenAI (S-371, S-372); Reddit v Anthropic was remanded
+  to state court and survived a dismissal bid in Sept 2026 (S-369, S-370). In late 2026 RSS
+  returns Not Found, anonymous JSON is blocked, old.reddit needs a login, new API sign-ups closed
+  31 Oct and the public API ends March 2027 (S-366, S-367, S-368). Operator tests: `survey-M`
+  §A4.
+- **TLDR AI.** Archive and dated issue pages, RSS at `tldr.tech/api/rss/ai` (one item per issue,
+  no body), robots.txt allows both (S-374–S-377). The terms are silent on automated access and
+  reuse (S-378): use TLDR as a list of links and summarise the originals. The RSS title and the
+  operator's sample disagree on "Grok 1.8" vs "4.8", a reminder to check originals.
+- **Email fallback.** Gmail API, Cloudflare Email Workers (trust the first Authentication-Results
+  header), SES, Postmark, SendGrid Inbound Parse (S-381–S-389); treat newsletter text as untrusted
+  per OWASP LLM01 (S-390).
+
 ## 3. The operator's sources
 
 *Phase 2.* S-1 (read in full), S-2 (not available), S-3 to S-18. Several were already touched by
@@ -349,16 +488,23 @@ the survey (see `phase1` notes in `sources.yaml`).
 
 - **Verifier accuracy on our domain.** No measured recall for number and date errors; HaluEval,
   TRUE, AlignScore and RAGAS not reached (S-20 recommends a seeded test set of our own).
-- **Provider or deployer** — the research says very likely provider (§2.7.2); a lawyer should
-  confirm, with the operator's country known.
-- **Which audio watermark** satisfies the Code, and does it survive Spotify's and YouTube's
-  re-encoding? (S-143, S-144) Not researched; needs a test and a lawyer.
-- **Is a TTS-read script "text" under 50(4), or a deep fake**, and does the operator's review meet
-  the bar? (S-140, S-142) Needs a lawyer.
-- **Mid-episode disclosure** in the final Code: unconfirmed (S-144); the Code and the adopted
-  Guidelines PDFs were not readable.
-- **The operator's country** decides the GDPR journalism exemption and national media and
-  copyright law (S-166) — asked, not yet answered.
+- **Provider and deployer** — the Guidelines support both roles for a UK operator running an
+  open-source voice under its own name (S-325 paras 10, 13, 15); a lawyer should confirm.
+- **Does AudioSeal plus C2PA survive Spotify's, Apple's and YouTube's re-encoding?** No study
+  found (S-337, S-339); needs a test on our own published files.
+- **Does the operator's review meet the bar for the script** (fact-checking, published editor
+  details)? The Guidelines set the test (S-325 paras 133–138); the audio is not covered either way.
+- **Mid-episode reminders** for a 5–10 minute episode: the Code says "where appropriate" and after
+  interruptions (S-326 Measure 1.2.3); with no ads, a start-only disclaimer may suffice
+  [inference].
+- **Phonon's preset voices**: do any derive from identifiable people? Ask Gradium in writing
+  (S-249).
+- **No voice has been heard.** A blind local bake-off of Phonon, Ming and Kokoro on one 1,300-word
+  script (`survey-I`).
+- **UK points for a lawyer:** a written journalism-exemption policy for an individual; a defamation
+  protocol, and whether a second-LLM check counts as verification; Ofcom notification for the
+  YouTube version; media liability insurance (`survey-J`).
+- **TLDR's sending time** and sender domain (for the email fallback) are not published (S-376).
 - **YouTube.** "Cannot contain advertisements" (S-228); the Data API quota and verification rules
   conflict between doc versions (S-230); RSS ingestion has no AI flag (S-228).
 - **Transistor**: does a show keep its episodes when private becomes public? No AI policy found
@@ -371,8 +517,8 @@ the survey (see `phase1` notes in `sources.yaml`).
   (S-31)
 - **Podcast Index "low-effort AI" criteria**, and whether other directories use that list (S-66).
 - **Audience.** No retention data for single-narrator AI news (S-70).
-- **Still unreachable:** Reddit (fetch refused, search API 400), EUR-Lex (empty pages; mirrors
-  used), S-2 (not supplied).
+- **Still unreachable:** Reddit (closed, §2.8.5), EUR-Lex HTML (the Publications Office archive
+  serves the same OJ texts), the July 2026 Guidelines version, S-2 (not supplied).
 
 ## 6. Red flags and unread sources
 
@@ -388,6 +534,13 @@ the survey (see `phase1` notes in `sources.yaml`).
   requires prominent disclosure" (S-236 is used instead), "35.4% of new podcast feeds are AI", and
   "YouTube terminated 16 channels"; none is used.
 - **Unofficial mirror:** BBC guidance surfaced on bbcbreakingnews.pages.dev; not used.
+- **Gradium blog (S-250):** a link labelled "Hey AI, look over here" pointing to `/llm-info`; not
+  followed. Several Hugging Face model cards carry "paste this into your coding agent" blocks;
+  ignored.
+- **The Register** redirected bots to a pay-per-crawl gateway (`tollbit.theregister.com`); not
+  followed.
+- **RunPod is excluded** from all further research (operator, 2026-12-27).
+- Reports I–M otherwise found no page addressing AI readers.
 
 **Process note.** One research worker ran a single read-only `grep` over a page it had saved
 locally, against the instruction to use no shell. Nothing was written or run beyond that.
@@ -407,6 +560,11 @@ locally, against the instruction to use no shell. Nothing was written or run bey
   pages (blocked); Légifrance, CNIL's press recommendation and the full Hurbain, Satamedia and
   Buivids judgments (not attempted). Legal texts from mirrors are quoted in fragments and need
   checking against the Official Journal.
+- Second round (I–M): ico.org.uk (403, a mirror used), Ofcom (403), BAILII and the Supreme Court
+  (Serafin), the Economou PDF (binary), EDPB scope guidelines (404), AI Act recital 22 (429);
+  Ming's Hugging Face card (401); TTS Arena V2 rankings (empty); the RAW-Bench PDF (binary);
+  Reddit's own policy pages (refused or 403, so Reddit terms are from secondary sources); the
+  unread pages of S-325 and S-326 listed in `survey-K`.
 - Content cautions: S-103 is a vendor post drafted with AI; S-71 is AI-written and self-reported; S-65's author runs a competing company;
   the AI-slop percentages in S-66 and S-67 come from a classifier and swing by window; S-8 mislabels
   Higgs's license.

@@ -2275,3 +2275,1335 @@
   status: "full"
   claim: >-
     The first trusted source: about 15 one-paragraph items in six sections (headlines, deep dives, engineering, miscellaneous, quick links), each a pointer to an original article. The pasted plain text carries no article URLs, so the pipeline needs the HTML email or the web issue to reach the originals.
+- id: S-243
+  url: "https://artificialanalysis.ai/text-to-speech/leaderboard/open-weights"
+  title: "Speech Arena Leaderboard (open weights) (Artificial Analysis, Live; © 2026)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full table via fetch"
+  claim: "Speech Arena Leaderboard (open weights)"
+  report: survey/survey-I-voice.md
+- id: S-244
+  url: "https://alphasignal.ai/news/artificial-analysis-fixes-the-benchmark-that-let-bad-tts-models-win.md"
+  title: "AA fixes the benchmark… (AlphaSignal, 2026-07-08)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: "AA fixes the benchmark…"
+  report: survey/survey-I-voice.md
+- id: S-245
+  url: "https://huggingface.co/spaces/TTS-AGI/TTS-Arena-V2"
+  title: "TTS Arena V2 (TTS-AGI / HF, Live)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Page rendered no rankings"
+  claim: "TTS Arena V2"
+  report: survey/survey-I-voice.md
+- id: S-246
+  url: "https://www.offlinetts.com/blog/tts-arena-leaderboard-2026/"
+  title: "TTS Arena Leaderboard 2026 (offlinetts, 2026-05-06, upd. 2026-09-30)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: "TTS Arena Leaderboard 2026"
+  report: survey/survey-I-voice.md
+- id: S-247
+  url: "https://huggingface.co/gradium/phonon-31m-en"
+  title: "phonon-31m-en (Gradium / HF, Undated)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: "phonon-31m-en"
+  report: survey/survey-I-voice.md
+- id: S-248
+  url: "https://gradium.ai/blog/release-phonon-open-weight"
+  title: "Introducing Phonon (Gradium, 2026-10-20)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: "Introducing Phonon"
+  report: survey/survey-I-voice.md
+- id: S-249
+  url: "https://huggingface.co/gradium/phonon-voices"
+  title: "phonon-voices (Gradium / HF, Undated)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: "phonon-voices"
+  report: survey/survey-I-voice.md
+- id: S-250
+  url: "https://gradium.ai/blog/phonon-update-may-2026"
+  title: "Phonon update (Gradium, 2026-05-26 (+ Oct note))"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: "Phonon update"
+  report: survey/survey-I-voice.md
+- id: S-251
+  url: "https://github.com/gradium-ai/xn-ptts"
+  title: "xn-ptts (Gradium, Undated)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full README"
+  claim: "xn-ptts"
+  report: survey/survey-I-voice.md
+- id: S-252
+  url: "https://github.com/inclusionAI/Ming-3.0-tts"
+  title: "Ming-3.0-tts (inclusionAI, 2026-10)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full README"
+  claim: "Ming-3.0-tts"
+  report: survey/survey-I-voice.md
+- id: S-253
+  url: "https://github.com/resemble-ai/chatterbox"
+  title: "chatterbox (Resemble AI, Undated)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full README"
+  claim: "chatterbox"
+  report: survey/survey-I-voice.md
+- id: S-254
+  url: "https://huggingface.co/hexgrad/Kokoro-82M"
+  title: "Kokoro-82M (hexgrad, v1.0 2025-01-27)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: "Kokoro-82M"
+  report: survey/survey-I-voice.md
+- id: S-255
+  url: "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md"
+  title: "VOICES.md (hexgrad, Undated)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full (British section)"
+  claim: "VOICES.md"
+  report: survey/survey-I-voice.md
+- id: S-256
+  url: "https://github.com/hexgrad/kokoro"
+  title: "kokoro (hexgrad, Undated)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "README view"
+  claim: "kokoro"
+  report: survey/survey-I-voice.md
+- id: S-257
+  url: "https://huggingface.co/mistralai/Voxtral-4B-TTS-2603"
+  title: "Voxtral-4B-TTS-2603 (Mistral, Paper 2026-03-26)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: "Voxtral-4B-TTS-2603"
+  report: survey/survey-I-voice.md
+- id: S-258
+  url: "https://huggingface.co/bosonai/higgs-audio-v3-tts-4b"
+  title: "Higgs TTS 3 (Boson AI, 2026)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full card (LICENSE file not opened)"
+  claim: "Higgs TTS 3"
+  report: survey/survey-I-voice.md
+- id: S-259
+  url: "https://huggingface.co/nvidia/magpie_tts_multilingual_357m"
+  title: "Magpie TTS Multilingual (NVIDIA, v2607 2026-07-21)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: "Magpie TTS Multilingual"
+  report: survey/survey-I-voice.md
+- id: S-260
+  url: "https://docs.nvidia.com/nim/speech/26.07.0/tts/voices.html"
+  title: "Voices and Emotional Styles (NVIDIA, 26.07)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: "Voices and Emotional Styles"
+  report: survey/survey-I-voice.md
+- id: S-261
+  url: "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice"
+  title: "Qwen3-TTS CustomVoice (Qwen, Paper 2026-01-22)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: "Qwen3-TTS CustomVoice"
+  report: survey/survey-I-voice.md
+- id: S-262
+  url: "https://huggingface.co/openbmb/VoxCPM2"
+  title: "VoxCPM2 (OpenBMB, 2026)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: "VoxCPM2"
+  report: survey/survey-I-voice.md
+- id: S-263
+  url: "https://huggingface.co/kyutai/pocket-tts"
+  title: "pocket-tts (Kyutai, Report 2026-01-13)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: "pocket-tts"
+  report: survey/survey-I-voice.md
+- id: S-264
+  url: "https://huggingface.co/KittenML/kitten-tts-2-mini"
+  title: "kitten-tts-2-mini (KittenML, Undated)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: "kitten-tts-2-mini"
+  report: survey/survey-I-voice.md
+- id: S-265
+  url: "https://github.com/neuphonic/neuTTS"
+  title: "neuTTS (Neuphonic, Undated (cites Dec 2026))"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full README"
+  claim: "neuTTS"
+  report: survey/survey-I-voice.md
+- id: S-266
+  url: "https://raw.githubusercontent.com/nari-labs/dia2/HEAD/README.md"
+  title: "Dia2 README (Nari Labs, Undated)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: "Dia2 README"
+  report: survey/survey-I-voice.md
+- id: S-267
+  url: "https://github.com/canopyai/Orpheus-TTS"
+  title: "Orpheus-TTS (Canopy Labs, Last dated update May 2025)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "README"
+  claim: "Orpheus-TTS"
+  report: survey/survey-I-voice.md
+- id: S-268
+  url: "https://github.com/OHF-Voice/piper1-gpl"
+  title: "piper1-gpl (Open Home Foundation, Undated)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "README"
+  claim: "piper1-gpl"
+  report: survey/survey-I-voice.md
+- id: S-269
+  url: "https://www.yaps.ai/blog/best-local-tts-models"
+  title: "Best Local TTS Models in 2026 (Yaps, 2026-10-10)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: "Best Local TTS Models in 2026"
+  report: survey/survey-I-voice.md
+- id: S-270
+  url: "https://llmconfigurator.com/en/blog/local-voice-models-2026"
+  title: "Local Voice AI in 2026 (llmconfigurator, 2026-10-25)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: "Local Voice AI in 2026"
+  report: survey/survey-I-voice.md
+- id: S-271
+  url: "https://quantacloud.net/guides/open-source-tts-models"
+  title: "Open-Source TTS Models Compared (QuantaCloud, Undated)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: "Open-Source TTS Models Compared"
+  report: survey/survey-I-voice.md
+- id: S-272
+  url: "https://modal.com/pricing"
+  title: "Pricing (Modal, Live)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: "Pricing"
+  report: survey/survey-I-voice.md
+- id: S-273
+  url: "https://replicate.com/pricing"
+  title: "Pricing (Replicate, Live)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: "Pricing"
+  report: survey/survey-I-voice.md
+- id: S-274
+  url: "https://huggingface.co/docs/inference-endpoints/pricing"
+  title: "Inference Endpoints pricing (Hugging Face, Live)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: "Inference Endpoints pricing"
+  report: survey/survey-I-voice.md
+- id: S-275
+  url: "https://www.legislation.gov.uk/ukpga/2018/12/schedule/2/part/5"
+  title: "DPA 2018 Sch 2 Pt 5 (legislation.gov.uk, current to 2026)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "full (summarised, short quotes)"
+  claim: "Para 26 text and codes, DUAA consequential amendments"
+  report: survey/survey-J-uk-law.md
+- id: S-276
+  url: "https://www.legislation.gov.uk/eur/2016/679/article/17"
+  title: "UK GDPR Art 17 (legislation.gov.uk, current)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "full"
+  claim: "17(3)(a) unchanged by DUAA"
+  report: survey/survey-J-uk-law.md
+- id: S-277
+  url: "https://cy.ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-and-journalism-code-of-practice/journalism-code/"
+  title: "Journalism code (index) (ICO, in force 22 Feb 2024)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "full"
+  claim: "Status and dates, under DUAA review"
+  report: survey/survey-J-uk-law.md
+- id: S-278
+  url: "https://cy.ico.org.uk/.../journalism-code/about-this-code/"
+  title: "About this code (ICO, —)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "full"
+  claim: "Statutory code, applies to anyone doing journalism"
+  report: survey/survey-J-uk-law.md
+- id: S-279
+  url: "https://cy.ico.org.uk/.../journalism-code/apply-the-journalism-exemption"
+  title: "Apply the journalism exemption (ICO, —)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "full"
+  claim: "Citizen journalism included, reasonable belief, records"
+  report: survey/survey-J-uk-law.md
+- id: S-280
+  url: "https://cy.ico.org.uk/.../journalism-code/use-personal-information-lawfully/"
+  title: "Use personal information lawfully (ICO, —)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "full"
+  claim: "Legitimate interests, SCD/criminal data conditions"
+  report: survey/survey-J-uk-law.md
+- id: S-281
+  url: "https://www.legislation.gov.uk/ukpga/2018/12/schedule/1/part/2/crossheading/journalism-etc-in-connection-with-unlawful-acts-and-dishonesty-etc"
+  title: "DPA Sch 1 para 13 (legislation.gov.uk, current)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "full"
+  claim: "Journalism condition for SCD/criminal data"
+  report: survey/survey-J-uk-law.md
+- id: S-282
+  url: "https://cy.ico.org.uk/.../journalism-code/use-accurate-personal-information/"
+  title: "Use accurate personal information (ICO, —)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "full"
+  claim: "Accuracy, sources, online material"
+  report: survey/survey-J-uk-law.md
+- id: S-283
+  url: "https://cy.ico.org.uk/.../journalism-code/help-people-to-use-their-rights/"
+  title: "Help people to use their rights (ICO, —)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "full"
+  claim: "Erasure, archives, rectification"
+  report: survey/survey-J-uk-law.md
+- id: S-284
+  url: "https://www.legislation.gov.uk/ukpga/2013/26/section/1"
+  title: "Defamation Act 2013 s.1 (legislation.gov.uk, —)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "full"
+  claim: "Serious harm"
+  report: survey/survey-J-uk-law.md
+- id: S-285
+  url: "https://www.legislation.gov.uk/ukpga/2013/26/section/2"
+  title: "s.2 (legislation.gov.uk, —)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "full"
+  claim: "Truth"
+  report: survey/survey-J-uk-law.md
+- id: S-286
+  url: "https://www.legislation.gov.uk/ukpga/2013/26/section/3"
+  title: "s.3 (legislation.gov.uk, —)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "full"
+  claim: "Honest opinion"
+  report: survey/survey-J-uk-law.md
+- id: S-287
+  url: "https://www.legislation.gov.uk/ukpga/2013/26/section/4"
+  title: "s.4 (legislation.gov.uk, —)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "full"
+  claim: "Public interest"
+  report: survey/survey-J-uk-law.md
+- id: S-288
+  url: "https://inforrm.org/2018/12/05/case-law-economou-v-de-freitas-court-of-appeal-guidance-on-public-interest-defence-dominic-garner/"
+  title: "Economou CA case note (Inforrm, 5 Dec 2018)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "full"
+  claim: "Reynolds factors relevant, role-sensitive"
+  report: survey/survey-J-uk-law.md
+- id: S-289
+  url: "https://www.legislation.gov.uk/ukpga/2013/26/section/5"
+  title: "s.5 (legislation.gov.uk, —)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "full"
+  claim: "Covers others' posts only"
+  report: survey/survey-J-uk-law.md
+- id: S-290
+  url: "https://www.legislation.gov.uk/ukpga/2013/26/section/8"
+  title: "s.8 (legislation.gov.uk, —)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "full"
+  claim: "Single publication rule"
+  report: survey/survey-J-uk-law.md
+- id: S-291
+  url: "https://www.legislation.gov.uk/ukpga/1980/58/section/4A"
+  title: "Limitation Act 1980 s.4A (legislation.gov.uk, —)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "full"
+  claim: "1-year limit"
+  report: survey/survey-J-uk-law.md
+- id: S-292
+  url: "https://www.legislation.gov.uk/ukpga/2013/26/section/10"
+  title: "s.10 (legislation.gov.uk, —)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "full"
+  claim: "Secondary parties"
+  report: survey/survey-J-uk-law.md
+- id: S-293
+  url: "https://www.legislation.gov.uk/ukpga/2013/26/section/13"
+  title: "s.13 (legislation.gov.uk, —)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "full"
+  claim: "Removal orders"
+  report: survey/survey-J-uk-law.md
+- id: S-294
+  url: "https://www.legislation.gov.uk/asp/2021/10/contents"
+  title: "Defamation (Scotland) Act 2021 contents (legislation.gov.uk, —)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "full"
+  claim: "Structure"
+  report: survey/survey-J-uk-law.md
+- id: S-295
+  url: "https://www.legislation.gov.uk/asp/2021/10/section/1"
+  title: "s.1 (legislation.gov.uk, —)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "full"
+  claim: "Serious harm (Scotland)"
+  report: survey/survey-J-uk-law.md
+- id: S-296
+  url: "https://www.legislation.gov.uk/asp/2021/10/section/32"
+  title: "s.32 (legislation.gov.uk, —)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "full"
+  claim: "1 year, single publication"
+  report: survey/survey-J-uk-law.md
+- id: S-297
+  url: "https://inforrm.org/2025/11/21/ai-liability-in-defamation-part-2-the-uk-rosalind-english/"
+  title: "AI liability in defamation pt 2 (Inforrm, 21 Nov 2025)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "full"
+  claim: "No UK judgment yet"
+  report: survey/survey-J-uk-law.md
+- id: S-298
+  url: "https://cms.law/en/gbr/legal-updates/ukjt-comments-on-ai-and-defamation"
+  title: "UKJT comments on AI and defamation (CMS, 21 Sep 2026)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "full"
+  claim: "Adopting AI output means you are the publisher"
+  report: survey/survey-J-uk-law.md
+- id: S-299
+  url: "https://www.legislation.gov.uk/ukpga/1988/48/section/30"
+  title: "CDPA s.30 (legislation.gov.uk, —)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "full"
+  claim: "News reporting fair dealing"
+  report: survey/survey-J-uk-law.md
+- id: S-300
+  url: "https://www.legislation.gov.uk/ukpga/1988/48/section/178"
+  title: "CDPA s.178 (legislation.gov.uk, —)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "partial"
+  claim: "Sufficient acknowledgement"
+  report: survey/survey-J-uk-law.md
+- id: S-301
+  url: "https://www.gov.uk/guidance/exceptions-to-copyright"
+  title: "Exceptions to copyright (IPO/gov.uk, 4 Jan 2021)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "full"
+  claim: "Fairness factors, photo exclusion"
+  report: survey/survey-J-uk-law.md
+- id: S-302
+  url: "https://www.legislation.gov.uk/ukpga/1988/48/section/29A"
+  title: "CDPA s.29A (legislation.gov.uk, —)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "full"
+  claim: "Non-commercial TDM only"
+  report: survey/survey-J-uk-law.md
+- id: S-303
+  url: "https://www.scl.org/2175-nla-v-meltwater-court-of-appeal-judgment-handed-down/"
+  title: "NLA v Meltwater CA (SCL, 2011)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "full"
+  claim: "Headlines and extracts can be protected"
+  report: survey/survey-J-uk-law.md
+- id: S-304
+  url: "https://www.gov.uk/government/publications/report-and-impact-assessment-on-copyright-and-artificial-intelligence/report-on-copyright-and-artificial-intelligence"
+  title: "Report on Copyright and AI (DSIT/IPO, 18 Mar 2026)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "chars 0–200k of 365k"
+  claim: "Opt-out dropped, no legislation, labelling voluntary"
+  report: survey/survey-J-uk-law.md
+- id: S-305
+  url: "https://www.gov.uk/government/publications/copyright-and-artificial-intelligence-progress-report"
+  title: "s.137 progress statement (gov.uk, Dec 2025)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "search snippet only"
+  claim: "Preceded report"
+  report: survey/survey-J-uk-law.md
+- id: S-306
+  url: "https://www.reedsmith.com/articles/ai-transparency-in-the-uk-and-eu-what-s-the-latest/"
+  title: "AI transparency UK/EU (Reed Smith, 23 Feb 2026)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "full"
+  claim: "No UK labelling law"
+  report: survey/survey-J-uk-law.md
+- id: S-307
+  url: "https://www.legislation.gov.uk/ukpga/2023/50/section/3"
+  title: "OSA s.3 (legislation.gov.uk, —)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "partial"
+  claim: "U2U and search definitions"
+  report: survey/survey-J-uk-law.md
+- id: S-308
+  url: "https://www.legislation.gov.uk/ukpga/2023/50/schedule/1"
+  title: "OSA Sch 1 (legislation.gov.uk, —)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "para 4"
+  claim: "Comments on provider content exempt"
+  report: survey/survey-J-uk-law.md
+- id: S-309
+  url: "https://www.legislation.gov.uk/ukpga/2003/21/section/368A"
+  title: "CA 2003 s.368A (legislation.gov.uk, —)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "full"
+  claim: "ODPS conditions"
+  report: survey/survey-J-uk-law.md
+- id: S-310
+  url: "https://www.legislation.gov.uk/ukpga/2003/21/section/368ZA"
+  title: "CA 2003 s.368ZA (legislation.gov.uk, —)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "full"
+  claim: "Images or legible text"
+  report: survey/survey-J-uk-law.md
+- id: S-311
+  url: "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-2"
+  title: "AI Act Art 2 (consolidated) (European Commission, as at 27 Jul 2026)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "partial"
+  claim: "2(1)(c), 2(10)"
+  report: survey/survey-J-uk-law.md
+- id: S-312
+  url: "https://www.williamfry.com/knowledge/a-practical-guide-to-the-extraterritorial-reach-of-the-ai-act/"
+  title: "Extraterritorial reach (William Fry, 23 Jul 2024)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "full"
+  claim: "Representatives for providers only"
+  report: survey/survey-J-uk-law.md
+- id: S-313
+  url: "https://artificialintelligenceact.eu/article/3/"
+  title: "AI Act Art 3 (FLI (unofficial), —)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "partial"
+  claim: "Deployer, deep fake"
+  report: survey/survey-J-uk-law.md
+- id: S-314
+  url: "https://artificialintelligenceact.eu/article/50/"
+  title: "AI Act Art 50 (FLI (unofficial), —)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "partial"
+  claim: "50(2), 50(4) text"
+  report: survey/survey-J-uk-law.md
+- id: S-315
+  url: "https://digital-strategy.ec.europa.eu/policies/guidelines-transparency-ai-generated-content"
+  title: "Guidelines overview (European Commission, updated 1 Dec 2026)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "full"
+  claim: "Applies from 2 Aug 2026"
+  report: survey/survey-J-uk-law.md
+- id: S-316
+  url: "https://digital-strategy.ec.europa.eu/en/library/guidelines-transparency-obligations-providers-and-deployers-ai-systems"
+  title: "Art 50 guidelines landing (European Commission, 20 Jul 2026 / 5 Nov 2026)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "full"
+  claim: "Guidelines exist, PDF link"
+  report: survey/survey-J-uk-law.md
+- id: S-317
+  url: "https://digital-strategy.ec.europa.eu/en/faqs/guidelines-and-code-practice-transparent-ai-systems"
+  title: "Q&A (European Commission, —)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "full"
+  claim: "No scope detail"
+  report: survey/survey-J-uk-law.md
+- id: S-318
+  url: "https://gdpr-info.eu/art-3-gdpr/"
+  title: "GDPR Art 3 (gdpr-info (unofficial), —)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "full"
+  claim: "3(2) text"
+  report: survey/survey-J-uk-law.md
+- id: S-319
+  url: "https://gdpr-info.eu/art-27-gdpr/"
+  title: "GDPR Art 27 (gdpr-info, —)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "full"
+  claim: "Representative, occasional exception"
+  report: survey/survey-J-uk-law.md
+- id: S-320
+  url: "https://gdpr-info.eu/art-85-gdpr/"
+  title: "GDPR Art 85 (gdpr-info, —)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "full"
+  claim: "National journalism derogations"
+  report: survey/survey-J-uk-law.md
+- id: S-321
+  url: "http://publications.europa.eu/resource/cellar/dc8116a1-3fe6-11ef-865a-01aa75ed71a1.0006.01/DOC_1"
+  title: "Regulation (EU) 2024/1689 (AI Act), OJ L 12.7.2024 (Publications Office of the EU, 12.7.2024)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "WebFetch saved PDF → Read tool pp. 33–37, 45–50, 81–84, 115–117, 123"
+  claim: "Regulation (EU) 2024/1689 (AI Act), OJ L 12.7.2024"
+  report: survey/survey-K-eu-primary.md
+- id: S-322
+  url: "http://publications.europa.eu/resource/cellar/b459c07f-86fb-11f1-bf5e-01aa75ed71a1.0006.01/DOC_1"
+  title: "Regulation (EU) 2026/1744 (Digital Omnibus on AI), OJ L 24.7.2026 (Publications Office, 24.7.2026)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Saved PDF → Read pp. 1, 22–28, 34–38, 41"
+  claim: "Regulation (EU) 2026/1744 (Digital Omnibus on AI), OJ L 24.7.2026"
+  report: survey/survey-K-eu-primary.md
+- id: S-323
+  url: "http://publications.europa.eu/resource/cellar/214471fe-786e-11e9-9f05-01aa75ed71a1.0006.01/DOC_1"
+  title: "Directive (EU) 2019/790 (DSM Copyright), OJ L 130 (Publications Office, 17.5.2019)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Saved PDF → Read pp. 21–23, 27–29"
+  claim: "Directive (EU) 2019/790 (DSM Copyright), OJ L 130"
+  report: survey/survey-K-eu-primary.md
+- id: S-324
+  url: "http://publications.europa.eu/resource/cellar/3e485e15-11bd-11e6-ba9a-01aa75ed71a1.0006.01/DOC_1"
+  title: "Regulation (EU) 2016/679 (GDPR), OJ L 119 (Publications Office, 4.5.2016)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Saved PDF → Read pp. 32–33, 83–84"
+  claim: "Regulation (EU) 2016/679 (GDPR), OJ L 119"
+  report: survey/survey-K-eu-primary.md
+- id: S-325
+  url: "https://ec.europa.eu/newsroom/dae/redirection/document/131215"
+  title: "Guidelines on the implementation of the transparency obligations … Article 50 — C(2026) 7702 final (European Commission, 5.11.2026)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Saved PDF → Read pp. 1–4, 6–11, 21–30, 34–51"
+  claim: "Guidelines on the implementation of the transparency obligations … Article 50 — C(2026) 7702 final"
+  report: survey/survey-K-eu-primary.md
+- id: S-326
+  url: "https://ec.europa.eu/newsroom/dae/redirection/document/129555"
+  title: "Code of Practice on Transparency of AI-Generated Content (Commission-facilitated, independent chairs, 10.6.2026 (PDF metadata; Commission page))"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Saved PDF → Read pp. 1–12, 17, 26–33, 35–36"
+  claim: "Code of Practice on Transparency of AI-Generated Content"
+  report: survey/survey-K-eu-primary.md
+- id: S-327
+  url: "https://digital-strategy.ec.europa.eu/en/library/guidelines-transparency-obligations-providers-and-deployers-ai-systems"
+  title: "Guidelines library page (European Commission, 20.7.2026, upd. 5.11.2026)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "WebFetch summary"
+  claim: "Guidelines library page"
+  report: survey/survey-K-eu-primary.md
+- id: S-328
+  url: "https://digital-strategy.ec.europa.eu/en/policies/code-practice-ai-generated-content"
+  title: "Code of Practice policy page (European Commission, upd. 25.11.2026)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "WebFetch summary"
+  claim: "Code of Practice policy page"
+  report: survey/survey-K-eu-primary.md
+- id: S-329
+  url: "https://digital-strategy.ec.europa.eu/en/news/commission-publishes-guidelines-transparency-obligations-providers-and-deployers-certain-ai-systems"
+  title: "News: Commission publishes guidelines… (European Commission, 20.7.2026, upd. 27.7.2026)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "WebFetch summary"
+  claim: "News: Commission publishes guidelines…"
+  report: survey/survey-K-eu-primary.md
+- id: S-330
+  url: "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50 , /article-2 , /article-3 , /article-111"
+  title: "AI Act Service Desk article pages (European Commission (AI Office), consolidated as at 27.7.2026)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "WebFetch summaries (quotes limited to 125 chars)"
+  claim: "AI Act Service Desk article pages"
+  report: survey/survey-K-eu-primary.md
+- id: S-331
+  url: "https://www.anthropic.com/news/claude-text-watermark"
+  title: "How Claude's text watermark works (Anthropic, 2026-08-14 (upd. 09-01))"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full (via fetch summary)"
+  claim: "How Claude's text watermark works"
+  report: survey/survey-L-marking.md
+- id: S-332
+  url: "https://support.claude.com/en/articles/16266773-how-claude-labels-ai-generated-content"
+  title: "How Claude labels AI-generated content (Anthropic, \"updated this week\")"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: "How Claude labels AI-generated content"
+  report: survey/survey-L-marking.md
+- id: S-333
+  url: "https://platform.claude.com/docs/en/build-with-claude/text-watermark"
+  title: "Text watermark (Anthropic, n.d.)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: "Text watermark"
+  report: survey/survey-L-marking.md
+- id: S-334
+  url: "https://arxiv.org/html/2508.20228v2"
+  title: "Robustness Assessment … SynthID (arXiv, 2025-10-21)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Key results"
+  claim: "Robustness Assessment … SynthID"
+  report: survey/survey-L-marking.md
+- id: S-335
+  url: "https://github.com/facebookresearch/audioseal"
+  title: "AudioSeal (Meta, v0.2 2025-12-12)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "README"
+  claim: "AudioSeal"
+  report: survey/survey-L-marking.md
+- id: S-336
+  url: "https://arxiv.org/html/2406.06979v2"
+  title: "AudioMarkBench (arXiv/NeurIPS, 2024-11-13)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Partial (text, not figures)"
+  claim: "AudioMarkBench"
+  report: survey/survey-L-marking.md
+- id: S-337
+  url: "https://arxiv.org/html/2503.19176v2"
+  title: "SoK: How Robust is Audio Watermarking… (arXiv, 2025-03)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "First 100k of 118k chars"
+  claim: "SoK: How Robust is Audio Watermarking…"
+  report: survey/survey-L-marking.md
+- id: S-338
+  url: "https://arxiv.org/abs/2505.19663v2"
+  title: "RAW-Bench (arXiv/INTERSPEECH, 2025-05-28)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Abstract only"
+  claim: "RAW-Bench"
+  report: survey/survey-L-marking.md
+- id: S-339
+  url: "https://arxiv.org/html/2504.10782v1"
+  title: "Deep Audio Watermarks are Shallow (arXiv, 2025-04-15)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Abstract and results"
+  claim: "Deep Audio Watermarks are Shallow"
+  report: survey/survey-L-marking.md
+- id: S-340
+  url: "https://github.com/resemble-ai/Perth"
+  title: "Perth (Resemble AI, n.d.)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "README"
+  claim: "Perth"
+  report: survey/survey-L-marking.md
+- id: S-341
+  url: "https://github.com/resemble-ai/chatterbox"
+  title: "Chatterbox (Resemble AI, archived Aug 2026)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "README"
+  claim: "Chatterbox"
+  report: survey/survey-L-marking.md
+- id: S-342
+  url: "https://github.com/sony/silentcipher"
+  title: "SilentCipher (Sony, n.d.)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "README"
+  claim: "SilentCipher"
+  report: survey/survey-L-marking.md
+- id: S-343
+  url: "https://github.com/wavmark/wavmark"
+  title: "WavMark (—, n.d.)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "README"
+  claim: "WavMark"
+  report: survey/survey-L-marking.md
+- id: S-344
+  url: "https://github.com/TimbreWatermarking/TimbreWatermarking"
+  title: "Timbre watermarking (—, NDSS 2024)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "README"
+  claim: "Timbre watermarking"
+  report: survey/survey-L-marking.md
+- id: S-345
+  url: "https://huggingface.co/haiyunli/AlignMark"
+  title: "AlignMark (—, ICME 2026)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Model card"
+  claim: "AlignMark"
+  report: survey/survey-L-marking.md
+- id: S-346
+  url: "https://github.com/contentauth/c2pa-rs/blob/main/docs/supported-formats.md"
+  title: "Supported formats (CAI/Adobe, n.d.)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: "Supported formats"
+  report: survey/survey-L-marking.md
+- id: S-347
+  url: "https://docs.rs/crate/c2pa/0.81.0/source/src/asset_handlers/mp3_io.rs"
+  title: "mp3_io.rs (c2pa crate, v0.81.0)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Excerpt"
+  claim: "mp3_io.rs"
+  report: survey/survey-L-marking.md
+- id: S-348
+  url: "https://docs.rs/c2patool/"
+  title: "c2patool (docs.rs, 0.29.1, 2026-12-11)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Page"
+  claim: "c2patool"
+  report: survey/survey-L-marking.md
+- id: S-349
+  url: "https://c2pa.org/wp-content/uploads/sites/33/2026/07/Content-Credentials-Deployment-Guidance.pdf"
+  title: "Content Credentials Deployment Guidance (C2PA, 2026-07)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Partial"
+  claim: "Content Credentials Deployment Guidance"
+  report: survey/survey-L-marking.md
+- id: S-350
+  url: "https://support.google.com/youtube/answer/14328491"
+  title: "Disclosing use of GenAI content (YouTube, n.d.)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: "Disclosing use of GenAI content"
+  report: survey/survey-L-marking.md
+- id: S-351
+  url: "https://podcasters.apple.com/support/891-content-and-subscription-guidelines"
+  title: "Content Requirements (Apple, n.d.)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "AI section"
+  claim: "Content Requirements"
+  report: survey/survey-L-marking.md
+- id: S-352
+  url: "https://github.com/Podcastindex-org/podcast-namespace/blob/main/docs/tags/txt.md"
+  title: "podcast:txt (Podcast Index, n.d.)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: "podcast:txt"
+  report: survey/survey-L-marking.md
+- id: S-353
+  url: "https://castos.com/ai-content-disclosure/"
+  title: "AI content disclosure (Castos, 2026-11-05)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: "AI content disclosure"
+  report: survey/survey-L-marking.md
+- id: S-354
+  url: "https://newsroom.spotify.com/2026-08-11/ai-persona-badges-transparency/"
+  title: "AI Persona badges (Spotify, 2026-08-11)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: "AI Persona badges"
+  report: survey/survey-L-marking.md
+- id: S-355
+  url: "https://digital-strategy.ec.europa.eu/en/faqs/code-practice-transparency-ai-generated-content"
+  title: "Code FAQ (European Commission, 2026-06-10)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: "Code FAQ"
+  report: survey/survey-L-marking.md
+- id: S-356
+  url: "https://digital-strategy.ec.europa.eu/policies/code-practice-ai-generated-content"
+  title: "Code policy page (European Commission, n.d.)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Links only"
+  claim: "Code policy page"
+  report: survey/survey-L-marking.md
+- id: S-357
+  url: "https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act"
+  title: "Art 50 FAQ (European Commission, n.d.)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: "Art 50 FAQ"
+  report: survey/survey-L-marking.md
+- id: S-358
+  url: "https://www.dlapiper.com/en-us/insights/publications/2026/07/what-the-eus-new-code-of-practice-means"
+  title: "What the EU's new Code means (DLA Piper, 2026-07-16)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: "What the EU's new Code means"
+  report: survey/survey-L-marking.md
+- id: S-359
+  url: "https://www.freshfields.com/en/our-thinking/blogs/technology-quotient/eu-ai-act-unpacked-33-the-final-code-of-practice-on-transparency-of-ai-generate-102n4yx"
+  title: "EU AI Act unpacked #33 (Freshfields, 2026-06-25)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: "EU AI Act unpacked #33"
+  report: survey/survey-L-marking.md
+- id: S-360
+  url: "https://www.paulweiss.com/insights/client-memos/eu-finalises-transparency-rules-for-ai-generated-content"
+  title: "EU finalises transparency rules (Paul Weiss, 2026-08-04)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: "EU finalises transparency rules"
+  report: survey/survey-L-marking.md
+- id: S-361
+  url: "https://techpolicy.press/the-eus-ai-transparency-code-of-practice-explained"
+  title: "Code explained (Tech Policy Press, 2026-06-24)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: "Code explained"
+  report: survey/survey-L-marking.md
+- id: S-362
+  url: "https://www.cuatrecasas.com/en/global/technology-digital-media/art/code-practice-transparency-ai-generated-content"
+  title: "Code summary (Cuatrecasas, 2026-07-15)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: "Code summary"
+  report: survey/survey-L-marking.md
+- id: S-363
+  url: "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler"
+  title: "Does Anthropic crawl data from the web… (Anthropic, upd. 2026-11-04)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Fetched (summary)"
+  claim: "Bots honour robots.txt and anti-circumvention; ClaudeBot, Claude-User, Claude-SearchBot"
+  report: survey/survey-M-reddit-intake.md
+- id: S-364
+  url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool"
+  title: "Web fetch tool (Anthropic, current)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Fetched in full"
+  claim: "`url_not_allowed` covers Anthropic-side restrictions incl. robots.txt; URL-in-context rule"
+  report: survey/survey-M-reddit-intake.md
+- id: S-365
+  url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool"
+  title: "Web search tool (Anthropic, current)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Fetched in full"
+  claim: "Domain filtering; error codes (no \"not accessible\" code documented)"
+  report: survey/survey-M-reddit-intake.md
+- id: S-366
+  url: "https://techcrunch.com/2024/06/25/reddits-upcoming-changes-attempt-to-safeguard-the-platform-against-ai-crawlers"
+  title: "Reddit's upcoming changes… (TechCrunch, 2024-06-25)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Fetched (summary)"
+  claim: "robots.txt update; Public Content Policy; rate-limit/block unknown bots"
+  report: survey/survey-M-reddit-intake.md
+- id: S-367
+  url: "https://techcrunch.com/2026/09/30/reddit-is-killing-rss-feeds-ending-public-api-access-because-of-ai-bots/"
+  title: "Reddit is killing RSS feeds… (TechCrunch (S. Perez), 2026-09-30)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Fetched (summary)"
+  claim: "RSS ends 13 Nov; public API ends Mar 2027; register by 12 Jan 2027"
+  report: survey/survey-M-reddit-intake.md
+- id: S-368
+  url: "https://feeder.co/knowledge-base/rss-feed-creation/reddit-rss-shutdown/"
+  title: "Reddit RSS shutdown (Feeder (vendor), upd. 2026-12-24)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Fetched (summary)"
+  claim: "Feeds \"Not Found\" since 17 Nov; .json \"blocked by network security\"; new API requests closed 31 Oct"
+  report: survey/survey-M-reddit-intake.md
+- id: S-369
+  url: "https://natlawreview.com/article/terms-service-just-got-teeth-reddits-scraping-suit-against-anthropic-survives"
+  title: "Terms of Service Just Got Teeth… (NLR / Robinson & Cole, 2026-09-24)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Fetched (summary)"
+  claim: "Demurrer largely overruled 19 Sep 2026"
+  report: survey/survey-M-reddit-intake.md
+- id: S-370
+  url: "https://news.bloomberglaw.com/litigation/reddit-gets-anthropic-ai-scraping-suit-sent-back-to-state-court"
+  title: "Reddit Gets Anthropic AI Scraping Suit Sent Back… (Bloomberg Law, 2026-03-31)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Fetched (excerpt)"
+  claim: "Remanded to SF Superior Court 30 Mar 2026"
+  report: survey/survey-M-reddit-intake.md
+- id: S-371
+  url: "https://fortune.com/2024/02/23/reddit-ipo-google-api-data-deal/"
+  title: "Reddit IPO / Google API deal (Fortune, 2024-02-23)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Fetched (summary)"
+  claim: "Google about $60M a year for API access"
+  report: survey/survey-M-reddit-intake.md
+- id: S-372
+  url: "https://fortune.com/2024/05/16/sam-altman-openai-reddit-partner/"
+  title: "OpenAI–Reddit partnership (Fortune, 2024-05-16)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Fetched (summary)"
+  claim: "OpenAI may display and train on Reddit content"
+  report: survey/survey-M-reddit-intake.md
+- id: S-373
+  url: "https://github.com/reddit-archive/reddit/wiki/API"
+  title: "API wiki (reddit (archived 2017), 2017)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Fetched (summary)"
+  claim: "UA format, OAuth2, 60 rpm (outdated)"
+  report: survey/survey-M-reddit-intake.md
+- id: S-374
+  url: "https://tldr.tech/ai/archives"
+  title: "TLDR AI archives (TLDR Media, 2026-12-27)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Fetched"
+  claim: "`/ai/YYYY-MM-DD` pattern"
+  report: survey/survey-M-reddit-intake.md
+- id: S-375
+  url: "https://tldr.tech/ai/2026-12-24"
+  title: "TLDR AI 2026-12-24 (TLDR Media, 2026-12-24)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Fetched (partial)"
+  claim: "Sections; links with utm_source=tldrai"
+  report: survey/survey-M-reddit-intake.md
+- id: S-376
+  url: "https://tldr.tech/api/rss/ai"
+  title: "TLDR AI RSS Feed (TLDR Media, 2026-12-25 latest)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Fetched"
+  claim: "RSS 2.0, one item per issue, 00:00 GMT"
+  report: survey/survey-M-reddit-intake.md
+- id: S-377
+  url: "https://tldr.tech/robots.txt"
+  title: "robots.txt (TLDR Media, 2026-12-27)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Fetched verbatim"
+  claim: "Allow /, issue pages not disallowed"
+  report: survey/survey-M-reddit-intake.md
+- id: S-378
+  url: "https://tldr.tech/terms"
+  title: "Terms (TLDR Media, undated)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Fetched (summary, 2×)"
+  claim: "No scraping/AI/reuse clauses"
+  report: survey/survey-M-reddit-intake.md
+- id: S-379
+  url: "https://tldr.tech/privacy"
+  title: "Privacy Policy (TLDR Media, 2026-12-10)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Fetched (summary)"
+  claim: "Operator TLDR Media, LLC"
+  report: survey/survey-M-reddit-intake.md
+- id: S-380
+  url: "https://signup.tldr.tech/ai"
+  title: "TLDR AI signup (TLDR Media, current)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Fetched (summary)"
+  claim: "Every weekday, free"
+  report: survey/survey-M-reddit-intake.md
+- id: S-381
+  url: "https://developers.cloudflare.com/email-routing/email-workers/"
+  title: "Email Workers (Cloudflare, current)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Fetched (summary)"
+  claim: "email() handler; trust only first Authentication-Results from mx.cloudflare.net"
+  report: survey/survey-M-reddit-intake.md
+- id: S-382
+  url: "https://developers.cloudflare.com/email-routing/limits/"
+  title: "Limits (Cloudflare, current)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Fetched (summary)"
+  claim: "25 MiB; Free-plan CPU limits"
+  report: survey/survey-M-reddit-intake.md
+- id: S-383
+  url: "https://docs.aws.amazon.com/ses/latest/dg/receiving-email.html"
+  title: "Email receiving with SES (AWS, current)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Fetched in full"
+  claim: "Receipt rules → S3, SNS, Lambda"
+  report: survey/survey-M-reddit-intake.md
+- id: S-384
+  url: "https://aws.amazon.com/ses/pricing/"
+  title: "SES pricing (AWS, current)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Fetched (summary)"
+  claim: "$0.10 per 1,000 inbound + $0.09 per 1,000 chunks"
+  report: survey/survey-M-reddit-intake.md
+- id: S-385
+  url: "https://postmarkapp.com/developer/user-guide/inbound/parse-an-email"
+  title: "Parse an email (Postmark, current)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Fetched (summary)"
+  claim: "JSON webhook; Received-SPF"
+  report: survey/survey-M-reddit-intake.md
+- id: S-386
+  url: "https://postmarkapp.com/pricing"
+  title: "Pricing (Postmark, current)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Fetched (summary)"
+  claim: "Inbound on Pro $16.50/mo"
+  report: survey/survey-M-reddit-intake.md
+- id: S-387
+  url: "https://www.twilio.com/docs/sendgrid/for-developers/parsing-email/setting-up-the-inbound-parse-webhook"
+  title: "Inbound Parse setup (Twilio SendGrid, current)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Fetched (summary)"
+  claim: "MX to mx.sendgrid.net; spf and dkim fields"
+  report: survey/survey-M-reddit-intake.md
+- id: S-388
+  url: "https://documentation.mailgun.com/docs/mailgun/user-manual/receive-forward-store/routes"
+  title: "Routes (Mailgun, current)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Fetched (summary)"
+  claim: "filter + action"
+  report: survey/survey-M-reddit-intake.md
+- id: S-389
+  url: "https://developers.google.com/workspace/gmail/api/guides/filtering"
+  title: "Filtering messages (Google, current)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Fetched (summary)"
+  claim: "q search syntax; no alias expansion"
+  report: survey/survey-M-reddit-intake.md
+- id: S-390
+  url: "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+  title: "LLM01:2025 Prompt Injection (OWASP, 2025)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Fetched (summary)"
+  claim: "Indirect injection mitigations"
+  report: survey/survey-M-reddit-intake.md

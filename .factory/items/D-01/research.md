@@ -102,6 +102,10 @@ rules and EU law (operator, 2026-12-26)?
   (operator, 2026-12-27); a news backlog adds little at launch (S-241).
 - Reword facts, attribute and link sources, honour machine-readable opt-outs and paywalls
   (S-149, S-152, S-155).
+- Build a law check into the plan — decided (operator, 2026-12-27): a skill or agent that checks
+  every script and episode against the UK and EU laws of §2.7–§2.8, and watches those laws and
+  their guidance for changes. It flags; the operator and, where needed, a lawyer decide
+  [inference].
 
 ## 2. Landscape
 
@@ -517,6 +521,10 @@ the survey (see `phase1` notes in `sources.yaml`).
   (S-31)
 - **Podcast Index "low-effort AI" criteria**, and whether other directories use that list (S-66).
 - **Audience.** No retention data for single-narrator AI news (S-70).
+- **The law check's split.** Which checks a model can run on each script (named private people,
+  attribution, disclosure line, reused wording) and which stay with the operator or a lawyer
+  (public interest, defamation risk); and which official pages the change watch reads
+  (legislation.gov.uk, ICO, the AI Office, the Publications Office) — to settle in phase 5.
 - **Still unreachable:** Reddit (closed, §2.8.5), EUR-Lex HTML (the Publications Office archive
   serves the same OJ texts), the July 2026 Guidelines version, S-2 (not supplied).
 

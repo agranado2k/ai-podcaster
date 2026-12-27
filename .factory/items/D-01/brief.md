@@ -43,6 +43,11 @@ independent fact-check gate; TTS with fallback providers; ffmpeg assembly to −
 QA gate with speech-to-text matching; publishing through a host API; scheduling, heartbeat,
 watchdog and alerts; compliance rules built in (S-1 §3–§5, §9).
 
+Also in (operator, 2026-12-27): a law check, a skill or agent that always checks the UK and EU
+laws in research.md §2.7–§2.8 (on every episode, and as a watch for changes to those laws);
+ElevenLabs as the voice to try; GitHub-only hosting while testing, with Spotify and Transistor
+evaluated for production; GitHub Actions to run the pipeline.
+
 Optional or later, per S-1: SoundCloud upload, weekly digest, two-host format, a cloned voice
 of the operator's own, ads (S-1 §2, §10).
 

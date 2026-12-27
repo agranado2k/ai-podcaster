@@ -11,6 +11,8 @@
     A daily, unattended pipeline (gather → rank → write → fact-check → TTS → assemble → QA →
     publish) producing a 5–10 minute AI news episode distributed via one RSS feed, with
     mandatory AI disclosure and a fail-safe rule: skip doubtful stories or publish nothing.
+  phase2: >-
+    Read again in full on 2026-12-27 for phase 2 (research.md §3.1).
   note: >-
     The thread link could not be read from this session (it needs a claude.ai sign-in); the
     operator pasted its text, which is kept verbatim in the local file.
@@ -28,78 +30,141 @@
   url: https://platform.claude.com/docs/en/about-claude/pricing
   title: Claude API pricing and model IDs (Anthropic)
   kind: operator
+  read: 2026-12-27
+  status: "full"
+  claim: "Current IDs claude-opus-5-6 ($4/$20 per MTok), claude-sonnet-5-6 ($2/$10), claude-haiku-5-5, claude-fable-5-2; Batch API 50% off; a daily script on Opus 5.6 is about $0.32 [inference]."
+  report: survey/survey-N-models-voice.md
 - id: S-4
   url: https://elevenlabs.io/pricing/api
   title: ElevenLabs API pricing
   kind: operator
+  read: 2026-12-27
+  status: "partial"
+  claim: "$0.08 per 1,000 characters on v4, v3 and Multilingual v2, $0.04 on Flash; its plan quotas (Creator 275k characters) conflict with /pricing (Creator 121k credits)."
+  report: survey/survey-N-models-voice.md
 - id: S-5
   url: https://elevenlabs.io/docs/eleven-creative/voices/voice-cloning/professional-voice-cloning
   title: ElevenLabs Professional Voice Cloning docs
   kind: operator
+  read: 2026-12-27
+  status: "partial"
+  claim: "Only your own voice can be cloned, never anyone else's even with consent; Creator plan or above; the page says nothing about stock voices."
+  report: survey/survey-N-models-voice.md
 - id: S-6
   url: https://cloud.google.com/text-to-speech/pricing
   title: Google Text-to-Speech and Gemini TTS pricing
   kind: operator
+  read: 2026-12-27
+  status: "partial"
+  claim: "Chirp 3 HD $30 per 1M characters with 1M free a month; Gemini 3.8 Flash TTS output price doubles from $9 to $18 per 1M audio tokens on 1 Jan 2027."
+  report: survey/survey-N-models-voice.md
 - id: S-7
   url: https://developers.openai.com/api/docs/models/gpt-4o-mini-tts
   title: OpenAI gpt-4o-mini-tts model page
   kind: operator
+  read: 2026-12-27
+  status: "partial"
+  claim: "gpt-4o-mini-tts is deprecated and the Speech API models shut down on 6 Jan 2027; OpenAI asks for a clear disclosure that the voice is AI-generated."
+  report: survey/survey-N-models-voice.md
 - id: S-8
   url: https://modal.com/blog/open-source-tts
   title: Open-source TTS overview — Kokoro, Chatterbox, Higgs, Dia (Modal blog)
   kind: operator
+  read: 2026-12-27
+  status: "partial"
+  claim: "Compares Higgs Audio V2, Kokoro, Dia, Chatterbox, Orpheus and Sesame CSM (Aug 2025); recommends Chatterbox; nothing on British voices or marking."
+  report: survey/survey-N-models-voice.md
   phase1: >-
     Surveyed in phase 1: its Higgs Audio license label (Apache-2.0) is wrong per S-38.
 - id: S-9
   url: https://developers.transistor.fm/
   title: Transistor API docs
   kind: operator
+  read: 2026-12-27
+  status: "full"
+  claim: "x-api-key auth, 10 requests per 10 s; authorize_upload, PUT, POST draft, PATCH publish (draft, scheduled, published); analytics, webhooks, private shows with subscribers."
+  report: survey/survey-O-hosting.md
 - id: S-10
   url: https://transistor.fm/pricing/
   title: Transistor pricing
   kind: operator
+  read: 2026-12-27
+  status: "full"
+  claim: "Starter $19 a month for 40,000 downloads, unlimited shows, API on every plan, 14-day trial, no automatic shut-off on overage."
+  report: survey/survey-O-hosting.md
 - id: S-11
   url: https://support.spotify.com/us/creators/article/your-rss-feed/
   title: Spotify for Creators — your RSS feed
   kind: operator
+  read: 2026-12-27
+  status: "full"
+  claim: "Hosts outside Spotify give the feed; the owner email in the feed becomes public; platforms may scrape a feed without being asked."
+  report: survey/survey-O-hosting.md
   phase1: >-
     Surveyed in phase 1 (S-47 context).
 - id: S-12
   url: https://support.google.com/youtube/answer/13525207
   title: YouTube Studio RSS delivery for podcasts
   kind: operator
+  read: 2026-12-27
+  status: "full"
+  claim: "YouTube makes static-image videos from RSS episodes; no ads; ownership verified by the feed email; audio cannot be updated once published."
+  report: survey/survey-O-hosting.md
   phase1: >-
     Surveyed in phase 1: 98 countries; static show-art video; published audio can't be edited; says podcast content cannot contain advertisements.
 - id: S-13
   url: https://help.soundcloud.com/hc/en-us/articles/115003448147-Transfer-Podcast-Host-Ownership-to-SoundCloud
   title: SoundCloud — transfer podcast host ownership
   kind: operator
+  read: 2026-12-27
+  status: "partial"
+  claim: "HTTP 403; by search summary, a host move needs a 301 or itunes:new-feed-url, and SoundCloud has no RSS import."
+  report: survey/survey-O-hosting.md
 - id: S-14
   url: https://podnews.net/article/lufs-lkfs-for-podcasters
   title: LUFS/LKFS for podcasters (Podnews)
   kind: operator
+  read: 2026-12-27
+  status: "full"
+  claim: "Apple wants -16 LUFS ±1 dB with true peak at most -1 dBFS; Spotify and YouTube ask for -14 but most podcasters ship -16."
+  report: survey/survey-P-ops-prior-art.md
   phase1: >-
     Surveyed in phase 1: −16 LUFS, true peak ≤ −1 dBTP; Spotify and YouTube normalize to −14.
 - id: S-15
   url: https://hackernoon.com/your-github-actions-cron-job-can-disappear-without-failing
   title: Your GitHub Actions cron job can disappear without failing (HackerNoon)
   kind: operator
+  read: 2026-12-27
+  status: "full"
+  claim: "Seven cron failure modes (delays, silent drops, UTC, DST, default branch only, 60-day public-repo disable, 5-minute minimum); fix with an odd minute, workflow_dispatch, concurrency, a watchdog and an external heartbeat."
+  report: survey/survey-P-ops-prior-art.md
 - id: S-16
   url: https://www.github.com/normand1/HyperFeeder
   title: HyperFeeder — open-source automated podcast pipeline (GitHub)
   kind: operator
+  status: "unread"
+  claim: "HTTP 404 on the repo, README and API on 2026-12-27, probably deleted or private; by search summary a plugin-per-stage pipeline with resumable runs."
+  report: survey/survey-P-ops-prior-art.md
   phase1: >-
     Phase 1: HTTP 404 on 2026-12-26 with and without www — the link is dead.
 - id: S-17
   url: https://n8n.io/workflows/6945-convert-rss-feeds-into-a-podcast-with-google-gemini-kokoro-tts-and-ffmpeg/
   title: n8n workflow — RSS feeds to podcast with Gemini, Kokoro TTS and ffmpeg
   kind: operator
+  read: 2026-12-27
+  status: "full"
+  claim: "A daily n8n flow: RSS, a Gemini digest, a two-person script, Kokoro per line, ffmpeg concat, sent to Telegram; no fact-check, QA, loudness or RSS output."
+  report: survey/survey-P-ops-prior-art.md
   phase1: >-
     Surveyed in phase 1: a delivery-to-self demo with no fact-check, QA, length control or RSS publishing.
 - id: S-18
   url: https://podcasters.apple.com/support/891-content-and-subscription-guidelines
   title: Apple Podcasts content and subscription guidelines (1.11, 1.12 on AI disclosure)
   kind: operator
+  read: 2026-12-27
+  status: "full"
+  claim: "1.11 requires prominent AI disclosure in the content and metadata of each episode and show; 1.12 bans using AI to fabricate news; 2.2 bans defamation."
+  report: survey/survey-O-hosting.md
   phase1: >-
     Surveyed in phase 1: 1.11 requires prominent AI disclosure, synthetic voices included, in content and metadata of every episode and the show.
 
@@ -3607,3 +3672,714 @@
   how_read: "Fetched (summary)"
   claim: "Indirect injection mitigations"
   report: survey/survey-M-reddit-intake.md
+- id: S-391
+  url: "https://platform.claude.com/docs/en/about-claude/models/overview"
+  title: "Models overview (Anthropic, undated, read 2026-12-27)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: "Current IDs are claude-opus-5-6, claude-sonnet-5-6, claude-haiku-5-5 and claude-fable-5-2, and Opus 5.6 is the recommended starting model."
+  report: survey/survey-N-models-voice.md
+- id: S-392
+  url: "https://elevenlabs.io/docs/overview/models"
+  title: "Models (ElevenLabs, undated)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full (summary)"
+  claim: "eleven_v4 takes 100,000 characters per request and multilingual_v2 10,000, and Turbo models are deprecated."
+  report: survey/survey-N-models-voice.md
+- id: S-393
+  url: "https://elevenlabs.io/pricing"
+  title: "Pricing (ElevenLabs, undated)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full (summary)"
+  claim: "Starter $6 with commercial licence and 30k credits, Creator $22 with 121k credits, per-minute overage of about $0.17 to $0.20."
+  report: survey/survey-N-models-voice.md
+- id: S-394
+  url: "https://elevenlabs.io/use-policy"
+  title: "Prohibited Use Policy (ElevenLabs, 2026-10-09)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full (summary)"
+  claim: "§10 requires AI disclosure where required by law or where omission would mislead, and bans stripping provenance signals."
+  report: survey/survey-N-models-voice.md
+- id: S-395
+  url: "https://elevenlabs.io/docs/developers/guides/cookbooks/text-to-speech/request-stitching"
+  title: "Request Stitching (ElevenLabs, undated)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full (summary)"
+  claim: "Up to 3 previous request IDs under 30 minutes old, and not available on eleven_v3."
+  report: survey/survey-N-models-voice.md
+- id: S-396
+  url: "https://elevenlabs.io/docs/api-reference/text-to-speech/convert"
+  title: "Create speech (ElevenLabs, undated)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full (summary)"
+  claim: "Lists previous_text and next_text, and says zero retention via enable_logging=false is Enterprise-only."
+  report: survey/survey-N-models-voice.md
+- id: S-397
+  url: "https://elevenlabs.io/docs/eleven-creative/audio-tools/audio-detector"
+  title: "Audio Detector (ElevenLabs, undated)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full (summary)"
+  claim: "ElevenLabs audio is watermarked, and only ElevenLabs can detect its watermark."
+  report: survey/survey-N-models-voice.md
+- id: S-398
+  url: "https://elevenlabs.io/terms-of-use"
+  title: "Terms of Service (non-EEA) (ElevenLabs, 2026-10-09)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full (summary)"
+  claim: "Free use is non-commercial, and UK and EEA users are directed to separate terms."
+  report: survey/survey-N-models-voice.md
+- id: S-399
+  url: "https://elevenlabs.io/terms-of-use-eu"
+  title: "Terms of Service (EEA, Switzerland, UK) (ElevenLabs, 2026-10-09)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full (summary)"
+  claim: "Paid users may use the Services commercially and retain rights in Output, and the contracting party is Eleven Labs Inc."
+  report: survey/survey-N-models-voice.md
+- id: S-400
+  url: "https://elevenlabs.io/vla"
+  title: "Voice Library Addendum (ElevenLabs, 2026-12-21)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full (summary)"
+  claim: "Shared voices can be removed after a notice period, and earlier Outputs continue to exist."
+  report: survey/survey-N-models-voice.md
+- id: S-401
+  url: "https://elevenlabs.io/docs/overview/administration/data-residency"
+  title: "Data residency (ElevenLabs, undated)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full (summary)"
+  claim: "Standard data is stored in the US, and EU residency is Enterprise-only."
+  report: survey/survey-N-models-voice.md
+- id: S-402
+  url: "https://openai.com/policies/usage-policies/"
+  title: "Usage policies (OpenAI, 2026-12-17)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full (summary)"
+  claim: "No explicit voice-disclosure rule, but bans impersonation and use of a voice without consent."
+  report: survey/survey-N-models-voice.md
+- id: S-403
+  url: "https://developers.openai.com/api/docs/guides/text-to-speech"
+  title: "Text to speech guide (OpenAI, undated)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full (summary)"
+  claim: "The Speech API TTS models shut down on 6 January 2027, and users must be told the voice is AI-generated."
+  report: survey/survey-N-models-voice.md
+- id: S-404
+  url: "https://elevenlabs.io/docs/voices/default-voices"
+  title: "Default Voices (ElevenLabs, undated)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Search summary"
+  claim: "Alice, Daniel, George and Lily are British default voices available to all users."
+  report: survey/survey-N-models-voice.md
+- id: S-405
+  url: "https://elevenlabs.io/blog/synthid"
+  title: "SynthID partnership (ElevenLabs, 2026)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Search summary"
+  claim: "ElevenLabs embeds the SynthID watermark alongside C2PA credentials."
+  report: survey/survey-N-models-voice.md
+- id: S-406
+  url: "https://help.elevenlabs.io/hc/en-us/articles/48099714323857-Is-my-audio-being-watermarked-right-now"
+  title: "Is my audio being watermarked right now? (ElevenLabs, 2026)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Search summary"
+  claim: "The watermark covered free TTS and select paid features, expanding to all tiers through July 2026."
+  report: survey/survey-N-models-voice.md
+- id: S-407
+  url: "https://elevenlabs.io/docs/api-reference/studio/create-podcast"
+  title: "Create Podcast (ElevenLabs, undated)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Search summary"
+  claim: "The Studio API has a bulletin single-narrator podcast mode, and it needs allowlisting."
+  report: survey/survey-N-models-voice.md
+- id: S-408
+  url: "https://elevenlabs.io/docs/eleven-api/resources/zero-retention-mode"
+  title: "Zero retention mode (ElevenLabs, undated)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Search summary"
+  claim: "Zero Retention Mode is for select Enterprise customers and covers API use only."
+  report: survey/survey-N-models-voice.md
+- id: S-409
+  url: "https://dev.classmethod.jp/en/articles/elevenlabs-content-provenance-api/"
+  title: "ElevenLabs Content Provenance API (Classmethod, 2026)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Search summary"
+  claim: "A beta watermark-detection endpoint returns is_detected."
+  report: survey/survey-N-models-voice.md
+- id: S-410
+  url: "https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits"
+  title: "GitHub Pages limits (GitHub, undated)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: "Pages sites at most 1 GB, 100 GB/month soft bandwidth, build limit lifted for custom Actions workflows, not for running an online business."
+  report: survey/survey-O-hosting.md
+- id: S-411
+  url: "https://docs.github.com/en/get-started/learning-about-github/githubs-plans"
+  title: "GitHub's plans (GitHub, undated)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: "Free plan has Pages only in public repos; private Pages publishing needs Enterprise Cloud."
+  report: survey/survey-O-hosting.md
+- id: S-412
+  url: "https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages"
+  title: "What is GitHub Pages (GitHub, undated)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: "One Pages site per repo; visitor IPs are logged for security."
+  report: survey/survey-O-hosting.md
+- id: S-413
+  url: "https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github"
+  title: "About large files on GitHub (GitHub, undated)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: "Git blocks files over 100 MiB and recommends repos under 1 GB."
+  report: survey/survey-O-hosting.md
+- id: S-414
+  url: "https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases"
+  title: "About releases (GitHub, undated)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: "Release files under 2 GiB each, up to 1000 assets, no total size or bandwidth limit."
+  report: survey/survey-O-hosting.md
+- id: S-415
+  url: "https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-git-large-file-storage"
+  title: "About Git Large File Storage (GitHub, undated)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: "LFS per-file maximum is 2 GB on Free and Pro, 4 GB on Team, 5 GB on Enterprise Cloud."
+  report: survey/survey-O-hosting.md
+- id: S-416
+  url: "https://docs.github.com/en/billing/concepts/product-billing/git-lfs"
+  title: "Git LFS billing (GitHub, undated)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: "Free and Pro get 10 GiB LFS bandwidth and storage; Team and Enterprise get 250 GiB."
+  report: survey/survey-O-hosting.md
+- id: S-417
+  url: "https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies"
+  title: "GitHub Acceptable Use Policies (GitHub, localization note 2026-03-11)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: "GitHub may throttle file hosting or delete repos for significantly excessive use."
+  report: survey/survey-O-hosting.md
+- id: S-418
+  url: "https://github.blog/2013-04-24-heads-up-nosniff-header-support-coming-to-chrome-and-firefox/"
+  title: "Heads up: nosniff header support (GitHub, 2013-04-24)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Search summary"
+  claim: "Raw files are served as text/plain with nosniff."
+  report: survey/survey-O-hosting.md
+- id: S-419
+  url: "https://chat.pantsbuild.org/t/15891096/so-we-are-running-into-an-issue-where-the-latest-2-18-0rc1-p"
+  title: "Pants chat on release downloads (Pants community, undated)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Search summary"
+  claim: "Release downloads 302 to a signed objects.githubusercontent.com URL with octet-stream content type."
+  report: survey/survey-O-hosting.md
+- id: S-420
+  url: "https://www.github.com/martinong/podcast-pages"
+  title: "podcast-pages (martinong (GitHub), undated)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Search summary"
+  claim: "Jekyll template for hosting a podcast feed and audio on GitHub Pages."
+  report: survey/survey-O-hosting.md
+- id: S-421
+  url: "https://community.spotify.com/t5/Spotify-for-Developers/Request-for-Access-to-Upload-Podcasts-to-Spotify-from-External/td-p/7044523"
+  title: "Request for Access to Upload Podcasts (Spotify Community, undated)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: "Spotify has no public, partner or private API for podcast uploads, and none is planned."
+  report: survey/survey-O-hosting.md
+- id: S-422
+  url: "https://support.spotify.com/us/creators/article/publishing-audio-episodes/"
+  title: "Publishing audio episodes in Spotify for Creators (Spotify, undated)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Search summary"
+  claim: "Episodes are uploaded through the web or mobile UI as MP3, M4A or WAV."
+  report: survey/survey-O-hosting.md
+- id: S-423
+  url: "https://support.spotify.com/us/creators/article/switching-away-from-spotify-for-creators-with-a-301-redirect/"
+  title: "Switching away from Spotify for Creators with a 301 redirect (Spotify, undated)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: "Redirect is set on the web, takes up to 7 days, and video episodes are not kept."
+  report: survey/survey-O-hosting.md
+- id: S-424
+  url: "https://support.spotify.com/us/creators/article/video-episodes-for-shows-not-hosted-with-spotify/"
+  title: "Video episodes for shows not hosted with Spotify (Spotify, undated)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: "Only listed partner hosts (not Transistor) send video to Spotify."
+  report: survey/survey-O-hosting.md
+- id: S-425
+  url: "https://www.spotify.com/us/safetyandprivacy/dangerous-deceptive-content"
+  title: "Dangerous and deceptive content (Spotify, undated)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: "Covers misinformation and impersonation but not synthetic media."
+  report: survey/survey-O-hosting.md
+- id: S-426
+  url: "https://support.spotify.com/creators/article/impersonation-policy/"
+  title: "Podcast content that impersonates another creator's likeness (Spotify, 2026)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Search summary"
+  claim: "Shows cloning a real creator's voice or likeness without permission are removed."
+  report: survey/survey-O-hosting.md
+- id: S-427
+  url: "https://newsroom.spotify.com/2026-05-19/podcast-verification-trust-creators-listeners/"
+  title: "Podcast verification (Spotify Newsroom, 2026-05-19)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Search summary"
+  claim: "Verified by Spotify badges extended to podcasts amid AI content growth."
+  report: survey/survey-O-hosting.md
+- id: S-428
+  url: "https://www.musicbusinessworldwide.com/spotify-extends-verified-by-spotify-badges-to-podcasts-further-cracking-down-on-ai-impersonators/"
+  title: "Spotify extends Verified badges to podcasts (Music Business Worldwide, 2026)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Search summary"
+  claim: "About 35.4% of new podcast feeds were AI-generated in early May 2026, per Podcast Index data."
+  report: survey/survey-O-hosting.md
+- id: S-429
+  url: "https://www.spotify.com/us/legal/spotify-for-podcasters-platform-terms/"
+  title: "Spotify for Podcasters platform terms (Spotify, undated)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Search summary"
+  claim: "Service is free at Spotify's discretion and users should keep their own backups."
+  report: survey/survey-O-hosting.md
+- id: S-430
+  url: "https://transistor.fm/switching-podcast-hosting/"
+  title: "How to switch podcast hosting platforms (Transistor, 2026-05-01)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: "Transistor supports a permanent 301 redirect out under Advanced Settings and an import wizard in."
+  report: survey/survey-O-hosting.md
+- id: S-431
+  url: "https://support.transistor.fm/en/article/how-to-forward-your-resoundly-podcast-feed-301-redirect-1yuz3l1/"
+  title: "How to forward your feed (301 redirect) (Transistor, 2026-10-31)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: "Moving in needs a 301 on the old host pointing to the Transistor feed."
+  report: survey/survey-O-hosting.md
+- id: S-432
+  url: "https://podcasters.apple.com/support/837-change-the-rss-feed-url"
+  title: "Change the RSS feed URL (Apple, undated)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: "Moving a feed needs a 301 plus itunes:new-feed-url kept for at least four weeks, with unchanged GUIDs."
+  report: survey/survey-O-hosting.md
+- id: S-433
+  url: "https://podcasting2.org/docs/podcast-namespace/tags/locked"
+  title: "podcast:locked (Podcasting 2.0 / Podcast Index, undated)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full"
+  claim: "locked yes tells other hosts to refuse importing the feed, with optional owner email."
+  report: survey/survey-O-hosting.md
+- id: S-434
+  url: "https://help.soundcloud.com/hc/articles/115003564088-Redirecting-your-SoundCloud-RSS-feed-to-another-host"
+  title: "Redirecting your SoundCloud RSS feed (SoundCloud, undated)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Search summary"
+  claim: "SoundCloud keeps an outbound 301 indefinitely for free."
+  report: survey/survey-O-hosting.md
+- id: S-435
+  url: "https://podcasters.apple.com/support/audio-requirements"
+  title: "Audio requirements (Apple, undated (© 2026))"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full (summary)"
+  claim: "Apple wants about -16 LKFS ±1 dB, true peak ≤ -1 dBFS per BS.1770-5, and MP3 96–128 kbps mono for feeds."
+  report: survey/survey-P-ops-prior-art.md
+- id: S-436
+  url: "https://ffmpeg.org/ffmpeg-filters.html"
+  title: "FFmpeg Filters Documentation, loudnorm 8.97 (FFmpeg, undated)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Partial (summary of loudnorm section)"
+  claim: "loudnorm defaults are I -24, LRA 7, TP -2; linear mode needs measured values from a first pass; dynamic mode upsamples to 192 kHz."
+  report: survey/survey-P-ops-prior-art.md
+- id: S-437
+  url: "https://api.github.com/users/normand1/repos?per_page=100&sort=updated"
+  title: "normand1 repositories (GitHub API, 2026-12-27)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Partial"
+  claim: "The visible repo list does not include HyperFeeder."
+  report: survey/survey-P-ops-prior-art.md
+- id: S-438
+  url: "https://github.com/normand1/HeyJamie"
+  title: "HeyJamie (GitHub (normand1), undated)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full (summary)"
+  claim: "A macOS live-research app, not a podcast generator."
+  report: survey/survey-P-ops-prior-art.md
+- id: S-439
+  url: "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows"
+  title: "Events that trigger workflows (GitHub Docs, undated)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Partial (schedule and workflow_dispatch sections)"
+  claim: "Schedules can be delayed or dropped, run only on the default branch, every 5 min at most, in UTC unless timezone is set."
+  report: survey/survey-P-ops-prior-art.md
+- id: S-440
+  url: "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows"
+  title: "Disabling and enabling a workflow (GitHub Docs, undated)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full (summary)"
+  claim: "Scheduled workflows auto-disable after 60 days of inactivity in public repositories."
+  report: survey/survey-P-ops-prior-art.md
+- id: S-441
+  url: "https://docs.github.com/en/billing/concepts/product-billing/github-actions"
+  title: "How use of GitHub Actions is measured (GitHub Docs, undated)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full (summary)"
+  claim: "The Free plan includes $12/month of compute and 500 MB of artifact storage; standard runners are free on public repos."
+  report: survey/survey-P-ops-prior-art.md
+- id: S-442
+  url: "https://docs.github.com/en/billing/reference/actions-runner-pricing"
+  title: "Actions runner pricing (GitHub Docs, undated)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full (summary)"
+  claim: "Linux 2-core is $0.006/min and the Linux 4-core GPU is $0.052/min; larger runners need Team or Enterprise."
+  report: survey/survey-P-ops-prior-art.md
+- id: S-443
+  url: "https://github.com/resources/insights/2026-pricing-changes-for-github-actions"
+  title: "2026 pricing changes for GitHub Actions (GitHub, 2025-12-15)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full (summary)"
+  claim: "Hosted-runner prices fell by up to 39% from 2026-01-01 and the self-hosted charge is postponed."
+  report: survey/survey-P-ops-prior-art.md
+- id: S-444
+  url: "https://docs.github.com/en/actions/reference/runners/github-hosted-runners"
+  title: "GitHub-hosted runners (GitHub Docs, undated)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Partial"
+  claim: "Private-repo Linux runners have 2 CPU, 8 GB, 14 GB SSD; public ones have 4 CPU, 16 GB; ubuntu-latest is 24.04."
+  report: survey/survey-P-ops-prior-art.md
+- id: S-445
+  url: "https://github.com/actions/runner-images/blob/main/images/ubuntu/Ubuntu2404-Readme.md"
+  title: "Ubuntu 24.04 image readme (GitHub actions/runner-images, 2026-11-29 (image version))"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full (summary)"
+  claim: "ffmpeg is not listed among the preinstalled software."
+  report: survey/survey-P-ops-prior-art.md
+- id: S-446
+  url: "https://docs.github.com/en/actions/reference/runners/larger-runners"
+  title: "Larger runners (GitHub Docs, undated)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full (summary)"
+  claim: "The GPU runner is 4 vCPU, 1× Tesla T4 16 GB, 28 GB RAM, 176 GB SSD."
+  report: survey/survey-P-ops-prior-art.md
+- id: S-447
+  url: "https://docs.github.com/en/actions/reference/limits"
+  title: "Actions limits (GitHub Docs, undated)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full (summary)"
+  claim: "A job on a hosted runner is limited to 6 h and a workflow run to 35 days."
+  report: survey/survey-P-ops-prior-art.md
+- id: S-448
+  url: "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/remove-workflow-artifacts"
+  title: "Removing workflow artifacts (GitHub Docs, undated)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full (summary)"
+  claim: "Logs and artifacts are kept 90 days by default, configurable."
+  report: survey/survey-P-ops-prior-art.md
+- id: S-449
+  url: "https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching"
+  title: "Dependency caching (GitHub Docs, undated)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full (summary)"
+  claim: "The cache is 10 GB per repo, and entries unused for 7 days are evicted."
+  report: survey/survey-P-ops-prior-art.md
+- id: S-450
+  url: "https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments"
+  title: "Deployments and environments (GitHub Docs, undated)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full (summary)"
+  claim: "Required reviewers, wait timers and (on Free) environment secrets are public-repo only on Free, Pro and Team."
+  report: survey/survey-P-ops-prior-art.md
+- id: S-451
+  url: "https://docs.github.com/en/actions/concepts/security/openid-connect"
+  title: "OpenID Connect (GitHub Docs, undated)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full (summary)"
+  claim: "OIDC swaps a per-job token for short-lived cloud credentials instead of long-lived secrets."
+  report: survey/survey-P-ops-prior-art.md
+- id: S-452
+  url: "https://docs.github.com/en/actions/concepts/security/github_token"
+  title: "GITHUB_TOKEN (GitHub Docs, undated)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full (summary)"
+  claim: "Events caused by GITHUB_TOKEN don't start new workflow runs, except dispatch events."
+  report: survey/survey-P-ops-prior-art.md
+- id: S-453
+  url: "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets"
+  title: "Using secrets (GitHub Docs, undated)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full (summary)"
+  claim: "Secrets are limited to 48 KB and are not passed to fork-triggered workflows."
+  report: survey/survey-P-ops-prior-art.md
+- id: S-454
+  url: "https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency"
+  title: "Control workflow concurrency (GitHub Docs, undated)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full (summary)"
+  claim: "One running and one pending run per group by default; queue: max allows 100 pending."
+  report: survey/survey-P-ops-prior-art.md
+- id: S-455
+  url: "https://healthchecks.io/pricing/"
+  title: "Pricing (Healthchecks.io, undated)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full (summary)"
+  claim: "The free Hobbyist plan includes 20 checks; Business is $20/month."
+  report: survey/survey-P-ops-prior-art.md
+- id: S-456
+  url: "https://healthchecks.io/docs/configuring_checks/"
+  title: "Configuring checks (Healthchecks.io, undated (© 2015-2026))"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full (summary)"
+  claim: "Cron schedules plus grace time alert on a missing ping, and a start without a success fails the check."
+  report: survey/survey-P-ops-prior-art.md
+- id: S-457
+  url: "https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits"
+  title: "GitHub Pages limits (GitHub Docs, undated)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full (summary)"
+  claim: "Pages sites are capped at 1 GB with a 100 GB/month soft bandwidth limit."
+  report: survey/survey-P-ops-prior-art.md
+- id: S-458
+  url: "https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github"
+  title: "About large files on GitHub (GitHub Docs, undated)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full (summary)"
+  claim: "GitHub blocks files over 100 MiB and recommends repos under 1 GB."
+  report: survey/survey-P-ops-prior-art.md
+- id: S-459
+  url: "https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-storage-and-bandwidth-usage"
+  title: "About storage and bandwidth usage (GitHub Docs, undated)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full (summary)"
+  claim: "Git LFS on Free includes 10 GiB storage and 10 GiB bandwidth, and is disabled when exceeded without payment."
+  report: survey/survey-P-ops-prior-art.md
+- id: S-460
+  url: "https://github.com/orgs/community/discussions/201738"
+  title: "Scheduled workflow consistently delayed 8-14 hours (GitHub Community, 2026-07-13)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full (summary)"
+  claim: "A daily cron on a new public repo ran 8–14.5 h late and dropped days."
+  report: survey/survey-P-ops-prior-art.md
+- id: S-461
+  url: "https://dev.to/morinaga/four-github-actions-cron-timing-bugs-that-silently-broke-my-daily-pipelines-4935"
+  title: "Four GitHub Actions cron timing bugs (DEV Community, 2026-07-10 (updated 2026-08-27))"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full (summary)"
+  claim: "Top-of-hour drift, a push-trigger gap, a too-short timeout and concurrent push rejections broke daily pipelines."
+  report: survey/survey-P-ops-prior-art.md
+- id: S-462
+  url: "https://github.com/dynamicdevices/audionews"
+  title: "AudioNews (GitHub (DynamicDevices), undated (© 2025–2026))"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full (summary)"
+  claim: "A daily Claude and ElevenLabs news digest built on an Actions cron, with MP3s in Git LFS and RSS on GitHub Pages; GPL-3.0."
+  report: survey/survey-P-ops-prior-art.md
+- id: S-463
+  url: "https://pixelnated.github.io/2026/02/14/digg-daily-rss.html"
+  title: "Digg daily RSS (pixelnated (Jeremiah Hester), 2026-02-14)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full (summary)"
+  claim: "Actions builds a podcast feed daily and Pages hosts it at zero cost."
+  report: survey/survey-P-ops-prior-art.md
+- id: S-464
+  url: "https://flaviocopes.com/private-podcast/"
+  title: "How I built a private AI podcast that briefs me every morning (flaviocopes.com, 2026-12-10)"
+  kind: literature
+  read: 2026-12-27
+  status: "full"
+  how_read: "Full (summary)"
+  claim: "A private AI podcast using loudnorm I=-16 TP=-1.5, idempotent state checks and byte-range hosting for Apple."
+  report: survey/survey-P-ops-prior-art.md
+- id: S-465
+  url: "https://www.github.com/normand1/HyperFeeder (search result)"
+  title: "HyperFeeder (GitHub (search index), undated)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Search summary"
+  claim: "A plugin-per-stage podcast framework with HN, Reddit and RSS sources, configured in .env."
+  report: survey/survey-P-ops-prior-art.md
+- id: S-466
+  url: "https://ads.spotify.com/en-GB/ad-specs/podcast-ad-specs/"
+  title: "Podcast ad specs (Spotify Advertising, undated)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Search summary"
+  claim: "Spotify podcast ads target -16 LUFS ±1.5 with true peak ≤ -2.0 dBTP."
+  report: survey/survey-P-ops-prior-art.md
+- id: S-467
+  url: "https://github.com/FedericoCarboni/setup-ffmpeg"
+  title: "setup-ffmpeg (GitHub, undated)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Search summary"
+  claim: "An Action that installs and caches a chosen ffmpeg version."
+  report: survey/survey-P-ops-prior-art.md
+- id: S-468
+  url: "https://dev.to/kalemi/github-actions-pricing-changes-in-2026-4g0j"
+  title: "GitHub Actions pricing changes in 2026 (DEV Community, 2026)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Search summary"
+  claim: "Says the included allowance became a dollar pool on 2026-10-28; unverified."
+  report: survey/survey-P-ops-prior-art.md
+- id: S-469
+  url: "https://www.githubstatus.com/incidents/fw294tth5m8y"
+  title: "GitHub status incident (GitHub Status, 2026-02-23)"
+  kind: literature
+  read: 2026-12-27
+  status: "partial"
+  how_read: "Search summary"
+  claim: "1.8% of Actions runs had delayed starts averaging 15 minutes."
+  report: survey/survey-P-ops-prior-art.md

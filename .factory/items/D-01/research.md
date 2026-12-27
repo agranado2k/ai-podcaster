@@ -1,14 +1,14 @@
 # D-01 research — fully automated daily AI news podcast
 
 Date: 2026-12-26; gaps covered 2026-12-27 (§2.7 from reports E–H, §2.8 from reports I–M, in
-`survey/`). Phase 1 (survey) is written; phase 2 (deep read of the operator's sources) fills §3–§4.
+`survey/`); phase 2 deep read 2026-12-27 (§3–§4, from reports N–P). Phases 1 and 2 are written.
 
 **Conventions.** Every claim cites a source id from `sources.yaml` or an operator answer as
 `(operator, <date>)`. **[inference]** marks our own reasoning, built only on those. "Read" means
 read through a fetch tool that returns a summary with short quotes, not raw pages; quotes should
 be checked against the page before anyone relies on them outside this discovery. A source marked
 *secondary* in `sources.yaml` is known only from search summaries and is labelled so where used.
-The four phase 1 worker reports are kept verbatim in `survey/`.
+All worker reports (A–P) are kept verbatim in `survey/`.
 
 ## 1. Summary
 
@@ -40,6 +40,10 @@ rules and EU law (operator, 2026-12-26)?
    no pronunciation control) and inclusionAI Ming-3.0-tts (MIT, Elo 1175, GPU only, one British
    preset) (S-243, S-247, S-248, S-249, S-252). Most higher-ranked models fail the licence test,
    and Chatterbox is retired (S-253, S-257, S-258). No candidate has been heard yet.
+   **Phase 2:** the operator chose to try ElevenLabs first (operator, 2026-12-27): default British
+   voices only, Creator plan likely ($22), SynthID watermark built in, C2PA unconfirmed (S-4,
+   S-400, S-404, S-405). Google Chirp 3 HD (free at our volume) and Kokoro become fallbacks; the
+   OpenAI fallback in S-1 shuts down on 6 Jan 2027 (S-6, S-403).
 5. **Disclosure is legally required in every episode, out loud, and the audio needs marking.**
    EU AI Act Art. 50 has applied since 2 Aug 2026, and the Digital Omnibus left it unchanged
    (S-124, S-132, S-133). Building the pipeline very likely makes the operator a *provider*
@@ -94,7 +98,14 @@ rules and EU law (operator, 2026-12-26)?
 - Never name private individuals, victims or uncharged suspects; keep a correction and
   anonymisation path for published episodes (S-187, S-189).
 - Keep the source allowlist the operator's, in config, and cite primary sources (S-27; S-1 §4.1).
-- Start on Kokoro-82M on CPU; keep the TTS behind the interface S-1 §4.5 describes (S-34, S-35).
+- Start on an ElevenLabs default voice (operator, 2026-12-27), with Chirp 3 HD and Kokoro as
+  fallbacks behind the interface S-1 §4.5 describes (S-6, S-34, S-35); keep the raw ElevenLabs
+  file so its marks survive our processing (S-394, S-405).
+- Host tests on GitHub, unlisted and never submitted; produce on Transistor, whose feed is
+  submitted once to Spotify, Apple and YouTube, since Spotify has no upload API (S-9, S-421,
+  S-432).
+- Run on GitHub Actions with the S-1 §5 safeguards; in a private repo the daily review gate is a
+  pull request the operator merges or a manual publish job (S-15, S-450).
 - Speak the AI disclosure at the start of every episode, and claim human review only while it
   really happens (S-53, S-55, S-142).
 - Keep the show audio-first on RSS; treat Spotify video and YouTube monetization as later
@@ -481,12 +492,214 @@ read this time (S-325, S-326).
 
 ## 3. The operator's sources
 
-*Phase 2.* S-1 (read in full), S-2 (not available), S-3 to S-18. Several were already touched by
-the survey (see `phase1` notes in `sources.yaml`).
+*Phase 2, read 2026-12-27.* S-1 read again in full; S-2 not supplied; S-3 to S-18 read by three
+workers (reports `survey/survey-N-models-voice.md`, `-O-hosting.md`, `-P-ops-prior-art.md`),
+with one-hop and extra-question pages added as S-391–S-469. Reads are fetch-tool digests, not
+raw pages (see Conventions). Each section: claims, what we reuse, where it meets §2, what it
+leaves out.
+
+### 3.1 S-1 — the build spec
+
+- **Claims.** A Python 3.12 CLI pipeline with per-stage checkpoints in `runs/<date>/`, SQLite
+  state, idempotent publish, config files for show and sources, secrets from the environment
+  (S-1 §3, §6). Two gates: a sentence-level fact-check with a repair/drop loop (§4.4) and audio
+  QA with duration, silence, loudness and a Whisper WER ≤ 10% check (§4.7). Fail safe: fewer
+  than 3 qualifying stories means no episode (§4.2). Compliance list: Apple 1.11/1.12, Spotify
+  impersonation, YouTube synthetic label, Art. 50, `podcast:txt`, copyright, music licences,
+  defamation framing, corrections (§9).
+- **Reuse.** Almost all of it: the stage list, checkpoint-and-resume, the script JSON with
+  `source_ids` per sentence, the source rule (a primary source or 2 independent outlets), the
+  risk filter, the word-count loop, the publisher and TTS interfaces, the test list (§10).
+- **Against §2 and the operator's later answers** — what phase 2 found out of date:
+  - "No human in the loop" (§1, §2) is superseded: the operator reviews daily (operator,
+    2026-12-27). The review must gate publishing (§3.6 below).
+  - The model IDs `claude-sonnet-5-5` / `claude-opus-5-5` (§4.3, §4.4) are now one generation
+    old: current are `claude-sonnet-5-6` and `claude-opus-5-6` (S-3, S-391). The fact-check
+    default is the same provider; the operator has decided on another provider (operator,
+    2026-12-27).
+  - `eleven_v3` (§4.5) has a 5,000-character limit and no request stitching; `eleven_v4` or
+    Multilingual v2 fit better (S-392, S-395).
+  - The OpenAI TTS fallback (§4.5) shuts down on 6 Jan 2027 (S-403).
+  - The Gemini 2.5 Flash TTS price in §4.5 still matches S-6; the newer Gemini 3.8 Flash TTS
+    doubles in price on 1 Jan 2027 (S-6).
+  - "Private repository" with GitHub Actions (§5) rules out environment approval gates and, on
+    the Free plan, environment secrets (S-450).
+  - The music bed and stings (§4.6) need licensed assets; none are chosen yet.
+  - Reddit and the S-1 §4.1 starter list are replaced by the operator's trusted list, starting
+    with TLDR AI (operator, 2026-12-27).
+- **Leaves out.** The marking layers Art. 50(2) needs (§2.8.4); UK law (§2.8.2); the operator's
+  review step; a law check (operator, 2026-12-27); how the test feed stays private.
+
+### 3.2 S-3 — Claude pricing and models
+
+- **Claims.** IDs `claude-opus-5-6` ($4 / $20 per MTok), `claude-sonnet-5-6` ($2 / $10),
+  `claude-haiku-5-5` ($0.10 / $0.50 up to 100k tokens), `claude-fable-5-2` ($8 / $40); all 1M
+  context; pinned snapshots; Opus 5.6 is the recommended start; Batch API 50% off; 1-hour cache
+  at most (S-3, S-391).
+- **Reuse.** The writer on Opus 5.6 costs about $0.32 a day, about $10 a month, at 45k tokens in
+  and 7k out [inference, survey-N]. Keep the model ID in config (S-1 §4.3).
+- **Leaves out.** The checker's price at the other provider.
+
+### 3.3 S-4 and S-5 — ElevenLabs pricing and cloning
+
+- **Claims.** $0.08 per 1,000 characters on v4, v3 and Multilingual v2; $0.04 on Flash (S-4).
+  Two ElevenLabs pages disagree on what a plan includes: Creator has 275k characters on S-4 and
+  121k credits on S-393. Free is non-commercial only; paid plans may be used commercially
+  (S-399 §1(c)). Cloning is limited to your own voice (S-5).
+- **Reuse.** Creator ($22) is the likely plan and is also the minimum for 192 kbps MP3 (S-396)
+  [inference]. Default voices only: Voice Library voices can be withdrawn by their owners
+  (S-400). British defaults Alice and Daniel are tagged "news" (S-404, search summary).
+- **ElevenLabs beyond the pages.** It watermarks with SynthID and says it adds C2PA credentials;
+  the rollout to all paid tiers was planned through July 2026 and is unconfirmed (S-405, S-406,
+  search summaries). Its policy requires AI disclosure where law requires it and bans removing
+  provenance signals to disguise AI origin (S-394 §10). Data is stored in the US; zero retention
+  and EU residency are Enterprise-only (S-401, S-408). `previous_request_ids` chains up to 3
+  requests under 30 minutes old (S-395).
+- **Against §2.** This reverses the open-source start (operator, 2026-12-27): the §2.2 open
+  models remain fallbacks. ElevenLabs carries the provider's 50(2) marking for us, which §2.8.4
+  had put on us [inference]; our ffmpeg step may strip the C2PA part (survey-N) [inference].
+- **Leaves out.** Which quota is real; whether C2PA reaches every plan; the voice pages (403).
+
+### 3.4 S-6, S-7, S-8 — other voices
+
+- **Claims.** Google Chirp 3 HD: $30 per 1M characters, 1M free a month (S-6). OpenAI
+  `gpt-4o-mini-tts` is deprecated and shuts down 6 Jan 2027 (S-7, S-403). Modal's 2025 list:
+  Higgs, Kokoro, Dia, Chatterbox, Orpheus, Sesame (S-8).
+- **Reuse.** Chirp 3 HD is a free second voice at our volume, from a vendor other than the
+  writer [inference, survey-N]. Kokoro stays the zero-cost CPU fallback (S-8, §2.8.1).
+- **Leaves out.** Google's licence and marking terms; anything after August 2025 (S-8).
+
+### 3.5 S-9, S-10 — Transistor
+
+- **Claims.** Upload: `authorize_upload`, PUT, `POST /v1/episodes` (draft), `PATCH …/publish`
+  with `draft`, `scheduled` or `published`; 10 requests per 10 s; webhooks; private shows with
+  subscribers (S-9). Starter $19 a month, 40k downloads, unlimited shows, API included, no
+  shut-off on overage (S-10). A 301 out is a setting (S-430).
+- **Reuse.** A draft per episode fits the daily review: CI uploads a draft, the operator approves,
+  a second job publishes [inference, survey-O]. A second, private show can stage
+  production-like tests on the same plan (S-9, S-10).
+- **Leaves out.** Transcript fields; idempotency on create (search first); AI policy.
+
+### 3.6 S-11, S-12, S-13, S-18 — directories
+
+- **Claims.** Spotify takes an external host's RSS feed and has **no** upload or publish API, and
+  none is planned (S-11, S-421). YouTube turns RSS episodes into static-image videos, bans ads,
+  and cannot change audio once published (S-12). A host move needs a 301 or
+  `itunes:new-feed-url` (S-13, search summary; S-432). Apple 1.11: disclose synthetic voices
+  "prominently … in the content and metadata for each episode and show"; 1.12: no AI-fabricated
+  news; 2.2: no defamation (S-18).
+- **Reuse.** One disclosure check — spoken line, episode description, show description — serves
+  Apple 1.11 and Art. 50 together, inside the law check (S-18, operator 2026-12-27)
+  [inference]. Plain-text descriptions suit YouTube (S-12). A corrections policy that replaces
+  the enclosure under the same GUID suits Apple 1.9 and YouTube's fixed audio [inference].
+- **Against §2.** "The Spotify API" (operator, 2026-12-27) can only mean submitting the RSS feed
+  once (S-421). Spotify has no AI-labelling rule; it bans cloning a creator's voice (S-426).
+- **Leaves out.** YouTube's synthetic-content label for RSS uploads (not read); the YouTube
+  country list.
+
+### 3.7 GitHub as the test host (operator's choice, 2026-12-27)
+
+- **Claims.** Pages: 1 GB site, 100 GB a month soft bandwidth, not for running a business, public
+  repos only on Free (S-410, S-411). Releases: files under 2 GiB, no total-size or bandwidth cap
+  (S-414); downloads redirect to a signed URL typed `application/octet-stream` (S-419, search
+  summary). LFS: 10 GiB of bandwidth on Free (S-416). Pages cannot send a 301, which a feed move
+  needs (S-432) [inference].
+- **Reuse.** A test feed on Pages or Releases, unlisted: never submitted to a directory,
+  `itunes:block`, an unguessable path, subscribed by URL on the operator's phone [inference,
+  survey-O]. Start production on Transistor under a new feed URL with stable GUIDs.
+- **Leaves out.** Whether release URLs work as enclosures (type, byte ranges): a `/prototype`
+  curl spike decides it. At about 0.4 GB a month, Pages is full in 2–3 months (S-410)
+  [inference].
+
+### 3.8 S-14 — loudness
+
+- **Claims.** -16 LUFS ±1 dB, true peak at most -1 dBFS (S-14, S-435); Spotify's ad spec caps true
+  peak at -2 dBTP (S-466, search summary).
+- **Reuse.** Two-pass `loudnorm` with explicit `I=-16:TP=-2:LRA=11`, `linear=true`, and `-ar`
+  set, since the defaults are -24 and dynamic mode upsamples (S-436). Normalise the whole episode
+  after concatenation, not per chunk [inference, survey-P].
+
+### 3.9 S-15 — GitHub Actions cron, and running the pipeline on Actions
+
+- **Claims.** Scheduled runs can be delayed or dropped, run only from the default branch, and
+  auto-disable after 60 days only in public repos (S-15, S-439, S-440). One daily cron ran 8–14.5
+  hours late on a new public repo (S-460). ffmpeg is not on `ubuntu-latest` (S-445). Free plan:
+  $12 a month of compute, about 2,000 Linux minutes (S-441, S-442). Environment approvals and
+  wait timers are public-repo only; on Free, so are environment secrets (S-450).
+- **Reuse.** S-1 §5 already has the right shape: an odd cron minute, `workflow_dispatch`, a
+  concurrency group, a watchdog and a heartbeat (healthchecks.io free plan; S-455, S-456). In a
+  private repo the review gate becomes a pull request the operator merges, or a manual publish
+  job (S-450, S-452) [inference].
+- **Leaves out.** How long delays run for private repos.
+
+### 3.10 S-16, S-17 — prior art
+
+- **S-16 HyperFeeder** returned 404 everywhere on 2026-12-27 and is probably gone; the search
+  summary describes a plugin per stage and resumable runs (S-465), which S-1 §3 already has.
+- **S-17 n8n** sends a Telegram digest: TTS per line, then ffmpeg concat, with no fact-check, QA,
+  loudness or RSS.
+- **Closest live analogue:** dynamicdevices/audionews: an Actions cron at 05:00 UTC, Claude and
+  ElevenLabs, MP3s in Git LFS, RSS on Pages; GPL-3.0, so read it, don't copy it (S-462). A private
+  AI podcast write-up found Apple needed byte ranges and that reruns need idempotency (S-464).
+
+### 3.11 What changed in our view
+
+- **Voice** moves from open-source first to ElevenLabs first, with Chirp 3 HD and Kokoro as
+  fallbacks; the OpenAI fallback is dropped (§3.3, §3.4).
+- **Marking** gets easier: ElevenLabs supplies SynthID, and C2PA if confirmed; our job becomes
+  keeping the marks and checking them, plus the spoken and written disclosure (§3.3).
+- **Distribution** is RSS only. Transistor's API is the only scripted publish; Spotify is one
+  feed submission (§3.5, §3.6).
+- **The review gate** shapes the repo: private means a PR or manual job; public would allow an
+  environment approval but exposes drafts (§3.9).
+- **No source settles** whether GitHub URLs work as enclosures, or which ElevenLabs quota applies:
+  both are quick tests.
 
 ## 4. Synthesis
 
-*Phase 2 and 3.* The comparison table and the operator's criteria go here.
+*Phase 2; phase 3 adds the operator's criteria from their questions.*
+
+### Choices against the criteria
+
+Criteria: cost per month (30 episodes), how easy it is to undo, fit with the operator's
+decisions, compliance, and time to the first slice. All figures are list prices from §3; ratings
+are **[inference]**.
+
+| Area | Option | Cost | Undo | Fits decisions | Compliance | First slice |
+| --- | --- | --- | --- | --- | --- | --- |
+| Writer | Claude Opus 5.6 | ~$10 (S-3) | easy (config) | yes | — | fast |
+| Checker | another provider's model | not priced yet | easy | yes (operator) | supports Apple 1.12, defamation | fast |
+| Voice | ElevenLabs Creator, default voice | $22 (S-4) | easy (interface) | yes (operator) | SynthID; C2PA unconfirmed (S-405) | fast |
+| Voice | Google Chirp 3 HD | $0 at our volume (S-6) | easy | fallback | marking not checked | fast |
+| Voice | Kokoro on CPU | $0 (S-8) | easy | fallback | we add all marking (§2.8.4) | medium |
+| Test host | GitHub Pages or Releases, unlisted | $0 (S-410, S-414) | the URL can't move (no 301) | yes (operator) | `itunes:block`; public by URL | fast, after a spike |
+| Production host | Transistor Starter | $19 (S-10) | easy (301 out, S-430) | yes (operator) | disclosure in descriptions | medium |
+| Production host | Spotify for Creators | $0 | 301 out (S-423) | no API (S-421) | — | blocked for automation |
+| Runner | GitHub Actions, private repo | within $12 credit (S-441) | easy | yes (operator) | gate = PR or manual job (S-450) | fast |
+| Runner | GitHub Actions, public repo | $0 (S-441) | hard (drafts were public) | yes | env approval gate (S-450) | fast |
+
+### Adopt, adapt, reject
+
+- **Adopt:** S-1's stages, checkpoints, gates and tests (§3.1); Opus 5.6 as writer (S-3);
+  ElevenLabs default voice (operator, 2026-12-27); Transistor's draft/publish API for production
+  (S-9); two-pass loudnorm (S-436); watchdog and heartbeat (S-15, S-456).
+- **Adapt:** the review gate to the repo's visibility (S-450); the test feed to stay unlisted and
+  off the production URL (S-432); marking to ElevenLabs' own plus our check (S-394, S-405); the
+  disclosure check to Apple 1.11 and Art. 50 in one rule, inside the law check (S-18).
+- **Reject:** the OpenAI TTS fallback (S-403); Spotify for Creators as host (S-421); Git LFS for
+  audio (S-416); Voice Library voices (S-400); ElevenLabs Studio's podcast endpoint, which
+  rewrites the script with its own model (S-407) [inference].
+
+### Operator's criteria
+
+From the operator's answers so far; phase 3 adds more.
+
+- Facts only from the operator's trusted sources, checked by a model from another provider
+  (operator, 2026-12-26 and 2026-12-27).
+- The operator reviews every script and audio daily until confident (operator, 2026-12-27).
+- UK and EU law are followed, with a law check built in (operator, 2026-12-27).
+- Low running cost, GitHub-first while testing (operator, 2026-12-27) [inference: inferred from
+  the choice of GitHub hosting and Actions].
 
 ## 5. Open questions
 
@@ -513,8 +726,16 @@ the survey (see `phase1` notes in `sources.yaml`).
   conflict between doc versions (S-230); RSS ingestion has no AI flag (S-228).
 - **Transistor**: does a show keep its episodes when private becomes public? No AI policy found
   (S-218, S-219).
-- **Model IDs and prices** for both writer and checker change monthly; recheck at build (S-193,
-  S-200, S-201).
+- **Model IDs and prices.** Claude rechecked in phase 2 (S-3, S-391); the checker's provider and
+  price are not chosen yet (S-193, S-200, S-201).
+- **ElevenLabs quota.** Creator includes 275k characters on one page and 121k credits on another
+  (S-4, S-393); check on the account. Is C2PA on every paid plan, and does it survive ffmpeg?
+  (S-405, S-406)
+- **GitHub URLs as enclosures.** Release downloads redirect to an `octet-stream` signed URL; do
+  podcast apps play and seek them? A `/prototype` curl spike (S-414, S-419, S-464).
+- **Public or private repo.** Public gives free runners and an environment approval gate but
+  shows drafts; private needs a PR or manual publish job as the gate (S-441, S-450).
+- **YouTube's synthetic-content label** for RSS uploads: not read (S-1 §9, S-12).
 - **Kokoro on long scripts.** Drift and prosody at section boundaries over 750–1,400 words: needs a
   local test (S-34, S-72).
 - **Categories.** Does IPTC cover AI and cybersecurity finely enough, or do we need our own map?
@@ -549,6 +770,13 @@ the survey (see `phase1` notes in `sources.yaml`).
   followed.
 - **RunPod is excluded** from all further research (operator, 2026-12-27).
 - Reports I–M otherwise found no page addressing AI readers.
+- **ElevenLabs docs (phase 2, survey-N):** several pages open with a block addressed to AI readers,
+  pointing to `llms.txt` and asking them to run `npx -y @elevenlabs/cli@latest feedback docs …`.
+  Not followed; no command run. OpenAI's and n8n's pages point to `llms.txt`; not followed.
+- **flaviocopes.com (S-464):** ends with a "starter prompt" addressed to coding agents to build the
+  whole system. Not followed.
+- **dev.to/morinaga (S-461)** says it is AI-assisted; weighed lower. The accepted answer in GitHub
+  discussion #201738 (S-460) makes unsourced "trust score" claims; not relied on.
 
 **Process note.** One research worker ran a single read-only `grep` over a page it had saved
 locally, against the instruction to use no shell. Nothing was written or run beyond that.
@@ -576,3 +804,7 @@ locally, against the instruction to use no shell. Nothing was written or run bey
 - Content cautions: S-103 is a vendor post drafted with AI; S-71 is AI-written and self-reported; S-65's author runs a competing company;
   the AI-slop percentages in S-66 and S-67 come from a classifier and swing by window; S-8 mislabels
   Higgs's license.
+- Phase 2 (N–P): S-16 HyperFeeder (404 everywhere; probably deleted); S-13 SoundCloud (403,
+  search summary); ElevenLabs default voices, SynthID blog and watermark help pages (403/404,
+  search summaries); web.archive.org (refused); Spotify Web API docs, Spotify for Creators terms,
+  YouTube's synthetic-content article and country list (not fetched).

@@ -4383,3 +4383,273 @@
   how_read: "Search summary"
   claim: "1.8% of Actions runs had delayed starts averaging 15 minutes."
   report: survey/survey-P-ops-prior-art.md
+- id: S-470
+  url: "https://elevenlabs.io/docs/eleven-creative/voices/voice-cloning/professional-voice-cloning"
+  title: "Professional Voice Cloning (ElevenLabs, undated)"
+  kind: literature
+  read: 2026-12-30
+  status: "full"
+  how_read: "Full (summary)"
+  claim: "PVC from Creator with 1 slot; 20 min to 3 h audio; captcha; 3-24 h training; Flash/Turbo/Multilingual v2/v4; not exportable; unusable below Creator"
+  report: survey/survey-Q-own-voice.md
+- id: S-471
+  url: "https://elevenlabs.io/docs/eleven-creative/voices/voice-cloning/instant-voice-cloning"
+  title: "Instant Voice Cloning (ElevenLabs, undated)"
+  kind: literature
+  read: 2026-12-30
+  status: "full"
+  how_read: "Full (summary)"
+  claim: "IVC needs 1-2 min audio and only a consent checkbox; less faithful than PVC"
+  report: survey/survey-Q-own-voice.md
+- id: S-472
+  url: "https://elevenlabs.io/pricing"
+  title: "Pricing (ElevenLabs, seen 2026-12-30)"
+  kind: literature
+  read: 2026-12-30
+  status: "full"
+  how_read: "Full (summary)"
+  claim: "Starter $6 with IVC; Creator $22 with PVC and 121k credits; no clone surcharge"
+  report: survey/survey-Q-own-voice.md
+- id: S-473
+  url: "https://elevenlabs.io/pricing/api"
+  title: "API pricing (ElevenLabs, seen 2026-12-30)"
+  kind: literature
+  read: 2026-12-30
+  status: "full"
+  how_read: "Full (summary)"
+  claim: "v4 $0.08 and Flash $0.04 per 1k chars, same on every plan, clones usable by voice ID"
+  report: survey/survey-Q-own-voice.md
+- id: S-474
+  url: "https://elevenlabs.io/docs/help-center/technical/how-much-does-it-cost-to-use-the-api/llms.txt"
+  title: "How much does it cost to use the API (ElevenLabs, undated)"
+  kind: literature
+  read: 2026-12-30
+  status: "full"
+  how_read: "Full (summary)"
+  claim: "API key usage is included in paid plans, not free"
+  report: survey/survey-Q-own-voice.md
+- id: S-475
+  url: "https://elevenlabs.io/terms-of-use-eu"
+  title: "Terms of Service EEA/UK (ElevenLabs, 2026-10-09)"
+  kind: literature
+  read: 2026-12-30
+  status: "full"
+  how_read: "Full (summary)"
+  claim: "User keeps Input/Output rights; perpetual licence to ElevenLabs; training opt-out under Data use; voice model deletion on request"
+  report: survey/survey-Q-own-voice.md
+- id: S-476
+  url: "https://elevenlabs.io/use-policy"
+  title: "Prohibited Use Policy (ElevenLabs, 2026-10-09)"
+  kind: literature
+  read: 2026-12-30
+  status: "full"
+  how_read: "Full (summary)"
+  claim: "No cloning without explicit informed consent; disclose AI where required; do not strip provenance"
+  report: survey/survey-Q-own-voice.md
+- id: S-477
+  url: "https://elevenlabs.io/privacy-policy"
+  title: "Privacy Policy (ElevenLabs, 2026-12-19)"
+  kind: literature
+  read: 2026-12-30
+  status: "full"
+  how_read: "Full (summary)"
+  claim: "Voice data kept at most 3 years after last interaction; verification may be special-category processing based on consent"
+  report: survey/survey-Q-own-voice.md
+- id: S-478
+  url: "https://elevenlabs.io/vla"
+  title: "Voice Library Addendum (ElevenLabs, 2026-12-21)"
+  kind: literature
+  read: 2026-12-30
+  status: "full"
+  how_read: "Full (summary)"
+  claim: "Sharing is opt-in; on removal the voice stays available for the chosen Notice Period"
+  report: survey/survey-Q-own-voice.md
+- id: S-479
+  url: "https://elevenlabs.io/docs/help-center/account/general/what-happens-to-my-content-after-my-subscription-ends"
+  title: "What happens to my content after my subscription ends (ElevenLabs, undated)"
+  kind: literature
+  read: 2026-12-30
+  status: "full"
+  how_read: "Full (summary)"
+  claim: "Commercial licence for audio made during a subscription continues forever"
+  report: survey/survey-Q-own-voice.md
+- id: S-480
+  url: "https://elevenlabs.io/docs/help-center/account/general/how-do-i-add-two-factor-authentication-2-fa-to-my-account"
+  title: "How do I add 2FA (ElevenLabs, undated)"
+  kind: literature
+  read: 2026-12-30
+  status: "partial"
+  how_read: "Search summary"
+  claim: "2FA via authenticator app in Settings, with a one-time backup code"
+  report: survey/survey-Q-own-voice.md
+- id: S-481
+  url: "https://artificialintelligenceact.eu/article/50/"
+  title: "AI Act Article 50 (Future of Life Institute (text of Reg. 2024/1689), applies 2026-08-02)"
+  kind: literature
+  read: 2026-12-30
+  status: "full"
+  how_read: "Full (summary)"
+  claim: "Deployers of deep fakes must disclose clearly at first exposure"
+  report: survey/survey-Q-own-voice.md
+- id: S-482
+  url: "https://artificialintelligenceact.eu/article/3/"
+  title: "AI Act Article 3 (Future of Life Institute (text of Reg. 2024/1689), 2024)"
+  kind: literature
+  read: 2026-12-30
+  status: "partial"
+  how_read: "Partial (summary)"
+  claim: "Definitions of deep fake (60) and deployer (4)"
+  report: survey/survey-Q-own-voice.md
+- id: S-483
+  url: "https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act"
+  title: "Q&A on Article 50 (European Commission, 2026-07-24)"
+  kind: literature
+  read: 2026-12-30
+  status: "full"
+  how_read: "Full (summary)"
+  claim: "Regular economic benefit makes a deployer professional; audible labels at first exposure; 50(2) grace period to 2 Dec 2026 only"
+  report: survey/survey-Q-own-voice.md
+- id: S-484
+  url: "https://digital-strategy.ec.europa.eu/en/policies/code-practice-ai-generated-content"
+  title: "Code of Practice on AI-generated content (European Commission, final 2026-06-10)"
+  kind: literature
+  read: 2026-12-30
+  status: "full"
+  how_read: "Full (summary)"
+  claim: "Section 2 covers deployer deep-fake labelling; EU icons available"
+  report: survey/survey-Q-own-voice.md
+- id: S-485
+  url: "https://digital-strategy.ec.europa.eu/en/policies/guidelines-transparency-ai-generated-content"
+  title: "Guidelines on transparency of AI-generated content (European Commission, page updated 2026-12-01)"
+  kind: literature
+  read: 2026-12-30
+  status: "full"
+  how_read: "Full (summary)"
+  claim: "Points to the adopted Art. 50 guidelines; no audio specifics on the page"
+  report: survey/survey-Q-own-voice.md
+- id: S-486
+  url: "https://digital-strategy.ec.europa.eu/en/library/guidelines-transparency-obligations-providers-and-deployers-ai-systems"
+  title: "Guidelines on transparency obligations (European Commission, 2026-07-20)"
+  kind: literature
+  read: 2026-12-30
+  status: "full"
+  how_read: "Full (summary)"
+  claim: "Commission adopted the Art. 50 guidelines"
+  report: survey/survey-Q-own-voice.md
+- id: S-487
+  url: "https://www.dlapiper.com/en-gb/insights/publications/2026/07/what-the-eus-new-code-of-practice-means"
+  title: "What the EU's new Code of Practice means (DLA Piper, 2026-07-16)"
+  kind: literature
+  read: 2026-12-30
+  status: "full"
+  how_read: "Full (summary)"
+  claim: "Audio-only deep fakes get a spoken disclaimer at the outset"
+  report: survey/survey-Q-own-voice.md
+- id: S-488
+  url: "https://www.gibsondunn.com/eu-ai-act-omnibus-agreement-postponed-high-risk-deadlines-and-other-key-changes/"
+  title: "EU AI Act Omnibus Agreement (Gibson Dunn, 2026-05)"
+  kind: literature
+  read: 2026-12-30
+  status: "partial"
+  how_read: "Search summary"
+  claim: "Article 50 transparency largely unaffected by the Omnibus"
+  report: survey/survey-Q-own-voice.md
+- id: S-489
+  url: "https://www.legislation.gov.uk/eur/2016/679/article/4"
+  title: "UK GDPR Article 4 (legislation.gov.uk, current)"
+  kind: literature
+  read: 2026-12-30
+  status: "partial"
+  how_read: "Partial (summary)"
+  claim: "Biometric data means technical processing allowing unique identification"
+  report: survey/survey-Q-own-voice.md
+- id: S-490
+  url: "https://www.legislation.gov.uk/eur/2016/679/article/9"
+  title: "UK GDPR Article 9 (legislation.gov.uk, current)"
+  kind: literature
+  read: 2026-12-30
+  status: "partial"
+  how_read: "Partial (summary)"
+  claim: "Biometric data is special category only when used to uniquely identify"
+  report: survey/survey-Q-own-voice.md
+- id: S-491
+  url: "https://podcasters.apple.com/support/content-and-subscription-guidelines"
+  title: "Apple Podcasts content guidelines (Apple, 2026)"
+  kind: literature
+  read: 2026-12-30
+  status: "full"
+  how_read: "Full (summary)"
+  claim: "1.11 requires disclosure of AI replicas of real individuals in content and metadata per episode and show"
+  report: survey/survey-Q-own-voice.md
+- id: S-492
+  url: "https://www.spotify.com/safetyandprivacy/platform-rules/"
+  title: "Spotify Platform Rules (Spotify, 2026)"
+  kind: literature
+  read: 2026-12-30
+  status: "full"
+  how_read: "Full (summary)"
+  claim: "Bans misleading impersonation and synthetic media presented as authentic; no podcast AI disclosure rule"
+  report: survey/survey-Q-own-voice.md
+- id: S-493
+  url: "https://support.spotify.com/ge/artists/article/music-that-impersonates-another-artists-voice/"
+  title: "Music that impersonates another artist's voice (Spotify, 2025)"
+  kind: literature
+  read: 2026-12-30
+  status: "partial"
+  how_read: "Search summary"
+  claim: "A voice clone is a breach only without the artist's permission"
+  report: survey/survey-Q-own-voice.md
+- id: S-494
+  url: "https://support.google.com/youtube/answer/14328491"
+  title: "Disclosing use of GenAI content (YouTube, 2026)"
+  kind: literature
+  read: 2026-12-30
+  status: "full"
+  how_read: "Full (summary)"
+  claim: "Cloning one's own voice for voice-overs needs no disclosure"
+  report: survey/survey-Q-own-voice.md
+- id: S-495
+  url: "https://www.niemanlab.org/reading/for-podcasters-a-voice-clone-is-a-double-edged-sword/"
+  title: "For podcasters a voice clone is a double-edged sword (Nieman Lab (NYT), 2025-11-03)"
+  kind: literature
+  read: 2026-12-30
+  status: "partial"
+  how_read: "Partial (summary)"
+  claim: "Teaser only; a clone helps speed but risks listener loyalty"
+  report: survey/survey-Q-own-voice.md
+- id: S-496
+  url: "https://noahkagan.com/?p=15879"
+  title: "Newsletter on voice clone (Noah Kagan, unknown)"
+  kind: literature
+  read: 2026-12-30
+  status: "partial"
+  how_read: "Search summary"
+  claim: "ElevenLabs clone from 2 hours of shows was spotted by his editor"
+  report: survey/survey-Q-own-voice.md
+- id: S-497
+  url: "https://www.provideocoalition.com/clone-your-own-voice-dont-be-afraid-of-the-big-bad-wolf/"
+  title: "Clone your own voice (ProVideo Coalition, unknown)"
+  kind: literature
+  read: 2026-12-30
+  status: "partial"
+  how_read: "Search summary"
+  claim: "Own-voice clone saved time and friends could not tell it apart"
+  report: survey/survey-Q-own-voice.md
+- id: S-498
+  url: "https://www.descript.com/blog/article/deepfakes-why-podcasters-are-at-risk-and-how-to-protect-yourself"
+  title: "Deepfakes: why podcasters are at risk (Descript, updated 2026-07-29)"
+  kind: literature
+  read: 2026-12-30
+  status: "full"
+  how_read: "Full (summary)"
+  claim: "Public feeds are cloning material; keep originals, monitor and secure accounts"
+  report: survey/survey-Q-own-voice.md
+- id: S-499
+  url: "https://www.cxtoday.com/contact-center/voice-cloning-tech-is-breaking-customer-authentication-systems/"
+  title: "Voice cloning tech is breaking customer authentication (CX Today, unknown)"
+  kind: literature
+  read: 2026-12-30
+  status: "partial"
+  how_read: "Search summary"
+  claim: "BBC reporter's clone passed Santander and Halifax voice ID"
+  report: survey/survey-Q-own-voice.md

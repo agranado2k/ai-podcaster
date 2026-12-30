@@ -101,3 +101,36 @@ moving it forward when the kit does.
 
 First real decisions go in `docs/adr/`; first real progress goes below this
 line.
+
+### 2026-12-30 — D-01 spikes: TLDR intake, Kokoro, loudness and Whisper QA all work
+
+Throwaway `/prototype` spikes for discovery D-01 (plan in
+`.factory/items/D-01/research.md` §4, "Prototype plan"). Code lived outside the repo and is
+deleted; the findings are below. Test text: a 1,150-word, 6,610-character practice script
+written for the spike, not news and never published. Machine: 2 CPU cores, 3.8 GB RAM.
+
+- **P6, TLDR AI intake — true.** `https://tldr.tech/api/rss/ai` returned 200 (`text/xml`, 20
+  items, the newest `tldr.tech/ai/2026-12-30` at 00:00 GMT). The issue page returned 200 with 27
+  outbound links; the 18 carrying `utm_source=tldrai` are the stories, the rest are tracking,
+  sign-up, job and social links. Rule for the gatherer: keep `utm_source=tldrai` links, strip
+  `utm_*`, then apply the source allowlist (some stories point at x.com or threadreaderapp.com).
+- **P4, Kokoro on CPU — true, but slow here.** kokoro 0.9.4, misaki 0.9.4, torch 2.16.0+cpu,
+  voice `bm_george`, British (`lang_code="b"`). 426 s of audio in 858 s (0.5× real time), plus
+  31 s to load; the first paragraphs ran 5–10× slower than the last, a sign of memory pressure
+  on this machine. 162 words a minute. No truncation: P5 found every sentence. Setup snags:
+  Python 3.14 is too new (use 3.12); misaki needs spaCy's `en_core_web_sm` installed up front;
+  torch 2.16 removed `torch.jit.script`, which breaks the `spacy-curated-transformers` plugin,
+  so leave that plugin out or pin torch.
+- **P3, loudness — true.** ffmpeg n9.0.2. Kokoro's raw output measured -25.2 LUFS, -7.0 dBTP.
+  Two-pass `loudnorm=I=-16:TP=-2:LRA=11` fell back to dynamic mode (+9 dB of gain would break
+  the peak ceiling) and gave -16.4 LUFS, -2.3 dBTP. A limiter before the two passes kept linear
+  mode and gave -16.4 LUFS, -3.7 dBTP. 128 kbps mono MP3, 426 s, no silence over 3 s. Both meet
+  S-1's -17 to -15 LUFS gate.
+- **P5, Whisper QA — true.** faster-whisper 1.2.1, `small.en`, int8, 2 threads: 86 s for 426 s.
+  WER 2.9% against the script (24 substitutions, 9 deletions), no sentence missing. Almost all
+  differences are digits for spoken numbers and US against UK spelling, so the QA gate needs a
+  text normaliser before scoring. Real errors: four common words, and "Qwen" heard as "kuwin"
+  (add it to `pronunciations.yaml`). PyAV 16 rejects faster-whisper's `metadata_errors`
+  argument; decoding with ffmpeg sidesteps it.
+
+Still open: P1/P2 (ElevenLabs key and plan), P7/P8 (a throwaway public GitHub repo), P9–P11.

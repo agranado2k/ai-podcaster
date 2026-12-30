@@ -490,6 +490,42 @@ read this time (S-325, S-326).
   header), SES, Postmark, SendGrid Inbound Parse (S-381–S-389); treat newsletter text as untrusted
   per OWASP LLM01 (S-390).
 
+### 2.9 The operator's own voice (2026-12-30)
+
+The operator asked to investigate cloning their own voice with ElevenLabs (operator, 2026-12-30);
+report `survey/survey-Q-own-voice.md`, sources S-470–S-499.
+
+- **Plan and cost.** Professional Voice Cloning (PVC) needs Creator ($22 a month) and gives one
+  slot; Instant Voice Cloning is on Starter (S-470, S-471, S-472). A cloned voice costs the same
+  per character as a default voice (S-473). Paid plans include API use (S-474); the pricing
+  page's "API use needs Pro or above" sits in the image and video FAQ (S-472) — P1 settles it.
+- **Making it.** ElevenLabs gives conflicting amounts of audio: about 20 minutes for v4, at least
+  an hour, or 30–180 minutes (S-470). Recordings: MP3 at 192 kbps, -23 to -18 LUFS, one speaker,
+  one style. A voice captcha checks that the voice is the account holder's; training takes
+  3–24 hours; the clone works on v4, Multilingual v2 and Flash (S-470).
+- **Ownership.** The clone cannot be exported, and is unusable below Creator (S-470). Audio made
+  on a paid plan keeps its commercial licence after the plan ends (S-479). ElevenLabs gets a
+  perpetual licence to the recordings to run and improve its services, says it will not sell the
+  voice on its own, and offers a training opt-out that does not undo earlier use (S-475 §4(d),
+  §4(i)). Voice data is kept up to 3 years after the last interaction (S-477). Sharing to the
+  Voice Library is opt-in (S-478): never share it.
+- **Law.** A realistic clone of a real person fits the AI Act's "deep fake" definition
+  (S-482 Art. 3(60)), and nothing exempts a clone made with consent or of oneself (S-481,
+  S-483) [inference]. So Art. 50(4) disclosure applies at first exposure, and for audio-only
+  content the Code expects a spoken disclaimer at the start (S-481 Art. 50(5); S-487, secondary
+  reading of the Code). The show already plans that line (§2.8.3). Apple 1.11 names
+  "AI-synthesized replicas of real individuals" (S-491). YouTube calls cloning one's own voice
+  for voice-overs a minor edit needing no label (S-494); Spotify's rules target impersonating
+  others (S-492, S-493). Under UK GDPR, a voice is special-category data only when processed to
+  identify someone — ElevenLabs' verification, not the speech itself (S-489, S-490)
+  [inference; the ICO pages were unreadable].
+- **Risk.** A BBC reporter passed Santander and Halifax voice ID with a clone of her own voice
+  (S-499, search summary). Mitigations: turn off bank voice ID, ElevenLabs 2FA (S-480), never
+  share the voice, keep raw recordings offline and out of the public repo, keep the API key in
+  Actions secrets only (S-497, S-498) [inference].
+- **Correction.** survey-N (§3.3, S-5) read the operator's rule as "clone no one, the operator
+  included"; S-1 §2 and the operator allow the operator's own voice (operator, 2026-12-30).
+
 ## 3. The operator's sources
 
 *Phase 2, read 2026-12-27.* S-1 read again in full; S-2 not supplied; S-3 to S-18 read by three
@@ -689,6 +725,26 @@ are **[inference]**.
 - **Reject:** the OpenAI TTS fallback (S-403); Spotify for Creators as host (S-421); Git LFS for
   audio (S-416); Voice Library voices (S-400); ElevenLabs Studio's podcast endpoint, which
   rewrites the script with its own model (S-407) [inference].
+
+### Prototype plan
+
+Each piece still under investigation is proved by a throwaway `/prototype` spike (operator,
+2026-12-30): code in the session scratchpad, never committed; the finding goes to
+`docs/diary.md` and back here. Each question is falsifiable.
+
+| # | Question (true/false) | Needs | Status |
+| --- | --- | --- | --- |
+| P1 | One ~8,000-character script on an ElevenLabs default British voice costs what the pricing pages say, measured by the account's character count before and after (S-4, S-393) | ElevenLabs API key and plan (operator) | waiting for key |
+| P2 | ElevenLabs output carries a C2PA manifest, and it survives our two-pass loudnorm (S-405, S-406) | P1 output | waiting for P1 |
+| P3 | Two-pass loudnorm lands the episode at -16 ±1 LUFS with true peak ≤ -2 dBTP (S-14, S-436) | ffmpeg, any voice output | **true** (2026-12-30): -16.4 LUFS; limiter + linear gives -3.7 dBTP (diary) |
+| P4 | Kokoro voices a 1,300-word script on a 2-core CPU in well under the run budget, without truncation (S-34, S-94) | a scratch venv | **true, slow here**: 0.5× real time on 2 cores / 3.8 GB; no truncation (diary) |
+| P5 | Local Whisper transcribes the episode with WER ≤ 10% against the script (S-1 §4.7) | P4 output | **true**: WER 2.9% before normalising numbers; no missing sentence (diary) |
+| P6 | TLDR AI's RSS feed and issue page give the day's outbound article links without email (S-374, S-376) | network | **true**: RSS 200, 18 story links tagged `utm_source=tldrai` (diary) |
+| P7 | A GitHub release asset or Pages file plays and seeks as an episode enclosure in podcast apps (S-414, S-419) | a throwaway public test repo (operator's OK) | needs OK |
+| P8 | A GitHub Actions job installs ffmpeg and runs the audio steps; how late do scheduled runs start (S-15, S-460) | P7 repo | needs OK |
+| P9 | A checker from another provider flags seeded false claims in a script (S-20, S-1 §10) | provider choice and key (operator) | later |
+| P10 | Transistor's API uploads a draft and publishes to a private show (S-9) | Transistor trial (operator) | later, production |
+| P11 | A Professional Voice Clone of the operator's own voice sounds right on a real script (§2.9) | Creator plan, 20–60+ min of the operator's recordings, the captcha (operator) | research done; needs recordings |
 
 ### Operator's criteria
 

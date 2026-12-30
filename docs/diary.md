@@ -153,3 +153,26 @@ workflow. To be deleted when the cron data is in.
 - **P8, Actions — true for the job.** A manual run took 67 s from queue to finish: 25 s waiting for
   a runner, ffmpeg 8.0.1 from apt in 33 s, the loudness pass in 1 s on the 49 s clip. An hourly cron
   at :07 records `delay_seconds` in each run's summary; read it after a few days.
+
+### 2026-12-30 — D-01 spikes P1 (half) and P2: ElevenLabs prices and its C2PA mark
+
+The operator installed the ElevenLabs Claude Code plugin and signed in to its MCP server (OAuth,
+`https://api.us.elevenlabs.io/v1/mcp`). The account is **Starter**: 40,000 credits a month, ten
+voice slots, no professional (PVC) slot.
+
+- **P1, cost — half answered.** Price estimates are free. Through the MCP connector every model
+  (`eleven_multilingual_v2`, `eleven_v4`, `eleven_flash_v2_5`) costs 0.5 credits a character,
+  which includes a 50% "MCP launch discount". The 6,610-character practice script estimates at
+  3,304.5 credits, quoted at $0.66, and the server asks for the user's confirmation at that size.
+  Two real clips of one 744-character paragraph (Daniel, the stock British "broadcaster" voice)
+  cost 372 credits each. `account_get_usage` still read 0 characters used afterwards. Still
+  open: the API rate. The pipeline will run in GitHub Actions with an API key, not through the
+  interactive connector, so the discount may not apply. `eleven_v4` read the paragraph in 49.7 s,
+  `eleven_multilingual_v2` in 54.1 s.
+- **P2, C2PA — false.** Each MP3 carries a signed C2PA manifest in an ID3 `GEOB` frame (17 KB,
+  `c2pa.created` with `digitalSourceType` `trainedAlgorithmicMedia`, signed by ElevenLabs,
+  c2pa-rs 0.89.0). ffmpeg drops the frame on the loudness pass and even on `-c copy`. Since an
+  episode is many clips joined and mastered, the provider's mark can never cover it: we have to
+  sign the mastered file ourselves, and keep the raw clips with their manifests.
+
+The clips are in `~/.cache/ai-podcaster-spike/p2-dl/`, outside the repo.

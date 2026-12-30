@@ -734,8 +734,8 @@ Each piece still under investigation is proved by a throwaway `/prototype` spike
 
 | # | Question (true/false) | Needs | Status |
 | --- | --- | --- | --- |
-| P1 | One ~8,000-character script on an ElevenLabs default British voice costs what the pricing pages say, measured by the account's character count before and after (S-4, S-393) | ElevenLabs API key and plan (operator) | waiting for key |
-| P2 | ElevenLabs output carries a C2PA manifest, and it survives our two-pass loudnorm (S-405, S-406) | P1 output | waiting for P1 |
+| P1 | One ~8,000-character script on an ElevenLabs default British voice costs what the pricing pages say, measured by the account's character count before and after (S-4, S-393) | ElevenLabs MCP sign-in on Starter (operator, 2026-12-30); an API key for the API rate | half done: through the MCP connector every model costs 0.5 credits a character (a 50% launch discount), so the full script is 3,304.5 credits, quoted at $0.66; the account's character count did not move after 744 credits were charged; the API rate still needs a key (diary 2026-12-30) |
+| P2 | ElevenLabs output carries a C2PA manifest, and it survives our two-pass loudnorm (S-405, S-406) | two MCP clips | false: each MP3 carries a signed C2PA manifest (ID3 GEOB, 17 KB, `trainedAlgorithmicMedia`), and ffmpeg drops it on loudnorm and even on `-c copy`; we must sign the mastered episode ourselves (diary 2026-12-30) |
 | P3 | Two-pass loudnorm lands the episode at -16 ±1 LUFS with true peak ≤ -2 dBTP (S-14, S-436) | ffmpeg, any voice output | **true** (2026-12-30): -16.4 LUFS; limiter + linear gives -3.7 dBTP (diary) |
 | P4 | Kokoro voices a 1,300-word script on a 2-core CPU in well under the run budget, without truncation (S-34, S-94) | a scratch venv | **true, slow here**: 0.5× real time on 2 cores / 3.8 GB; no truncation (diary) |
 | P5 | Local Whisper transcribes the episode with WER ≤ 10% against the script (S-1 §4.7) | P4 output | **true**: WER 2.9% before normalising numbers; no missing sentence (diary) |
@@ -785,8 +785,9 @@ From the operator's answers so far; phase 3 adds more.
 - **Model IDs and prices.** Claude rechecked in phase 2 (S-3, S-391); the checker's provider and
   price are not chosen yet (S-193, S-200, S-201).
 - **ElevenLabs quota.** Creator includes 275k characters on one page and 121k credits on another
-  (S-4, S-393); check on the account. Is C2PA on every paid plan, and does it survive ffmpeg?
-  (S-405, S-406)
+  (S-4, S-393); check on the account. The account reads Starter, 40,000 a month, no PVC slot
+  (2026-12-30). C2PA is on Starter output and ffmpeg drops it (P2), so who signs the mastered
+  episode, and with what certificate, is open.
 - **GitHub URLs as enclosures.** Release downloads redirect to an `octet-stream` signed URL; do
   podcast apps play and seek them? A `/prototype` curl spike (S-414, S-419, S-464).
 - **Public or private repo.** Public gives free runners and an environment approval gate but

@@ -740,8 +740,8 @@ Each piece still under investigation is proved by a throwaway `/prototype` spike
 | P4 | Kokoro voices a 1,300-word script on a 2-core CPU in well under the run budget, without truncation (S-34, S-94) | a scratch venv | **true, slow here**: 0.5× real time on 2 cores / 3.8 GB; no truncation (diary) |
 | P5 | Local Whisper transcribes the episode with WER ≤ 10% against the script (S-1 §4.7) | P4 output | **true**: WER 2.9% before normalising numbers; no missing sentence (diary) |
 | P6 | TLDR AI's RSS feed and issue page give the day's outbound article links without email (S-374, S-376) | network | **true**: RSS 200, 18 story links tagged `utm_source=tldrai` (diary) |
-| P7 | A GitHub release asset or Pages file plays and seeks as an episode enclosure in podcast apps (S-414, S-419) | a throwaway public test repo (operator's OK) | needs OK |
-| P8 | A GitHub Actions job installs ffmpeg and runs the audio steps; how late do scheduled runs start (S-15, S-460) | P7 repo | needs OK |
+| P7 | A GitHub release asset or Pages file plays and seeks as an episode enclosure in podcast apps (S-414, S-419) | `agranado2k/ai-podcaster-feed-spike`, public, throwaway (operator, 2026-12-30) | server side true; phone playback waits for the operator; the account's Cloudflare domain challenges the feed (see diary 2026-12-30) |
+| P8 | A GitHub Actions job installs ffmpeg and runs the audio steps; how late do scheduled runs start (S-15, S-460) | P7 repo | true for the job (67 s, ffmpeg via apt 33 s); hourly cron at :07 measuring the delay over the next days |
 | P9 | A checker from another provider flags seeded false claims in a script (S-20, S-1 §10) | provider choice and key (operator) | later |
 | P10 | Transistor's API uploads a draft and publishes to a private show (S-9) | Transistor trial (operator) | later, production |
 | P11 | A Professional Voice Clone of the operator's own voice sounds right on a real script (§2.9) | Creator plan, 20–60+ min of the operator's recordings, the captcha (operator) | research done; needs recordings |

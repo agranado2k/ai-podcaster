@@ -134,3 +134,22 @@ written for the spike, not news and never published. Machine: 2 CPU cores, 3.8 G
   argument; decoding with ffmpeg sidesteps it.
 
 Still open: P1/P2 (ElevenLabs key and plan), P7/P8 (a throwaway public GitHub repo), P9–P11.
+
+### 2026-12-30 — D-01 spikes P7 and P8: GitHub serves seekable audio; Cloudflare blocks the feed
+
+Throwaway public repo `agranado2k/ai-podcaster-feed-spike` (the operator's OK, 2026-12-30), with a
+49-second neutral AI-voiced test clip (no news), a two-item RSS feed marked `itunes:block`, and one
+workflow. To be deleted when the cron data is in.
+
+- **P7, enclosures — true on the server side.** A release asset (`releases/download/...`) answers
+  302 to a signed `release-assets.githubusercontent.com` URL, then 200 `application/octet-stream`
+  with `accept-ranges: bytes`; a range request gives 206. The Pages copy gives 200 `audio/mp3`,
+  `max-age=14400`, and 206 on a range. **Surprise:** the account has a custom Pages domain
+  (`agranado.com`) behind Cloudflare, and Cloudflare answers `feed.xml` with a 403 bot challenge
+  (`cf-mitigated: challenge`) to curl's user agent, while an Apple podcast user agent gets 200.
+  Podcast directory crawlers would likely be challenged too. Options: a Cloudflare rule letting
+  `*.xml` and `*.mp3` through, a Pages-free host for the feed, or Transistor. Still open: phone
+  playback and seeking, which the operator checks in a podcast app.
+- **P8, Actions — true for the job.** A manual run took 67 s from queue to finish: 25 s waiting for
+  a runner, ffmpeg 8.0.1 from apt in 33 s, the loudness pass in 1 s on the 49 s clip. An hourly cron
+  at :07 records `delay_seconds` in each run's summary; read it after a few days.

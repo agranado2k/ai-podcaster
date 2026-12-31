@@ -218,3 +218,23 @@ Cloudflare record for `podcast.agranado.com`.
   no challenge. HTTPS waits for GitHub's certificate.
 
 Spike code and outputs are in the session scratchpad and `~/.cache/ai-podcaster-spike/`.
+
+### 2026-12-31 — D-01 spike P9, OpenAI runs
+
+The operator added OpenAI credits; the same source pack and 11 planted errors were run on three
+OpenAI models with a strict JSON schema.
+
+| Model | Planted errors caught | Other flags | Time | Cost |
+| --- | --- | --- | --- | --- |
+| gpt-6.3-astra | 11/11 | 24 | 93 s | $0.35 |
+| gpt-6.2-sol | 11/11 | 23 | 133 s | $0.12 |
+| gpt-6-luna | 11/11 | 9 | 23 s | $0.004 |
+| gemini-3.8-flash | 11/11 | 1 | 39 s | cents |
+
+Every model caught every planted error, so recall does not separate them on this set; strictness
+does. Many of the OpenAI models' extra flags are real overreach by the writer: "money" where the
+source says payment, "a contract" for contract terms, a "hidden" mark the source only calls
+machine-readable, "European" for EU, "match" for within two points, "several" model families
+where the source names two. Others are noise: whether vLLM is open source or arXiv popular, and
+the show's own framing. All of them stumbled on the missing episode date. Gemini Pro and Carbon
+still wait for a paid Google key, so the like-for-like comparison is not finished.

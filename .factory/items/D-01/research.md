@@ -526,6 +526,51 @@ report `survey/survey-Q-own-voice.md`, sources S-470–S-499.
 - **Correction.** survey-N (§3.3, S-5) read the operator's rule as "clone no one, the operator
   included"; S-1 §2 and the operator allow the operator's own voice (operator, 2026-12-30).
 
+### 2.10 Phase 3 follow-up (2026-12-31)
+
+At the end of phase 3 the operator answered the open questions and asked for four more
+looks (operator, 2026-12-31); report `survey/survey-R-followup.md`, sources S-500–S-528.
+
+- **Google voice first.** The operator asked to try Google's model before the ElevenLabs API
+  key (operator, 2026-12-31). Chirp 3 HD is $30 per 1M characters with 1M free a month (S-6), so
+  about 210,000 characters a month costs $0 [inference]; it needs Google Cloud credentials,
+  not a plain key (S-502). Gemini TTS takes a plain AI Studio key (S-501) and costs per token:
+  an 8-minute episode is 12,000 audio tokens (S-6), so about $0.11 on 3.8 Flash TTS in 2026 and
+  $0.22 from 1 Jan 2027, or $0.07 / $0.15 on 3.8 Flash-Lite TTS [inference, arithmetic in the
+  report]. Gemini TTS takes at most 4,000 bytes of text and about 655 s of audio a request, so an
+  episode is two or three requests joined (S-503) [inference]. en-GB is Preview (S-503). Use
+  the paid tier only: the unpaid tier's content trains Google's models and is read by people
+  (S-504). No page mentions a watermark or C2PA for Google's output, so we mark it ourselves,
+  as we must for ElevenLabs after mastering (P2).
+- **Who signs the episode.** Legally the operator, as the person publishing the show
+  (operator, 2026-12-31). Technically, a certificate that validators trust is issued only to a
+  product that passed the C2PA conformance programme (S-505, S-506); SSL.com's free Level 1
+  certificate needs a conformance record ID, the paid one is $500 (S-508). The trusted CAs are
+  DigiCert, SSL.com, Tauth Labs and Trufo (S-507). A self-signed certificate still gives a
+  machine-readable manifest, but validators decide whether to trust its chain (S-510)
+  [inference: it will show as untrusted]. CAWG adds an optional identity for a person (S-509).
+  Whether c2patool signs MP3 and keeps the ElevenLabs manifest as an ingredient is unverified
+  (S-511 unread): a spike.
+- **Cloudflare.** Bot Fight Mode cannot be skipped by any rule on the Free plan (S-513, S-514);
+  Browser Integrity Check can be turned off per path by a Configuration Rule (S-515, S-516).
+  The Security Events log names the feature that fired (S-513). The github.io address
+  redirects to the Cloudflare domain (checked 2026-12-31), because the user site's domain
+  covers every project site (S-519). Ways out, smallest first [inference]: (a) give the feed
+  repo its own subdomain, such as `podcast.agranado.com`, as a DNS-only CNAME to
+  `agranado2k.github.io` (S-517, S-519, S-520), leaving the main site's protection as it is;
+  (b) if Browser Integrity Check fired, a Configuration Rule turning it off for the feed's path;
+  (c) turn Bot Fight Mode off for the whole zone. Production moves the feed to Transistor
+  anyway (§3.5), so this is for the test period.
+- **Checker: OpenAI or Google.** No neutral benchmark measures checking a script against
+  supplied sources. Vectara's summarisation leaderboard has OpenAI and Google models at
+  3–12% (S-523); Google runs FACTS (S-522); AA-Omniscience measures recall, not grounding
+  (S-524). OpenAI's strict schema constrains the output (S-526); Gemini follows a subset and
+  asks the app to validate (S-527). OpenAI's API does not train on our data by default
+  (S-528); Gemini only on the paid tier (S-504). A run costs $0.24 on gpt-6.2-sol and $0.09–0.18
+  on gemini-3.8-flash (S-525, S-500). If Google voices the show, an OpenAI checker keeps three
+  companies apart: Anthropic writes, OpenAI checks, Google speaks [inference]. P9 decides it on
+  our own seeded claims.
+
 ## 3. The operator's sources
 
 *Phase 2, read 2026-12-27.* S-1 read again in full; S-2 not supplied; S-3 to S-18 read by three
@@ -734,7 +779,7 @@ Each piece still under investigation is proved by a throwaway `/prototype` spike
 
 | # | Question (true/false) | Needs | Status |
 | --- | --- | --- | --- |
-| P1 | One ~8,000-character script on an ElevenLabs default British voice costs what the pricing pages say, measured by the account's character count before and after (S-4, S-393) | ElevenLabs MCP sign-in on Starter (operator, 2026-12-30); an API key for the API rate | half done: through the MCP connector every model costs 0.5 credits a character (a 50% launch discount), so the full script is 3,304.5 credits, quoted at $0.66; the account's character count did not move after 744 credits were charged; the API rate still needs a key (diary 2026-12-30) |
+| P1 | One ~8,000-character script on an ElevenLabs default British voice costs what the pricing pages say, measured by the account's character count before and after (S-4, S-393) | ElevenLabs MCP sign-in on Starter (operator, 2026-12-30); an API key for the API rate | half done: through the MCP connector every model costs 0.5 credits a character (a 50% launch discount), so the full script is 3,304.5 credits, quoted at $0.66; the account's character count did not move after 744 credits were charged; the API rate still needs a key (diary 2026-12-30); paused, Google first (operator, 2026-12-31) |
 | P2 | ElevenLabs output carries a C2PA manifest, and it survives our two-pass loudnorm (S-405, S-406) | two MCP clips | false: each MP3 carries a signed C2PA manifest (ID3 GEOB, 17 KB, `trainedAlgorithmicMedia`), and ffmpeg drops it on loudnorm and even on `-c copy`; we must sign the mastered episode ourselves (diary 2026-12-30) |
 | P3 | Two-pass loudnorm lands the episode at -16 ±1 LUFS with true peak ≤ -2 dBTP (S-14, S-436) | ffmpeg, any voice output | **true** (2026-12-30): -16.4 LUFS; limiter + linear gives -3.7 dBTP (diary) |
 | P4 | Kokoro voices a 1,300-word script on a 2-core CPU in well under the run budget, without truncation (S-34, S-94) | a scratch venv | **true, slow here**: 0.5× real time on 2 cores / 3.8 GB; no truncation (diary) |
@@ -742,8 +787,11 @@ Each piece still under investigation is proved by a throwaway `/prototype` spike
 | P6 | TLDR AI's RSS feed and issue page give the day's outbound article links without email (S-374, S-376) | network | **true**: RSS 200, 18 story links tagged `utm_source=tldrai` (diary) |
 | P7 | A GitHub release asset or Pages file plays and seeks as an episode enclosure in podcast apps (S-414, S-419) | `agranado2k/ai-podcaster-feed-spike`, public, throwaway (operator, 2026-12-30) | server side true; phone playback waits for the operator; the account's Cloudflare domain challenges the feed (see diary 2026-12-30) |
 | P8 | A GitHub Actions job installs ffmpeg and runs the audio steps; how late do scheduled runs start (S-15, S-460) | P7 repo | true for the job (67 s, ffmpeg via apt 33 s); hourly cron at :07 measuring the delay over the next days |
-| P9 | A checker from another provider flags seeded false claims in a script (S-20, S-1 §10) | provider choice and key (operator) | later |
+| P9 | A checker from another provider flags seeded false claims in a script (S-20, S-1 §10) | OpenAI and Google keys; run both on the same seeded set (§2.10) | next |
 | P10 | Transistor's API uploads a draft and publishes to a private show (S-9) | Transistor trial (operator) | later, production |
+| P12 | Gemini TTS (3.8 Flash, en-GB) voices the practice script in two or three joined requests at about $0.11, and sounds right to the operator (§2.10) | a paid-tier AI Studio key (operator) | next |
+| P13 | c2patool signs our mastered MP3 with a test certificate, keeps the voice's manifest as an ingredient, and reads back (§2.10) | c2patool from a pinned release, read before use | next |
+| P14 | A DNS-only `podcast.agranado.com` serves the spike feed to curl and to a podcast app with 200 (§2.10) | a Cloudflare DNS record and the repo's custom domain (operator) | next |
 | P11 | A Professional Voice Clone of the operator's own voice sounds right on a real script (§2.9) | Creator plan, 20–60+ min of the operator's recordings, the captcha (operator) | research done; needs recordings |
 
 ### Operator's criteria
@@ -756,6 +804,19 @@ From the operator's answers so far; phase 3 adds more.
 - UK and EU law are followed, with a law check built in (operator, 2026-12-27).
 - Low running cost, GitHub-first while testing (operator, 2026-12-27) [inference: inferred from
   the choice of GitHub hosting and Actions].
+- **Google's voice is tried first**, before the ElevenLabs API (operator, 2026-12-31).
+- **The operator is responsible for each episode**, and wants the digital signature and its
+  certificate researched (operator, 2026-12-31).
+- **The checker is OpenAI or Google**, whichever checks best (operator, 2026-12-31).
+- **The test feed must reach podcast apps**: change Cloudflare's configuration or find another
+  way (operator, 2026-12-31).
+- **The law check never clears anything itself.** Anything that may go against the law is
+  raised for human review (operator, 2026-12-31).
+- **The review weeks have no end date yet** (operator, 2026-12-31).
+- **What makes the show worth it:** instead of reading the newsletter, the listener hears it,
+  then opens the newsletter or another source only for the stories they liked (operator,
+  2026-12-31). So each story needs an easy way back to its source [inference: show notes with
+  one link per story, and chapters].
 
 ## 5. Open questions
 
@@ -786,8 +847,10 @@ From the operator's answers so far; phase 3 adds more.
   price are not chosen yet (S-193, S-200, S-201).
 - **ElevenLabs quota.** Creator includes 275k characters on one page and 121k credits on another
   (S-4, S-393); check on the account. The account reads Starter, 40,000 a month, no PVC slot
-  (2026-12-30). C2PA is on Starter output and ffmpeg drops it (P2), so who signs the mastered
-  episode, and with what certificate, is open.
+  (2026-12-30). C2PA is on Starter output and ffmpeg drops it (P2). The operator is
+  responsible (operator, 2026-12-31); a trusted certificate needs the C2PA conformance programme
+  (§2.10). Whether a one-person show can enter it, and whether a self-signed manifest is enough
+  for Art. 50(2), are open; a lawyer point.
 - **GitHub URLs as enclosures.** Release downloads redirect to an `octet-stream` signed URL; do
   podcast apps play and seek them? A `/prototype` curl spike (S-414, S-419, S-464).
 - **Public or private repo.** Public gives free runners and an environment approval gate but
@@ -827,6 +890,10 @@ From the operator's answers so far; phase 3 adds more.
   followed.
 - **RunPod is excluded** from all further research (operator, 2026-12-27).
 - Reports I–M otherwise found no page addressing AI readers.
+- **survey-R (2026-12-31):** five Cloudflare docs pages carry front matter addressed to AI
+  agents pointing at a search endpoint; Google AI Studio pages open with an "AI Agent Context"
+  block (agent setup prompt, MCP server). None followed. Unread: S-511 (c2patool usage, empty
+  body), S-512 (DigiCert, empty), S-521 (FACTS leaderboard, title only).
 - **ElevenLabs docs (phase 2, survey-N):** several pages open with a block addressed to AI readers,
   pointing to `llms.txt` and asking them to run `npx -y @elevenlabs/cli@latest feedback docs …`.
   Not followed; no command run. OpenAI's and n8n's pages point to `llms.txt`; not followed.

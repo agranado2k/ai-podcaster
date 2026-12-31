@@ -4653,3 +4653,239 @@
   how_read: "Search summary"
   claim: "BBC reporter's clone passed Santander and Halifax voice ID"
   report: survey/survey-Q-own-voice.md
+- id: S-500
+  url: "https://aistudio.google.com/docs/pricing"
+  title: "Gemini API pricing (Google AI Studio, read 2026-12-31)"
+  kind: literature
+  read: 2026-12-31
+  status: "partial"
+  how_read: "Full, tail model-summarised"
+  claim: "Gemini TTS free on the unpaid tier, data used to improve products; gemini-4-carbon $4/$20, gemini-4-neon $3/$15, gemini-3.8-flash $0.75 input to 31 Dec 2026, $1.50 from 1 Jan 2027"
+  report: survey/survey-R-followup.md
+- id: S-501
+  url: "https://aistudio.google.com/docs/speech-generation"
+  title: "Gemini API speech generation (Google AI Studio)"
+  kind: literature
+  read: 2026-12-31
+  status: "partial"
+  how_read: "Full, part summarised"
+  claim: "AI Studio API key works for TTS (x-goog-api-key); 30 prebuilt voices; up to two speakers; accent comes from the voice choice"
+  report: survey/survey-R-followup.md
+- id: S-502
+  url: "https://docs.cloud.google.com/text-to-speech/docs/chirp3-hd"
+  title: "Chirp 3: HD voices (Google Cloud docs)"
+  kind: literature
+  read: 2026-12-31
+  how_read: "Full"
+  claim: "30 voices, en-GB listed; sync and streaming synthesis only; authenticates with Application Default Credentials; no watermark mentioned"
+  report: survey/survey-R-followup.md
+- id: S-503
+  url: "https://docs.cloud.google.com/text-to-speech/docs/gemini-tts"
+  title: "Gemini-TTS (Google Cloud docs)"
+  kind: literature
+  read: 2026-12-31
+  status: "partial"
+  how_read: "Full, tail summarised"
+  claim: "Text field at most 4,000 bytes per request, about 655 s of audio per request; en-GB in Preview; prompts steer accent and tone; 3.8 models GA on the Agent Platform API, not on the Cloud TTS API"
+  report: survey/survey-R-followup.md
+- id: S-504
+  url: "https://aistudio.google.com/docs/terms"
+  title: "Gemini API Additional Terms of Service (effective 23 Mar 2026)"
+  kind: literature
+  read: 2026-12-31
+  how_read: "Full"
+  claim: "Unpaid Services: content used to improve products, human review; Paid: not used; only Paid Services for API clients offered to users in the EEA; Google claims no ownership of output"
+  report: survey/survey-R-followup.md
+- id: S-505
+  url: "https://c2pa.org/faq"
+  title: "C2PA FAQ (updated 2025-09-02)"
+  kind: literature
+  read: 2026-12-31
+  how_read: "Full"
+  claim: "A trusted claim-signing certificate needs a conforming product to pass a conformance and security evaluation; fees set by the CAs; ITL content still validates in ITL tools but may be flagged"
+  report: survey/survey-R-followup.md
+- id: S-506
+  url: "https://c2pa.org/conformance/"
+  title: "C2PA Conformance Program (updated 2026-12-07)"
+  kind: literature
+  read: 2026-12-31
+  how_read: "Full"
+  claim: "Entry by an Expression of Interest form; the official Trust List is published in GitHub and the Conformance Explorer"
+  report: survey/survey-R-followup.md
+- id: S-507
+  url: "https://opensource.contentauthenticity.org/docs/signing/get-cert"
+  title: "Getting a signing certificate (CAI open-source docs)"
+  kind: literature
+  read: 2026-12-31
+  how_read: "Full"
+  claim: "Trust List CAs as of April 2026: DigiCert, SSL.com, Tauth Labs, Trufo; protect private keys; key practice out of scope"
+  report: survey/survey-R-followup.md
+- id: S-508
+  url: "https://www.ssl.com/products/content-authenticity/content-credentials/c2pa/"
+  title: "SSL.com C2PA certificates (vendor page)"
+  kind: literature
+  read: 2026-12-31
+  how_read: "Full"
+  claim: "Free Level 1 claim-signing certificate for one year with 2,500 timestamps, only with a valid C2PA conformance record ID; Premium $500 per Level 1 certificate; CAWG certificates for individuals; MP3 and WAV listed"
+  report: survey/survey-R-followup.md
+- id: S-509
+  url: "https://cawg.io/identity/1.2/"
+  title: "CAWG Identity Assertion 1.2"
+  kind: literature
+  read: 2026-12-31
+  status: "partial"
+  how_read: "Truncated at 40k of 182k characters; rest summarised"
+  claim: "An optional assertion letting a credential holder prove control of an identity, by X.509 certificate among others; not attribution or ownership; 1.4 is current"
+  report: survey/survey-R-followup.md
+- id: S-510
+  url: "https://spec.c2pa.org/specifications/specifications/2.0/security/Security_Considerations.html"
+  title: "C2PA Security Considerations 2.0"
+  kind: literature
+  read: 2026-12-31
+  status: "partial"
+  how_read: "Truncated at 40k of 110k characters; rest summarised"
+  claim: "Consumers decide whether a certificate chain is trusted; self-signed spoofing is a named attack; keys best kept in an HSM"
+  report: survey/survey-R-followup.md
+- id: S-511
+  url: "https://opensource.contentauthenticity.org/docs/c2patool/docs/usage/"
+  title: "Using C2PA Tool (CAI docs)"
+  kind: literature
+  status: "unread"
+  claim: "HTTP 200 with an empty body; c2patool flags and MP3 signing unverified"
+  report: survey/survey-R-followup.md
+- id: S-512
+  url: "https://www.digicert.com/blog/why-c2pa-signing-requires-more-than-an-sdk"
+  title: "Why C2PA signing requires more than an SDK (DigiCert blog, 2026-08-13)"
+  kind: literature
+  status: "unread"
+  claim: "HTTP 200 with an empty body"
+  report: survey/survey-R-followup.md
+- id: S-513
+  url: "https://developers.cloudflare.com/bots/get-started/bot-fight-mode/"
+  title: "Bot Fight Mode (Cloudflare docs, 2026-08-03)"
+  kind: literature
+  read: 2026-12-31
+  how_read: "Full"
+  claim: "\"You cannot bypass or skip Bot Fight Mode using WAF custom rules or Page Rules\"; challenged requests are labelled Bot Fight Mode in Security Events"
+  report: survey/survey-R-followup.md
+- id: S-514
+  url: "https://developers.cloudflare.com/waf/custom-rules/skip/"
+  title: "Skip options (Cloudflare WAF docs)"
+  kind: literature
+  read: 2026-12-31
+  how_read: "Full"
+  claim: "Skip rules cannot skip Bot Fight Mode on the Free plan; Super Bot Fight Mode supports Skip"
+  report: survey/survey-R-followup.md
+- id: S-515
+  url: "https://developers.cloudflare.com/waf/tools/browser-integrity-check/"
+  title: "Browser Integrity Check (Cloudflare docs, 2026-12-17)"
+  kind: literature
+  read: 2026-12-31
+  how_read: "Full"
+  claim: "Challenges requests with no or non-standard user agent"
+  report: survey/survey-R-followup.md
+- id: S-516
+  url: "https://developers.cloudflare.com/rules/configuration-rules/settings/"
+  title: "Configuration Rules settings (Cloudflare docs, 2026-12-22)"
+  kind: literature
+  read: 2026-12-31
+  how_read: "Full"
+  claim: "Per-request settings include Browser Integrity Check on/off and Security Level; Bot Fight Mode is not among them"
+  report: survey/survey-R-followup.md
+- id: S-517
+  url: "https://developers.cloudflare.com/dns/proxy-status/"
+  title: "Proxy status (Cloudflare DNS docs)"
+  kind: literature
+  read: 2026-12-31
+  how_read: "Full"
+  claim: "Proxy status is set per DNS record; a DNS-only record answers with the origin and bypasses Cloudflare's HTTP features"
+  report: survey/survey-R-followup.md
+- id: S-518
+  url: "https://openrss.org/blog/using-cloudflare-on-your-website-could-be-blocking-rss-users"
+  title: "Using Cloudflare on your website could be blocking RSS users (OpenRSS, 2024-10-16)"
+  kind: literature
+  read: 2026-12-31
+  how_read: "Full"
+  claim: "Bot Fight Mode challenges RSS readers they cannot solve; advises allow rules (which cannot skip BFM per S-513)"
+  report: survey/survey-R-followup.md
+- id: S-519
+  url: "https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/about-custom-domains-and-github-pages"
+  title: "About custom domains and GitHub Pages (GitHub Docs)"
+  kind: literature
+  read: 2026-12-31
+  how_read: "Full"
+  claim: "A user site's custom domain is used for all the account's project sites, unless a repository sets its own custom domain"
+  report: survey/survey-R-followup.md
+- id: S-520
+  url: "https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site"
+  title: "Managing a custom domain for your GitHub Pages site (GitHub Docs)"
+  kind: literature
+  read: 2026-12-31
+  how_read: "Full"
+  claim: "A subdomain needs a CNAME to <user>.github.io; Enforce HTTPS can take up to 24 hours to become available"
+  report: survey/survey-R-followup.md
+- id: S-521
+  url: "https://www.kaggle.com/benchmarks/google/facts-grounding"
+  title: "FACTS Grounding leaderboard (Kaggle)"
+  kind: literature
+  status: "unread"
+  claim: "Returned its title only; no scores read"
+  report: survey/survey-R-followup.md
+- id: S-522
+  url: "https://deepmind.google/discover/blog/facts-grounding-a-new-benchmark-for-evaluating-the-factuality-of-large-language-models/"
+  title: "FACTS Grounding launch post (Google DeepMind, 2024-12-17)"
+  kind: literature
+  read: 2026-12-31
+  how_read: "Full"
+  claim: "Run by Google DeepMind and Google Research; judged by Gemini, GPT and Claude models; 2024 scores only"
+  report: survey/survey-R-followup.md
+- id: S-523
+  url: "https://github.com/vectara/hallucination-leaderboard"
+  title: "Vectara hallucination leaderboard (updated 2026-11-30)"
+  kind: literature
+  read: 2026-12-31
+  how_read: "Full"
+  claim: "Summarisation hallucination rate: gpt-5.4-nano 3.1%, gemini-2.5-flash-lite 3.3%, gpt-6-sol 6.5%, gpt-5.4 7.0%, gemini-2.5-pro 7.0%, gemini-3.1-pro-preview 10.4%, gemini-4-argon 12.1%; Vectara sells the judge model"
+  report: survey/survey-R-followup.md
+- id: S-524
+  url: "https://artificialanalysis.ai/evaluations/omniscience"
+  title: "AA-Omniscience v1.1 (Artificial Analysis, Oct 2026)"
+  kind: literature
+  read: 2026-12-31
+  how_read: "Full"
+  claim: "Independent; Gemini 4 Carbon has the lowest hallucination rate (4%) on knowledge recall; measures recall, not grounding on supplied sources"
+  report: survey/survey-R-followup.md
+- id: S-525
+  url: "https://developers.openai.com/api/docs/pricing"
+  title: "OpenAI API pricing"
+  kind: literature
+  read: 2026-12-31
+  how_read: "Full"
+  claim: "gpt-6.3-astra $8/$40, gpt-6.2-sol $2/$10 (batch $1/$5), gpt-6-luna $0.10/$0.50, gpt-5.4-mini $0.75/$4.50 per 1M tokens"
+  report: survey/survey-R-followup.md
+- id: S-526
+  url: "https://developers.openai.com/api/docs/guides/structured-outputs"
+  title: "Structured Outputs (OpenAI docs)"
+  kind: literature
+  read: 2026-12-31
+  status: "partial"
+  how_read: "Truncated; rest summarised"
+  claim: "Output constrained to the supplied JSON Schema; refusals and incomplete output still to handle"
+  report: survey/survey-R-followup.md
+- id: S-527
+  url: "https://aistudio.google.com/docs/structured-output"
+  title: "Structured output (Gemini API docs)"
+  kind: literature
+  read: 2026-12-31
+  status: "partial"
+  how_read: "Truncated; rest summarised"
+  claim: "Adheres to a JSON Schema subset; some keywords ignored; over-limit schemas rejected with 400; validate values in the app"
+  report: survey/survey-R-followup.md
+- id: S-528
+  url: "https://openai.com/enterprise-privacy/"
+  title: "Enterprise privacy at OpenAI (updated 2026-01-08)"
+  kind: literature
+  read: 2026-12-31
+  how_read: "Full"
+  claim: "API business data not used for training by default; inputs and outputs kept up to 30 days for abuse monitoring"
+  report: survey/survey-R-followup.md

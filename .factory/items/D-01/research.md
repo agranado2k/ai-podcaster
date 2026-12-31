@@ -792,6 +792,7 @@ Each piece still under investigation is proved by a throwaway `/prototype` spike
 | P12 | Gemini TTS (3.8 Flash, en-GB) voices the practice script in two or three joined requests at about $0.11, and sounds right to the operator (§2.10) | a paid-tier AI Studio key (operator) | **true** (2026-12-31): one request, 6 min 32 s, $0.089 at paid rates ($0.177 from 2027); ran on the free tier by mistake; listening verdict pending (diary) |
 | P13 | c2patool signs our mastered MP3 with a test certificate, keeps the voice's manifest as an ingredient, and reads back (§2.10) | c2patool from a pinned release, read before use | **true** (2026-12-31): signed with ElevenLabs' manifest as parent; Valid but untrusted with our own CA, as is ElevenLabs' own manifest against the official Trust List (diary) |
 | P14 | A DNS-only `podcast.agranado.com` serves the spike feed to curl and to a podcast app with 200 (§2.10) | a Cloudflare DNS record and the repo's custom domain (operator) | **true** server side (2026-12-31): over HTTPS 200, ranged 206, no challenge, HTTP 301 to HTTPS; phone test pending (diary) |
+| P15 | An AudioSeal watermark survives MP3 and a platform-style re-encode, with no false positive (S-335, S-337) | the spike venv | **true** (2026-12-31): 100% detection after MP3 128k, MP3 64k mono, AAC 96k; lost at 1.25× speed; control 0%; slow on this machine (diary) |
 | P11 | A Professional Voice Clone of the operator's own voice sounds right on a real script (§2.9) | Creator plan, 20–60+ min of the operator's recordings, the captcha (operator) | research done; needs recordings |
 
 ### Operator's criteria
@@ -819,6 +820,63 @@ From the operator's answers so far; phase 3 adds more.
   one link per story, and chapters].
 
 ## 5. Open questions
+
+### Answered before phase 5 (2026-12-31)
+
+The operator asked to answer the explainer's seven open questions before phase 5 (operator,
+2026-12-31). Each answer says whether it is closed, or a proposal phase 5 confirms.
+
+1. **The API price — closed.** A direct API call costs **0.40 credits a character** on
+   Multilingual v2: 2,644 credits for the 6,609-character script, read from the response and the
+   account counter (P1). Thirty such episodes need about 79,000 credits; an 8,000-character
+   script, about 96,000. Both of the conflicting Creator figures cover that (121k credits or
+   275k characters; S-4, S-393); Starter's 40,000 does not. Gemini 3.8 Flash TTS costs about
+   $0.18 an episode from 1 Jan 2027 (P12), and the operator found both voices fine (operator,
+   2026-12-31), so the voice is a price choice for phase 5.
+2. **Who signs, with what, and which watermark — answered; the certificate tier is a choice.**
+   The operator is responsible (operator, 2026-12-31). The pipeline signs the mastered MP3 with
+   c2patool, keeping the voice's manifest as the parent ingredient (P13). A certificate on the
+   official Trust List needs the C2PA conformance programme (S-505, S-506, S-508); until then a
+   certificate of our own gives a valid but untrusted manifest, as ElevenLabs' own is today
+   against that list (P13). The key lives in an Actions secret; the private CA key stays
+   offline [inference, S-507, S-510]. Watermark: **AudioSeal** (MIT, S-335): embedded at 27.6 dB below the speech, it was found in 100% of 10-second chunks with the 16-bit message intact after MP3 128 kbps, MP3 64 kbps mono and AAC 96 kbps, lost after a 1.25× speed change in the file (as S-337 warned; app playback speed does not alter the file [inference]), and never found in the unwatermarked control (P15). It is slow on this 2-core, 3.8 GB machine (38 min to embed 8.3 min of audio, memory-bound); its time on an Actions runner is measured in the build [inference: a 4-core, 16 GB runner should be far faster].
+3. **The checker — closed on evidence; the model is a choice.** Seven models from OpenAI and
+   Google each caught 11 of 11 planted errors (P9). They differ in strictness: OpenAI's flag
+   the writer's overstatements (23–24 extra flags on gpt-6.2-sol and gpt-6.3-astra, 9 on
+   gpt-6-luna); Gemini's flag fewer (1–6). Price per run: $0.004 (gpt-6-luna) to $0.35
+   (gpt-6.3-astra); gpt-6.2-sol $0.12. With Anthropic writing and Google possibly voicing,
+   OpenAI keeps three companies apart [inference]. The checker must be given the episode date
+   (P9).
+4. **Cloudflare and the test feed — closed.** A DNS-only `podcast.agranado.com` CNAME to
+   GitHub Pages serves the feed and seekable audio over HTTPS with no challenge, and leaves the
+   main site's protection alone (P14). Production moves to Transistor (§3.5).
+5. **The law check's split — the operator's rule; the list is a proposal.** The law check never
+   clears anything: whatever may go against the law goes to the operator (operator,
+   2026-12-31). Proposed split [inference, from §2.7.3, §2.8.2, §2.8.3]:
+   - *Blocks publishing on its own* (mechanical, no judgement): a missing spoken AI notice or C2PA
+     signature (Art. 50; P13); a source not on the allowlist or behind a paywall; a claim the
+     checker left contradicted or unsupported.
+   - *Flags to the operator* (the model finds, the operator decides): any named private
+     individual; any allegation of wrongdoing, crime, health or other sensitive data about a
+     named person (S-163, S-164, S-284–S-288); quoted wording longer than a sentence or without
+     acknowledgement (S-299, S-300, S-303); a claim resting on one company's word without saying
+     so; anything about children; a correction request or complaint.
+   - *Goes to a lawyer* (the operator escalates): a threat of legal action; a story the operator
+     wants to run despite a defamation or privacy flag; the journalism-exemption policy, the
+     defamation protocol and insurance (§5, UK points).
+   - *Change watch*: a scheduled job diffs the official pages behind these rules and raises any
+     change to the operator.
+6. **When the review ends — deferred by the operator.** No end date for now (operator,
+   2026-12-31). What will inform it: zero errors in n reviewed episodes bounds the error rate
+   below about 3/n, so 30 clean episodes show under 10% (S-221) [inference]; the daily PR records
+   every change the operator makes, which is that count. Once review stops, the human-review
+   exemption for the script's text ends (S-121, S-138, S-142), so the show's "reviewed by a
+   human editor" line must change at the same time.
+7. **The angle — the operator's answer.** "Instead of reading the newsletter, listen, then open
+   the newsletter or any other source only for the stories you liked" (operator, 2026-12-31).
+   So every story carries a chapter and a link in the show notes; with the operator's daily
+   review, the trusted-source rule and the corrections line, that is what separates the show
+   from mass-produced AI content (S-66, S-232) [inference].
 
 - **Verifier accuracy on our domain.** No measured recall for number and date errors; HaluEval,
   TRUE, AlignScore and RAGAS not reached (S-20 recommends a seeded test set of our own).

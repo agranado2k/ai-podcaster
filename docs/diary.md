@@ -250,3 +250,13 @@ feed returns 200, the MP3 200 and a ranged request 206; HTTP redirects with 301.
 test is the operator's. The operator heard both full-length voices and found both fine, and
 turned on Google's paid tier. Phase 4 opened with three options in
 `.factory/items/D-01/proposals.md`.
+
+### 2026-12-31 — D-01 spike P15: AudioSeal survives re-encoding
+
+AudioSeal 0.2.0 (MIT, PyPI) in the spike venv; torch 2.16 has dropped `torch.jit.script`, so the
+spike shimmed it, and a whole 8-minute pass ran out of memory on this 3.8 GB machine, so it
+works in 10-second chunks. On the full ElevenLabs episode the watermark sits 27.6 dB below the
+speech. Detection over 10-second chunks: 100% with the 16-bit message intact on the
+watermarked WAV, MP3 128 kbps, MP3 64 kbps mono and AAC 96 kbps; 0% after a 1.25× speed change
+in the file; 0% on the unwatermarked control. Embedding took 38 min and detection about 22 min
+for six files here, memory-bound; the Actions runner's time is to be measured in the build.

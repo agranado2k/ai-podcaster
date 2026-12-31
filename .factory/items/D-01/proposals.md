@@ -102,4 +102,7 @@ recording and the strictest legal case before the show is proven.
 
 ## The operator's choice
 
-Pending.
+**Option 2, the reviewed public show** (operator, 2026-12-31): "Let's take the options 2."
+Option 1 lives on as option 2's first slice, a private feed. Option 3 lost for now on the weeks
+of recording, the daily writing and the strictest disclosure case before the show is proven; its
+own voice can replace the voice later without changing the pipeline [inference].

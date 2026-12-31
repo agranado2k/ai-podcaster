@@ -230,6 +230,8 @@ OpenAI models with a strict JSON schema.
 | gpt-6.2-sol | 11/11 | 23 | 133 s | $0.12 |
 | gpt-6-luna | 11/11 | 9 | 23 s | $0.004 |
 | gemini-3.8-flash | 11/11 | 1 | 39 s | cents |
+| gemini-3.1-pro-preview | 11/11 | 5 | 95 s | $0.24 |
+| gemini-4-carbon | 11/11 | 6 | 51 s | $0.16 |
 
 Every model caught every planted error, so recall does not separate them on this set; strictness
 does. Many of the OpenAI models' extra flags are real overreach by the writer: "money" where the
@@ -237,4 +239,14 @@ source says payment, "a contract" for contract terms, a "hidden" mark the source
 machine-readable, "European" for EU, "match" for within two points, "several" model families
 where the source names two. Others are noise: whether vLLM is open source or arXiv popular, and
 the show's own framing. All of them stumbled on the missing episode date. Gemini Pro and Carbon
-still wait for a paid Google key, so the like-for-like comparison is not finished.
+ran once the operator turned on Google's paid tier: 11 of 11 each, with 5 and 6 other flags ("this week", "popular", "large online", the hidden mark), stricter than Flash, looser than OpenAI.
+
+### 2026-12-31 — P14 done over HTTPS; phase 4 opened
+
+GitHub had not requested a certificate for `podcast.agranado.com` (`https_certificate` null,
+CAA allows Let's Encrypt). Removing and re-adding the repo's custom domain started it; the
+certificate was approved at once (expires 2027-03-31) and Enforce HTTPS is on. Over HTTPS the
+feed returns 200, the MP3 200 and a ranged request 206; HTTP redirects with 301. The phone
+test is the operator's. The operator heard both full-length voices and found both fine, and
+turned on Google's paid tier. Phase 4 opened with three options in
+`.factory/items/D-01/proposals.md`.

@@ -176,3 +176,45 @@ voice slots, no professional (PVC) slot.
   sign the mastered file ourselves, and keep the raw clips with their manifests.
 
 The clips are in `~/.cache/ai-podcaster-spike/p2-dl/`, outside the repo.
+
+### 2026-12-31 — D-01 spikes P1, P9, P12, P13 and P14
+
+The operator added API keys for ElevenLabs, Google AI Studio and OpenAI, and a DNS-only
+Cloudflare record for `podcast.agranado.com`.
+
+- **P1, ElevenLabs API cost — measured.** The key is restricted (no `user_read`), so cost came
+  from the `character-cost` response header and the connector's `account_get_usage`. The whole
+  6,609-character practice script on `eleven_multilingual_v2` (Daniel) cost **2,644 credits,
+  0.40 a character** (counter 744 → 3,388), in one 23 s request, 8 min 18 s of audio. That is
+  about $0.40 at Starter's $6 for 40,000 credits; the API page's $0.08 per 1,000 characters
+  (S-4) would be $0.53. Starter covers about 15 such episodes a month; a daily show needs about
+  79,000 credits, so Creator.
+- **P12, Gemini TTS — true, but on the free tier.** `gemini-3.8-flash-tts`, voice Charon, a
+  British newsreader prompt: the whole script in **one** request (1,350 text tokens in, 9,804
+  audio tokens out, 25 a second), 46 s, 6 min 32 s of 24 kHz WAV. At paid rates that is $0.089
+  today and $0.177 from 1 Jan 2027 (S-6). The key turned out to be on the **unpaid tier**, where
+  Google may train on and read the content (S-504); the script was invented, so nothing private
+  went out. The operator's listening verdict is pending.
+- **P9, checker — half done.** A source pack of nine invented articles and the practice script
+  with 11 planted errors (numbers, dates, counts, a reversed caveat, two unsupported
+  additions). `gemini-3.8-flash` with a strict JSON schema caught **11 of 11**, with source
+  quotes, plus one false flag: it called "in force for almost five months" contradicted because
+  it was not told the episode's date. The checker must get the date. 39 s, 2,220 tokens in,
+  5,376 out. The OpenAI runs failed (`credit_balance_exhausted`), and the Gemini Pro and Carbon
+  runs failed on free-tier quota (limit 0), so the OpenAI-vs-Google comparison is still open.
+- **P13, signing — true.** `c2patool` 0.27.23 (official `contentauth/c2pa-rs` release,
+  SHA-256 checked) signed the loudness-normalised ElevenLabs clip with the original as
+  `--parent`: the output carries our manifest and ElevenLabs' as a `parentOf` ingredient,
+  "ingredient hash matched", with a DigiCert timestamp. With the bundled test certificate and
+  with a CA and signer we made with openssl (EKU emailProtection plus C2PA claim signing), the
+  state is **Valid, `signingCredential.untrusted`**; with our root loaded as an anchor it is
+  **Trusted**. Checked against the official C2PA Trust List (38 roots, from
+  `c2pa-org/conformance-public`), **ElevenLabs' own manifest is also untrusted**: ElevenLabs signs
+  with its own "Eleven Labs Inc." CA. So a self-issued signature puts us where our voice
+  provider already is.
+- **P14, feed past Cloudflare — server side true over HTTP.** The repo's Pages custom domain is
+  `podcast.agranado.com` (GitHub added a `CNAME` commit); the feed now uses that host. Over plain
+  HTTP, curl gets 200 for `feed.xml` and 206 for a ranged MP3 request, straight from GitHub with
+  no challenge. HTTPS waits for GitHub's certificate.
+
+Spike code and outputs are in the session scratchpad and `~/.cache/ai-podcaster-spike/`.

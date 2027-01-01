@@ -157,6 +157,8 @@ episode artifact; keys SHALL come from Actions secrets.
 
 ## 7. Implementation Decisions
 
+- **The shape and the language are decided**: a functional core over an episode-folder pipeline
+  (ADR-0001), in Python (ADR-0002, operator 2027-01-01).
 - **One public repository** holds the code, the review pull requests and the Pages site
   (D-01 decisions 2027-01-01 Q6, reversing 2026-12-30). The custom domain `podcast.agranado.com`
   moves from the spike repository `agranado2k/ai-podcaster-feed-spike` to this one; the Cloudflare
@@ -233,11 +235,7 @@ P3, P12, P13) are reference, not code to copy.
 
 ## 11. Open Issues
 
-1. The language, the code's structure and its test tooling are not chosen.
-   Options: Python (every spike, AudioSeal and Whisper are Python), or another stack.
-   Next step: `/design-brief`, comparing Python and Rust, started at the operator's request
-   (2027-01-01); it blocks every other ticket.
-2. GitHub Pages caps a site at 1 GB; at about 4 MB an episode that lasts about eight months.
+1. GitHub Pages caps a site at 1 GB; at about 4 MB an episode that lasts about eight months.
    Options: move to Transistor before then; prune old episodes; an object store.
    Next step: a question to the operator, asked 2027-01-01.
 

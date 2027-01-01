@@ -10,6 +10,10 @@ deps: [T-01]
 priority: 3
 stages:
   - {stage: ready, at: 2027-01-01T22:19Z}
+tests:
+  commit: "9359c6e39e0233ec098b91d35a1f6cfd5efcd455"
+  by: "agranado"
+  at: 2027-01-01T23:25Z
 ---
 
 # T-03 · Editorial: one TLDR story to a validated script

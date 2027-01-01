@@ -35,7 +35,7 @@ never edit a shim.
 2. **Test first** for any code change — red, green, refactor. Tests are the
    specification, not an afterthought (shared invariant §3). `/tdd` is that loop.
    This stack's test tiers, conventions, and the command that runs them live in
-   `constitution/local-engineering.md.template` until you fill it in.
+   `constitution/local-engineering.md`.
 3. **Tracer bullets, never horizontal layers.** Build a tiny end-to-end slice,
    seek feedback, expand from there (shared invariant §2). Multi-session builds
    get decomposed into tickets by `/to-tickets` **before** the first session
@@ -168,7 +168,7 @@ Load the article that covers what you are about to do — do not preload them al
   diff to diagrams drawn as SVG in HTML reports, never ASCII art. Load it
   before writing or reviewing code. **Shared layer** too (see `VERSION`), same
   terms as the invariants.
-- `constitution/local-engineering.md.template` — this stack: style, boundaries,
+- `constitution/local-engineering.md` — this stack: style, boundaries,
   test tiers, what this repo is *not*.
 - `constitution/local-workflow.md.template` — this repo's process: commits,
   merges, review, the docs-trigger matrix, the log protocol.

@@ -18,6 +18,7 @@ alone answers "what is currently binding?" without opening 40 files.
 |---|---|---|
 | 0001 | [Adopt a functional core over an episode-folder pipeline](0001-adopt-a-functional-core-over-an-episode-folder-pipeline.md) | Accepted 2027-01-01 |
 | 0002 | [Adopt Python for the pipeline](0002-adopt-python-for-the-pipeline.md) | Accepted 2027-01-01 |
+| 0003 | [Host the project in one public repository](0003-host-the-project-in-one-public-repository.md) | Accepted 2027-01-01 |
 
 ## Conventions
 

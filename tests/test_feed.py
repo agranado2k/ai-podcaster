@@ -60,3 +60,13 @@ def test_a_merge_time_without_a_zone_is_refused(tmp_path: Path) -> None:
 
     with pytest.raises(ValidationError):
         build_feed(tmp_path)
+
+
+def test_items_follow_the_merge_time_when_it_disagrees_with_the_folder_order(
+    tmp_path: Path,
+) -> None:
+    publish(tmp_path, "2027-01-04", "2027-01-06T09:00:00Z")
+    publish(tmp_path, "2027-01-05", "2027-01-05T19:05:00Z")
+
+    assert item_guids(build_feed(tmp_path)) == ["2027-01-04", "2027-01-05"]
+

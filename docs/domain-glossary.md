@@ -94,6 +94,10 @@ page of explanation, that page is an ADR and the entry points at it.
   - _Avoid_: PR alone in code names (say which pull request).
 - **feed** — `feed.xml`, rebuilt at publish from every published episode.
   Ref: PRD-01 R13.
+- **published episode** — an episode folder whose `published.json` records the
+  merge time of its review pull request; only these are in the feed. Ref: PRD-01 R15.
+- **AI disclosure** — the sentence every feed item's description carries: written
+  and voiced by AI from public sources, and reviewed by a human editor. Ref: PRD-01 R16.
 
 ## Review record
 

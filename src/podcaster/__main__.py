@@ -1,5 +1,6 @@
 """The `podcaster` command: one subcommand group per context of ADR-0001."""
 import argparse
+from pathlib import Path
 
 CONTEXTS = {
     "editorial": "intake, story selection and the script",
@@ -14,10 +15,17 @@ CONTEXTS = {
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="podcaster", description=__doc__)
     sub = parser.add_subparsers(dest="context", metavar="<context>")
-    for name, summary in CONTEXTS.items():
-        sub.add_parser(name, help=summary)
+    parsers = {name: sub.add_parser(name, help=summary) for name, summary in CONTEXTS.items()}
+    publishing = parsers["publishing"].add_subparsers(dest="stage", metavar="<stage>")
+    feed = publishing.add_parser("feed", help="write feed.xml from the episode folders")
+    feed.add_argument("episodes", type=Path, help="the directory of episode folders")
+    feed.add_argument("--out", type=Path, required=True, help="where to write feed.xml")
     args = parser.parse_args(argv)
-    if args.context is None:
+    if args.context == "publishing" and args.stage == "feed":
+        from podcaster.publishing import build_feed
+
+        args.out.write_bytes(build_feed(args.episodes))
+    elif args.context is None:
         parser.print_help()
     return 0
 

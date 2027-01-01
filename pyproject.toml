@@ -26,6 +26,15 @@ include = ["src", "tests"]
 typeCheckingMode = "strict"
 pythonVersion = "3.13"
 
+# The approved T-02 acceptance tests accept a feed as bytes or str, so their isinstance
+# checks are redundant against `build_feed`'s bytes; they are approved, so left unchanged.
+[[tool.pyright.executionEnvironments]]
+root = "tests/test_feed_acceptance.py"
+reportUnnecessaryIsInstance = false
+
+[[tool.pyright.executionEnvironments]]
+root = "."
+
 [tool.importlinter]
 root_package = "podcaster"
 

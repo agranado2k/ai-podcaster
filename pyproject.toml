@@ -1,0 +1,42 @@
+[project]
+name = "podcaster"
+version = "0.0.0"
+description = "A daily AI news podcast, reviewed by a human editor before it publishes (D-01)."
+requires-python = ">=3.13,<3.14"
+dependencies = ["pydantic>=2"]
+
+[project.scripts]
+podcaster = "podcaster.__main__:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "pyright>=1.1", "import-linter>=2"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/podcaster"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.pyright]
+include = ["src", "tests"]
+typeCheckingMode = "strict"
+pythonVersion = "3.13"
+
+[tool.importlinter]
+root_package = "podcaster"
+
+[[tool.importlinter.contracts]]
+name = "Contexts read each other's files, never each other's code (ADR-0001)"
+type = "independence"
+modules = [
+    "podcaster.editorial",
+    "podcaster.gates",
+    "podcaster.audio",
+    "podcaster.publishing",
+    "podcaster.review_record",
+    "podcaster.shell",
+]

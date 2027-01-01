@@ -19,3 +19,9 @@ worktree/
 # trace is, and never pushed.
 .retro/
 
+
+# Python: the project environment and caches (ADR-0002).
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/

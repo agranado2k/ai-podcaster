@@ -86,6 +86,12 @@ page of explanation, that page is an ADR and the entry points at it.
   then ElevenLabs, then Kokoro. Port. Ref: PRD-01, PRD-05.
 - **mastering** — loudness to −16 LUFS with a limiter. Ref: PRD-01 R8.
 - **watermark** — the AudioSeal mark in the sound itself. Ref: PRD-06.
+- **signature** — the C2PA manifest on the episode MP3, signed with the
+  project's signing certificate; the voice's own audio is its parent
+  ingredient. Ref: PRD-01 R10.
+  - _Avoid_: watermark (that is in the sound; the signature is beside it).
+- **signing certificate** — the leaf certificate the signature is made with,
+  issued by the project's own CA, whose key stays offline. Ref: PRD-01 R10.
 
 ## Publishing
 

@@ -42,3 +42,7 @@ Confidence: high
 Label: ready-for-agent
 Risk: low
 Risk-confidence: high
+Accept-test: R15 tests/test_feed_acceptance.py::test_r15_item_publication_date_is_the_merge_time
+Accept-test: R16 tests/test_feed_acceptance.py::test_r16_item_description_carries_the_ai_disclosure_and_human_review
+Accept-test: R17 tests/test_feed_acceptance.py::test_r17_adding_an_episode_keeps_every_earlier_item_byte_for_byte
+Accept-test: R18 tests/test_feed_acceptance.py::test_r18_feed_is_rss_2_with_the_itunes_namespace_and_blocked

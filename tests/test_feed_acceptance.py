@@ -6,6 +6,8 @@ recorded its merge time in the folder's `published.json`.
 """
 import json
 import re
+import subprocess
+import sys
 import xml.etree.ElementTree as ET
 from datetime import UTC, datetime
 from email.utils import parsedate_to_datetime
@@ -89,3 +91,27 @@ def test_r18_feed_is_rss_2_with_the_itunes_namespace_and_blocked(tmp_path: Path)
     block = channel.find("{" + ITUNES + "}block")
     assert block is not None, "itunes:block in the iTunes namespace"
     assert (block.text or "").strip().lower() == "yes"
+
+
+def test_r18_the_feed_stage_writes_the_rebuilt_feed(tmp_path: Path) -> None:
+    from podcaster.publishing import build_feed
+
+    episodes = tmp_path / "episodes"
+    publish(episodes, "2027-01-04", "2027-01-04T18:30:00Z")
+    publish(episodes, "2027-01-05", "2027-01-05T19:05:00Z")
+    out = tmp_path / "site" / "feed.xml"
+    out.parent.mkdir()
+
+    result = subprocess.run(
+        [sys.executable, "-m", "podcaster", "publishing", "feed", str(episodes), "--out", str(out)],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+    assert result.returncode == 0, result.stderr
+    expected = build_feed(episodes)
+    assert out.read_bytes() == (expected if isinstance(expected, bytes) else expected.encode("utf-8"))
+    rss = ET.fromstring(out.read_bytes())
+    assert rss.tag == "rss"
+    assert rss.get("version") == "2.0"

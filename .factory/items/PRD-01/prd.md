@@ -3,11 +3,15 @@ id: PRD-01
 type: prd
 title: "Tracer bullet: one story, by hand, to the public feed"
 parent: D-01
-stage: draft
+stage: approved
 created: 2027-01-01
 updated: 2027-01-01
 stages:
   - {stage: draft, at: 2027-01-01T20:51Z}
+  - {stage: review, at: 2027-01-01T21:51Z}
+  - {stage: approved, at: 2027-01-01T21:52Z}
+approved_by: "agranado"
+approved_at: 2027-01-01T21:49Z
 ---
 
 # PRD-01 · Tracer bullet: one story, by hand, to the public feed

@@ -80,3 +80,11 @@ def test_a_sentence_citing_another_url_is_refused() -> None:
 def test_a_reply_outside_the_shape_is_refused_with_its_reason(reply: str, reason: str) -> None:
     with pytest.raises(ScriptRefused, match=reason):
         _script(reply)
+
+
+# ADR-0001: every episode-folder file carries its model's version.
+def test_the_script_carries_its_version() -> None:
+    script = _script(_reply({"text": "A lab launched a model.", "source": ORIGINAL}))
+
+    assert script.version == 1
+    assert json.loads(script.model_dump_json())["version"] == 1

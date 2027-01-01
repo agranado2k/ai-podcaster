@@ -26,8 +26,8 @@ voice's C2PA manifest even on a loudness pass (D-01 P2), and directories re-enco
 (S-337, S-339). EU AI Act Art. 50 expects AI-generated audio to be marked in a machine-readable way
 that is robust "as far as technically feasible" (D-01 research.md §2.7.2). A mark in the sound
 itself survives what metadata does not. AudioSeal survived MP3 at 128 and 64 kbps and AAC at 96
-kbps with its message intact, and never showed in unmarked audio, but it took 38 minutes to mark 8
-minutes of audio on the spike machine (P15), so its cost on a runner is the open question.
+kbps with its message intact, and never showed in unmarked audio, and on a GitHub runner it marks an
+8-minute episode in 44 seconds (P15b).
 
 ## 3. Solution
 
@@ -36,8 +36,7 @@ identifies the episode. It then detects the mark in the mastered file, and in a 
 it, and fails the episode's `law-check` block "watermark missing" if either detection is weak, so a
 badly marked episode cannot be merged. The review pull request shows the detection rate. A detect
 command lets the operator check any copy of an episode, such as one downloaded from a directory,
-and reports the episode it came from. The first ticket times AudioSeal on a GitHub runner; if it
-does not fit the run, the ticket reports that before the rest is built.
+and reports the episode it came from.
 
 ## 4. User Stories
 
@@ -92,7 +91,7 @@ mono re-encode of it. [UC1 3, 4]
 R38. IF either detection finds the mark in fewer than 90% of 10-second chunks, or its message differs
 from the episode's, THEN `law-check` SHALL fail with the block "watermark missing". [UC1 3a]
 R39. The review pull request SHALL show both detection rates and the decoded episode. [UC1 5]
-R40. IF embedding runs past its time budget, THEN the run SHALL fail and open an alert issue naming the
+R40. IF embedding and its two detections run past 5 minutes, THEN the run SHALL fail and open an alert issue naming the
 stage. [UC1 2a]
 R41. WHEN the detect command is given an audio file, it SHALL report the share of chunks with the mark
 and the episode the message names, or that no watermark was found. [UC2 3, 3a]
@@ -102,7 +101,13 @@ R42. The watermark SHALL be inaudible at the level measured in P15: at least 25 
 
 - **AudioSeal 0.2.0**, MIT (S-335), with the model weights pinned by checksum; the `torch.jit.script`
   shim the spike needed on torch 2.16 is a known constraint (D-01 P15).
-- **Ten-second chunks**, as in the spike, to bound memory (P15).
+- **Ten-second chunks**, as in the spike, to bound memory (P15). Timed on a GitHub runner
+  (4 cores, 16 GB; spike P15b, 2027-01-01): embedding 8.3 minutes took 44 s in chunks (1 GB peak
+  memory) against 95 s in one pass (5.2 GB); detecting five files took 57 s; installing torch took
+  31 s. The mark was found in 100% of chunks with the message intact after MP3 128k, MP3 64k mono
+  and AAC 96k; 0.115 after 1.25× speed; 0.044 on the clean control.
+- **The time budget is 5 minutes** for embedding and both detections, about three times the measured
+  time.
 - **Order: master, watermark, then sign**, so the C2PA manifest covers the marked audio.
 - **The 16-bit message** maps to the episode through a table kept in the repository; 65,536 values is
   about 180 years of daily episodes.
@@ -115,8 +120,8 @@ Tests check detection and blocking, not the model. Seams (confirmed by the opera
    `suite` tier. Covers R36, R37, R41, R42.
 2. **The block in `law-check`** with a faked detection result below and above 90%. `unit` tier.
    Covers R38, R39.
-3. **The runner timing** on a real 8-minute episode on GitHub Actions. `manual` tier. Covers R40's
-   budget.
+3. **The runner timing**, measured by spike P15b on an 8-minute episode (§7). `manual` tier, re-run
+   when AudioSeal or torch changes. Covers R40's budget.
 
 ## 9. Alternatives Considered
 
@@ -131,15 +136,7 @@ Tests check detection and blocking, not the model. Seams (confirmed by the opera
 - Detection of a file sped up in the file itself — *never* promised; AudioSeal loses the mark at
   1.25× (P15).
 
-## 11. Open Issues
-
-1. AudioSeal's time on a GitHub runner is unknown; 38 minutes on the spike machine would crowd the
-   05:00–07:00 window.
-   Options: the standard runner; a larger runner; embedding chunks in parallel.
-   Next step: a `/prototype` timing on a runner as the first ticket; it blocks the rest and may
-   reopen this PRD.
-
-## 12. Further Notes
+## 11. Further Notes
 
 - Depends on PRD-05 (the daily run and its alerts) and PRD-03 (the block it adds to `law-check`).
 - Prior art: D-01 research.md §5 answer 2, P2, P15; survey-L.

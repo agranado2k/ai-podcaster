@@ -270,3 +270,14 @@ worktree; the Current state's "Active worktrees" row had read "None." while that
 so it was stale before this run. On `docs/prd-tracer-bullet`, PRD-01 to PRD-07 were written as
 drafts: tracer bullet, fact gates, law check, full episode, daily running, watermark, review record.
 The operator confirmed PRD-01's test seams; the others' are proposed in each PRD's Open Issues.
+
+### 2027-01-01 — spike P15b: AudioSeal on a GitHub runner
+
+In the throwaway spike repo, on `ubuntu-latest` (4 cores, 16 GB): installing CPU torch and AudioSeal
+took 31 s; embedding the 8.3-minute ElevenLabs practice episode took 44 s in 10-second chunks (1 GB
+peak) and 95 s in one pass (5.2 GB); detecting five files took 57 s. The detection results matched
+P15: 1.00 with the message intact after MP3 128k, MP3 64k mono and AAC 96k, 0.115 after 1.25× speed,
+and 0.044 on the clean control. The first run's detection crashed on an unfixed print from the
+local spike; the rerun fixed it. PRD-06's open issue is closed, with a 5-minute budget. The blog check for PRD-04 found
+seven RSS feeds; Anthropic, Meta AI and DeepSeek can be read only through their index pages; xAI
+returns 403 to automated reads.

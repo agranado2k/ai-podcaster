@@ -5,6 +5,7 @@ one per id: episode/R15 (the merge time as the date), episode/R16 (the AI disclo
 episode/R17 (earlier items byte for byte), episode/R18 (RSS 2.0, iTunes, itunes:block, the stage).
 """
 import json
+from datetime import datetime
 import re
 from pathlib import Path
 
@@ -12,6 +13,7 @@ import pytest
 from pydantic import ValidationError
 
 from podcaster.publishing import build_feed
+from podcaster.publishing.feed import PublishedEpisode
 
 
 def publish(episodes: Path, day: str, merged_at: str) -> None:
@@ -70,3 +72,7 @@ def test_items_follow_the_merge_time_when_it_disagrees_with_the_folder_order(
 
     assert item_guids(build_feed(tmp_path)) == ["2027-01-04", "2027-01-05"]
 
+
+def test_a_published_episode_refuses_a_merge_time_without_a_zone() -> None:
+    with pytest.raises(ValidationError):
+        PublishedEpisode(day="2027-01-04", merged_at=datetime(2027, 1, 4, 18, 30))

@@ -5,7 +5,6 @@ Each item is rendered from its own episode alone, so adding an episode never cha
 bytes of an earlier item (R17).
 """
 from collections.abc import Iterable
-from datetime import datetime
 from email.utils import format_datetime
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -38,7 +37,7 @@ class PublishedEpisode(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     day: str
-    merged_at: datetime
+    merged_at: AwareDatetime
 
 
 def render_item(episode: PublishedEpisode) -> str:

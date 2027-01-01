@@ -10,6 +10,10 @@ deps: [T-01]
 priority: 3
 stages:
   - {stage: ready, at: 2027-01-01T22:19Z}
+tests:
+  commit: "0bec5db7375a61705ced7c8c0b0c13062d02e5ee"
+  by: "agranado"
+  at: 2027-01-01T23:29Z
 ---
 
 # T-04 · Audio: voice, master, tag and sign the episode
@@ -40,6 +44,11 @@ Test-tier: R7 manual
 Test-tier: R8 suite
 Test-tier: R9 suite
 Test-tier: R10 suite
+Accept-test: R8 tests/test_audio_finishing.py::test_the_mastered_episode_measures_minus_16_lufs_with_true_peak_at_or_below_minus_2_dbtp
+Accept-test: R9 tests/test_audio_finishing.py::test_the_episode_mp3_carries_id3_tags_for_title_day_show_and_ai_disclosure
+Accept-test: R10 tests/test_audio_finishing.py::test_the_episode_mp3_carries_a_c2pa_manifest_signed_with_the_project_certificate
+Accept-test: R10 tests/test_audio_finishing.py::test_the_signed_episode_keeps_the_voice_manifest_as_its_parent_ingredient
+Accept-test: R10 tests/test_audio_finishing.py::test_the_audio_finish_command_writes_a_signed_episode_and_audio_json_into_the_folder
 Tier: implementer
 Confidence: medium
 Label: none

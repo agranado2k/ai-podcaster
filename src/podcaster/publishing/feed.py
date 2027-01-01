@@ -74,12 +74,9 @@ def render_feed(episodes: Iterable[PublishedEpisode]) -> bytes:
 def read_published(episodes: Path) -> list[PublishedEpisode]:
     """Every episode folder under `episodes` whose `published.json` records a merge time."""
     published: list[PublishedEpisode] = []
-    for folder in sorted(p for p in episodes.iterdir() if p.is_dir()):
-        record_file = folder / PUBLISHED_FILE
-        if not record_file.is_file():
-            continue
+    for record_file in sorted(f for f in episodes.glob(f"*/{PUBLISHED_FILE}") if f.is_file()):
         record = PublishedRecord.model_validate_json(record_file.read_text())
-        published.append(PublishedEpisode(day=folder.name, merged_at=record.merged_at))
+        published.append(PublishedEpisode(day=record_file.parent.name, merged_at=record.merged_at))
     return published
 
 

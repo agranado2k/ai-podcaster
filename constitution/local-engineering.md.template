@@ -72,15 +72,15 @@ and revisit them when the shape stops fitting. The three lines stay as they
 are shaped — a bold label at the start of its own line, not a bullet — because
 that shape is what the gate reads.
 
-**Paradigm**: {{PARADIGM}}
+**Paradigm**: a functional core in an imperative shell — stories, scripts, flags and verdicts are frozen records and every decision about them is a pure function; anything that touches the network, a subprocess or a model is a small adapter class behind a Protocol (ADR-0001).
 <!-- Functional, object-oriented, or a stated mix — and where the line is
      (e.g. "pure functions in the domain, classes only at the adapters"). -->
 
-**Architectural style**: {{ARCHITECTURAL_STYLE}}
+**Architectural style**: pipes and filters over the episode folder — each stage is a CLI command that reads the folder and writes its own file, and the Actions workflow is the pipe; the rule a newcomer breaks is importing another context's code instead of reading its file, which import-linter refuses (ADR-0001).
 <!-- The style the layering follows (ports and adapters, layered, modular
      monolith, event-driven, …) and the one rule a newcomer would break. -->
 
-**Context map**: {{CONTEXT_MAP}}
+**Context map**: see the Context map section of the glossary — six contexts (Editorial, Gates, Audio, Publishing, Review record, Workflow shell) joined by the episode folder as a published language; only the Workflow shell talks to GitHub (ADR-0001).
 <!-- Where the bounded contexts and the edges between them are declared —
      usually "see the context map in the glossary" — or `none — <reason>`
      while the project is one context. -->

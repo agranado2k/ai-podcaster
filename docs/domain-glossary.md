@@ -42,14 +42,70 @@ Keep definitions short enough to read in a session-start scan. When one needs a
 page of explanation, that page is an ADR and the entry points at it.
 -->
 
-## <Context name>
+## Editorial
 
-- **<Term>** — <what it is>. <Kind>. Ref: <ADR-NNNN>.
-  - _Avoid_: <near-synonym> (<why>).
+- **episode** — one day's show: the script, its audio and its show notes, for
+  the day it covers. Entity, one per day covered. Ref: ADR-0001, PRD-01.
+  - _Avoid_: show (the whole podcast), issue (TLDR's word for its newsletter).
+- **episode folder** — the folder holding everything one episode's stages read
+  and write; the published language between contexts. Value object, in the
+  repository. Ref: ADR-0001.
+- **intake** — the stage that reads TLDR AI and the lab blogs for the day
+  covered and keeps the stories that may be used. Ref: PRD-04.
+- **story** — one news event, with every source that reports it, its rank and
+  its script passage; one chapter of the episode. Entity. Ref: PRD-04.
+  - _Avoid_: item, article (an article is one source of a story).
+- **source** — an original article a sentence of the script rests on, by URL.
+  Value object. Ref: PRD-01 R4.
+- **allowlist** — the operator's list of sites that may be cited. Config file.
+  Ref: PRD-01 R1.
+- **lab list** — the operator's list of lab blogs the intake reads; separate
+  from the allowlist. Config file. Ref: PRD-04 R23.
+- **script** — the episode's words, one source per sentence, opening with the
+  spoken AI notice. Value object, `script.json`. Ref: PRD-01 R4, R5.
+- **spoken AI notice** — the fixed first line of every script, not the
+  writer's to word. Ref: PRD-01 §7.
 
-## <Second context name>
+## Gates
 
-- **<Term>** — <what it is>. <Kind>. Ref: <ADR-NNNN>.
+- **fact-check** — the status that judges every claim of the script against
+  its sources. Ref: PRD-02.
+- **audio check** — the status that compares the audio's transcript with the
+  script. Ref: PRD-02.
+- **law-check** — the status that applies the law rules: blocks, flags and
+  lawyer flags. Ref: PRD-03.
+- **block** — a failure a rule decides mechanically; no checkbox, fixed only
+  by a re-run. Ref: PRD-03.
+- **flag** — a possible legal problem the operator decides, shown as a
+  checkbox in the review pull request. Ref: PRD-03.
+  - _Avoid_: warning (a flag blocks until ticked).
+
+## Audio
+
+- **voice** — the text-to-speech provider that reads the script: Gemini,
+  then ElevenLabs, then Kokoro. Port. Ref: PRD-01, PRD-05.
+- **mastering** — loudness to −16 LUFS with a limiter. Ref: PRD-01 R8.
+- **watermark** — the AudioSeal mark in the sound itself. Ref: PRD-06.
+
+## Publishing
+
+- **review pull request** — the pull request holding one episode for the
+  operator's review; merging it publishes. Ref: PRD-01 R11.
+  - _Avoid_: PR alone in code names (say which pull request).
+- **feed** — `feed.xml`, rebuilt at publish from every published episode.
+  Ref: PRD-01 R13.
+
+## Review record
+
+- **clean episode** — a merged episode whose review pull request carries no
+  `fact` or `law` label. Ref: PRD-07 R3.
+- **clean run** — the number of clean episodes in a row, by merge order.
+  Ref: PRD-07 R5.
+
+## Workflow shell
+
+- **stage** — one step of the episode workflow: a CLI command that reads the
+  episode folder and writes its own file. Ref: ADR-0001.
 
 ---
 
@@ -87,15 +143,62 @@ The relationships are Evans's set. Name exactly one per edge:
 The design brief writes this section; the grilling loop keeps it current.
 -->
 
-### <Context name>
+### Editorial
 
-- **<Context name> → <Second context name>**: conformist — upstream;
-  publishes `<Event>`, spelled exactly as the term above.
+- **Editorial → Audio**: published language — upstream; writes `script.json`
+  in the episode folder.
+- **Editorial → Gates**: published language — upstream; writes `script.json`
+  and the sources' text.
+- **Editorial → Publishing**: published language — upstream; writes the show
+  notes and the stories' chapters.
+- **Editorial → Review record**: separate ways — none.
 
-### <Second context name>
+### Gates
 
-- **<Second context name> → <Context name>**: conformist — downstream;
-  consumes `<Event>` as-is and keeps no model of its own for it.
+- **Gates → Editorial**: published language — downstream; reads `script.json`
+  and the sources' text.
+- **Gates → Audio**: published language — downstream; reads `audio.json` and
+  the episode's audio.
+- **Gates → Workflow shell**: published language — upstream; writes
+  `status.json` and `comment.md` for the shell to post, and reads the `pr.json`
+  the shell saves (the untested seam of ADR-0001).
+- **Gates → Publishing**: separate ways — none; branch protection stands between
+  them.
+- **Gates → Review record**: separate ways — none.
+
+### Audio
+
+- **Audio → Editorial**: published language — downstream; reads `script.json`.
+- **Audio → Gates**: published language — upstream; writes `audio.json` and the
+  episode's audio.
+- **Audio → Publishing**: published language — upstream; writes the finished,
+  signed MP3.
+- **Audio → Review record**: separate ways — none.
+
+### Publishing
+
+- **Publishing → Editorial**: published language — downstream; reads the show
+  notes and chapters.
+- **Publishing → Audio**: published language — downstream; reads the finished
+  MP3.
+- **Publishing → Gates**: separate ways — none.
+- **Publishing → Review record**: separate ways — none.
+
+### Review record
+
+- **Review record → Workflow shell**: published language — downstream; reads the
+  review pull requests' labels from the JSON the shell fetches with `gh`.
+- **Review record → Editorial**: separate ways — none.
+- **Review record → Gates**: separate ways — none.
+- **Review record → Audio**: separate ways — none.
+- **Review record → Publishing**: separate ways — none.
+
+### Workflow shell
+
+- **Workflow shell → Gates**: published language — downstream; posts the
+  statuses and comments Gates writes, and saves `pr.json` into the folder.
+- **Workflow shell → Review record**: published language — upstream; fetches
+  the review pull requests' labels with `gh` as JSON.
 
 ---
 

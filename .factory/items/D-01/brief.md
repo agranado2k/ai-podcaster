@@ -89,19 +89,19 @@ In order (decisions 2027-01-01 Q9: gates first, then the full episode). Each is 
 
 1. **Tracer bullet.** One story by hand: TLDR item → original → script → Gemini voice →
    loudness → spoken AI notice, ID3 and C2PA signature → review PR → merge → the public feed on
-   Pages. Depends on nothing.
+   Pages. Depends on nothing. Written as **PRD-01** (draft, 2027-01-01).
 2. **Fact gates.** The strict gpt-6.2-sol claim checker and the speech-to-text audio check, each
-   posting its flags in the PR and blocking a failure. Depends on 1.
+   posting its flags in the PR and blocking a failure. Depends on 1. Written as **PRD-02** (draft, 2027-01-01).
 3. **Law check.** The skill or agent with the confirmed split, and the watch on the official
-   legal pages. Depends on 1; uses 2's flag format.
+   legal pages. Depends on 1; uses 2's flag format. Written as **PRD-03** (draft, 2027-01-01).
 4. **Full episode.** TLDR plus the nine lab blogs, dedupe, ranking, 5–8 stories, chapters and
-   show notes. Starts with a spike of each blog's feed. Depends on 2 and 3.
+   show notes. Starts with a spike of each blog's feed. Depends on 2 and 3. Written as **PRD-04** (draft, 2027-01-01).
 5. **Daily running.** The 05:00 UTC schedule, several open PRs at once, publish on merge with
    the feed rebuilt at publish time, an environment approval, ElevenLabs and Kokoro fallbacks,
-   heartbeat and alerts. Depends on 4.
-6. **Watermark.** AudioSeal on each episode, first timed on GitHub's runners. Depends on 5.
+   heartbeat and alerts. Depends on 4. Written as **PRD-05** (draft, 2027-01-01).
+6. **Watermark.** AudioSeal on each episode, first timed on GitHub's runners. Depends on 5. Written as **PRD-06** (draft, 2027-01-01).
 7. **Review record.** Change-request labels, weekly summary, clean-run count. Depends on 1; can
-   move forward.
+   move forward. Written as **PRD-07** (draft, 2027-01-01).
 8. **Later.** Directories through Transistor; then publishing without review (Q1), as its own
    discovery or PRD when the operator decides.
 

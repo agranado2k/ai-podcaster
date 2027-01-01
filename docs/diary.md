@@ -25,7 +25,7 @@ is in flight. Do not restate the README.
 | **Remote** | `<git remote URL>` |
 | **Last commit on `main`** | `<sha>` — `<what it landed>` |
 | **Deployed / live** | Nothing yet. |
-| **Active worktrees** | None. |
+| **Active worktrees** | `worktree/prd-tracer-bullet` (`docs/prd-tracer-bullet`): PRD 1 of D-01. |
 | **Spec status** | No spec yet. |
 | **Last housekeeping** | 2026-12-27 — bootstrapped; nothing to audit yet. The docs gate nudges once this date is older than its housekeeping window (`housekeepingDue.windowDays` in the gate config). |
 
@@ -260,3 +260,13 @@ speech. Detection over 10-second chunks: 100% with the 16-bit message intact on 
 watermarked WAV, MP3 128 kbps, MP3 64 kbps mono and AAC 96 kbps; 0% after a 1.25× speed change
 in the file; 0% on the unwatermarked control. Embedding took 38 min and detection about 22 min
 for six files here, memory-bound; the Actions runner's time is to be measured in the build.
+
+### 2027-01-01 — D-01 shaped; PRD-01 to PRD-07 written
+
+Phase 5 grilled option 2 in nine questions (D-01 decisions.md) and moved D-01 to `shaped`; the
+branch was merged to `main` by the operator. The reviewer tier now runs on OpenAI gpt-6-luna
+through the Codex CLI (`scripts/agents.config.sh`). `/worktree-cleanup` removed the merged D-01
+worktree; the Current state's "Active worktrees" row had read "None." while that worktree existed,
+so it was stale before this run. On `docs/prd-tracer-bullet`, PRD-01 to PRD-07 were written as
+drafts: tracer bullet, fact gates, law check, full episode, daily running, watermark, review record.
+The operator confirmed PRD-01's test seams; the others' are proposed in each PRD's Open Issues.

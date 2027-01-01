@@ -10,6 +10,10 @@ deps: [T-01]
 priority: 3
 stages:
   - {stage: ready, at: 2027-01-01T22:19Z}
+tests:
+  commit: "0bec5db7375a61705ced7c8c0b0c13062d02e5ee"
+  by: "agranado"
+  at: 2027-01-01T23:29Z
 ---
 
 # T-04 · Audio: voice, master, tag and sign the episode

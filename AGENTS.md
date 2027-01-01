@@ -1,6 +1,6 @@
 # ai-podcaster — agent operating manual
 
-A fully automated daily AI news podcast, gathered, written, fact-checked, voiced and published with no human in the loop.
+A daily AI news podcast, gathered, written, fact-checked and voiced by agents, and published once a human editor approves it (D-01).
 
 Binding for any LLM-driven agent working in this repo. This file is the **root
 layer** of a layered constitution: orientation, the hard rules, and the command

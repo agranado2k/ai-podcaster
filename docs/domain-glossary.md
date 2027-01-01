@@ -65,6 +65,12 @@ page of explanation, that page is an ADR and the entry points at it.
   spoken AI notice. Value object, `script.json`. Ref: PRD-01 R4, R5.
 - **spoken AI notice** — the fixed first line of every script, not the
   writer's to word. Ref: PRD-01 §7.
+- **writer** — the model that turns a story's original into the script's
+  story sentences: Claude Opus 5.6 through the Anthropic API. Port, with a fake
+  for tests. Ref: PRD-01 §7.
+- **original** — the article a story's TLDR AI link points to, read for the
+  story's facts; TLDR's own summary never is. Ref: PRD-01 R3.
+  - _Avoid_: summary (TLDR's words about the original, not the original).
 
 ## Gates
 

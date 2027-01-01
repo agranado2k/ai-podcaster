@@ -3,7 +3,10 @@ name = "podcaster"
 version = "0.0.0"
 description = "A daily AI news podcast, reviewed by a human editor before it publishes (D-01)."
 requires-python = ">=3.13,<3.14"
-dependencies = ["pydantic>=2"]
+dependencies = [
+    "anthropic>=1",
+    "pydantic>=2",
+]
 
 [project.scripts]
 podcaster = "podcaster.__main__:main"

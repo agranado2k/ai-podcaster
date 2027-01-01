@@ -1,0 +1,52 @@
+---
+id: T-03
+type: ticket
+title: "Editorial: one TLDR story to a validated script"
+parent: PRD-01
+stage: ready
+created: 2027-01-01
+updated: 2027-01-01
+deps: [T-01]
+priority: 3
+stages:
+  - {stage: ready, at: 2027-01-01T22:19Z}
+---
+
+# T-03 · Editorial: one TLDR story to a validated script
+
+Part of PRD-01 (Tracer bullet: one story, by hand, to the public feed): Make one real one-story episode by hand, from a TLDR AI item to the public feed at podcast.agranado.com, through the operator's review pull request, so that every stage of the pipeline exists end to end before any stage is made good.
+
+## Behaviour
+
+- Editorial's intake stage reads TLDR AI's RSS for a date and takes the issue's first story whose
+  original's site is on the allowlist; with no issue, or no usable original, it stops and logs each
+  story skipped with its reason.
+- It fetches the original and hands its text, never TLDR's summary, to the writer port.
+- The writer port has a fake for tests and an Anthropic adapter (Claude Opus 5.6, the key from the
+  environment).
+- The writer's reply is validated into `script.json`: the spoken AI notice first, an intro naming
+  the day covered, and a source URL for every sentence; a reply outside that shape stops the run
+  before voicing.
+- The allowlist is a config file the operator owns; the glossary's Editorial terms are used.
+
+## Acceptance
+
+- Suite tests with a recorded TLDR feed and original and the fake writer: a folder with a valid
+  `script.json`; no issue, no usable original, a malformed reply, each stopping with its reason.
+- Unit tests on the script model: the notice first, the day named, a source per sentence.
+- A live contract check against TLDR and the writer, run on demand (manual).
+- Demo: the stage run for a real date, printing the script with its sources.
+
+Blocked by: T-01
+Covers: R1, R2, R3, R4, R5, R6
+Test-tier: R1 suite
+Test-tier: R2 suite
+Test-tier: R3 suite
+Test-tier: R4 unit
+Test-tier: R5 unit
+Test-tier: R6 unit
+Tier: implementer
+Confidence: high
+Label: ready-for-agent
+Risk: low
+Risk-confidence: medium

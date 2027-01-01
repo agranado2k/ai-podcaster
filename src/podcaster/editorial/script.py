@@ -72,6 +72,14 @@ def script_from_reply(reply: str, *, day: date, issue_url: str, source_url: str)
     return Script(version=1, day=day, sentences=frame + story)
 
 
+def read_script(text: str) -> Script:
+    """A `script.json` read back through its model; a file outside the shape is refused."""
+    try:
+        return Script.model_validate_json(text)
+    except ValidationError as error:
+        raise ScriptRefused(f"the file is not a script: {_first_problem(error)}") from error
+
+
 def _first_problem(error: ValidationError) -> str:
     problem = error.errors()[0]
     if problem["type"] == "json_invalid":

@@ -6,6 +6,7 @@ import pytest
 
 from podcaster.__main__ import main
 from podcaster.editorial.cli import print_script
+from podcaster.editorial.script import ScriptRefused
 
 
 def test_the_editorial_group_offers_the_script_stage(capsys: pytest.CaptureFixture[str]) -> None:
@@ -40,8 +41,19 @@ def test_the_script_is_printed_with_each_sentence_and_its_source(
 ) -> None:
     path = tmp_path / "script.json"
     sentences = [{"text": "One.", "source": "https://a.example/1"}]
-    path.write_text(json.dumps({"day": "2027-01-04", "sentences": sentences}), encoding="utf-8")
+    script = {"version": 1, "day": "2027-01-04", "sentences": sentences}
+    path.write_text(json.dumps(script), encoding="utf-8")
 
     print_script(path)
 
     assert capsys.readouterr().out == "One.\n    https://a.example/1\n"
+
+
+# The printed file is read through the script's model, so a file outside its shape is refused.
+def test_a_file_outside_the_script_shape_is_refused(tmp_path: Path) -> None:
+    path = tmp_path / "script.json"
+    sentences = [{"text": "One.", "source": "https://a.example/1"}]
+    path.write_text(json.dumps({"day": "2027-01-04", "sentences": sentences}), encoding="utf-8")
+
+    with pytest.raises(ScriptRefused, match="version"):
+        print_script(path)

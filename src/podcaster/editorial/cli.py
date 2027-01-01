@@ -1,6 +1,5 @@
 """`podcaster editorial …`: the Editorial stages as commands."""
 import argparse
-import json
 import logging
 import sys
 from datetime import date
@@ -46,5 +45,7 @@ def _run_script(args: argparse.Namespace) -> int:
 
 def print_script(path: Path) -> None:
     """Print each sentence of a script with its source beneath it."""
-    for sentence in json.loads(path.read_text(encoding="utf-8"))["sentences"]:
-        sys.stdout.write(f"{sentence['text']}\n    {sentence['source']}\n")
+    from podcaster.editorial.script import read_script
+
+    for sentence in read_script(path.read_text(encoding="utf-8")).sentences:
+        sys.stdout.write(f"{sentence.text}\n    {sentence.source}\n")

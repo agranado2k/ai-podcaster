@@ -174,8 +174,8 @@ episode artifact; keys SHALL come from Actions secrets.
 - **Published MP3s live in the repository's Pages content**, not Git LFS (rejected, D-01 research
   §4) and not Actions artifacts, which expire. The audio preview in the pull request is an Actions
   artifact, public to signed-in GitHub users (D-01 decisions, Q6 consequences).
-- **The public repository is approved** (operator, 2027-01-01): an agent may create it and push
-  to it at the ticket that first needs it.
+- **The operator chose a public repository** (2027-01-01). The ticket that first creates it and
+  pushes to it asks the operator before doing so.
 - **The writer's key is in place**: the operator gave an Anthropic key, kept in
   `~/.config/ai-podcaster/anthropic.key` locally and as an Actions secret in the repository.
 - **Three providers behind three ports**: the writer (Claude Opus 5.6 through the Anthropic API,

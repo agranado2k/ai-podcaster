@@ -27,7 +27,7 @@ class Script(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True, strict=True)
 
     version: Literal[1]
-    day: str
+    day: date
     sentences: tuple[Sentence, ...]
 
 
@@ -69,7 +69,7 @@ def script_from_reply(reply: str, *, day: date, issue_url: str, source_url: str)
         Sentence(text=SPOKEN_AI_NOTICE, source=issue_url),
         Sentence(text=intro(day), source=issue_url),
     )
-    return Script(version=1, day=day.isoformat(), sentences=frame + story)
+    return Script(version=1, day=day, sentences=frame + story)
 
 
 def _first_problem(error: ValidationError) -> str:

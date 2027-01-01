@@ -31,7 +31,7 @@ def test_the_notice_comes_first_and_the_intro_second() -> None:
 
     assert [s.text for s in script.sentences[:2]] == [SPOKEN_AI_NOTICE, intro(DAY)]
     assert "4 January 2027" in script.sentences[1].text
-    assert script.day == "2027-01-04"
+    assert script.day == DAY
 
 
 # episode/R5: the notice is fixed text; the writer cannot word it or move it.
@@ -88,3 +88,12 @@ def test_the_script_carries_its_version() -> None:
 
     assert script.version == 1
     assert json.loads(script.model_dump_json())["version"] == 1
+
+
+# The day is a date in the model and the same ISO string on disk, and reads back unchanged.
+def test_the_script_round_trips_through_its_file() -> None:
+    script = _script(_reply({"text": "A lab launched a model.", "source": ORIGINAL}))
+    text = script.model_dump_json()
+
+    assert json.loads(text)["day"] == "2027-01-04"
+    assert Script.model_validate_json(text) == script

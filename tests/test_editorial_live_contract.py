@@ -6,25 +6,22 @@ Skipped unless `PODCASTER_LIVE=1` is set, so the suite never calls the network o
 
 It checks the shapes the stage relies on, not any day's news: TLDR AI's feed still parses and
 lists issues, an issue page still tags its stories, and the writer still replies in the
-script's shape. It makes one writer request.
+script's shape for a recorded original. It makes one writer request.
 """
 import os
 from pathlib import Path
 
 import pytest
 
-from podcaster.editorial.intake import (
-    TLDR_AI_FEED,
-    issue_stories,
-    read_allowlist,
-    take_story,
-)
+from podcaster.editorial.intake import TLDR_AI_FEED, issue_stories
 
 pytestmark = pytest.mark.skipif(
     os.environ.get("PODCASTER_LIVE") != "1", reason="live contract check: set PODCASTER_LIVE=1"
 )
 
-ALLOWLIST = Path(__file__).parent.parent / "config" / "allowlist.txt"
+FIXTURES = Path(__file__).parent / "fixtures" / "editorial"
+RECORDED_URL = "https://news.example.org/2026/12/31/open-weights-model"
+RECORDED_ISSUE = "https://tldr.tech/ai/2026-12-31"
 
 
 # episode/R1: TLDR AI's feed and its latest issue page still have the shape intake reads.
@@ -40,21 +37,22 @@ def test_tldr_ai_still_has_the_shape_intake_reads() -> None:
     assert issue_stories(fetcher.fetch(latest)), f"{latest} tags no story"
 
 
-# episode/R6: the writer still replies with a script in the expected shape.
+# episode/R6: the writer still replies with a script in the expected shape, for a recorded
+# original, so the check does not rest on whichever story the day's issue leads with.
 def test_the_writer_still_replies_in_the_script_shape() -> None:
-    from email.utils import parsedate_to_datetime
-    import xml.etree.ElementTree as ElementTree
+    from datetime import date
 
-    from podcaster.editorial.fetcher import HttpFetcher
+    from podcaster.editorial.intake import article_text
     from podcaster.editorial.script import script_from_reply
     from podcaster.editorial.writer import AnthropicWriter
 
-    fetcher = HttpFetcher()
-    item = next(ElementTree.fromstring(fetcher.fetch(TLDR_AI_FEED)).iter("item"))
-    day = parsedate_to_datetime(item.findtext("pubDate") or "").date()
-    story = take_story(day, fetcher, read_allowlist(ALLOWLIST.read_text(encoding="utf-8")))
+    original = (FIXTURES / "original-open-weights-model.html").read_text(encoding="utf-8")
     reply = AnthropicWriter().write(
-        headline=story.headline, source_url=story.url, original_text=story.original_text
+        headline="An open-weights model arrives",
+        source_url=RECORDED_URL,
+        original_text=article_text(original),
     )
-    script = script_from_reply(reply, day=day, issue_url=story.issue_url, source_url=story.url)
+    script = script_from_reply(
+        reply, day=date(2026, 12, 31), issue_url=RECORDED_ISSUE, source_url=RECORDED_URL
+    )
     assert len(script.sentences) > 2

@@ -143,8 +143,9 @@ where the voice supplies one. [UC1 5]
 R11. WHEN an episode is built, the pipeline SHALL open a review pull request holding the script with
 its sources, the show notes and a link to the audio preview. [UC1 6]
 R12. The show notes SHALL give each story its headline and its original's link. [UC1 6, UC3 3]
-R13. WHEN the operator merges a review pull request, the publish job SHALL put the episode's MP3 on
-the Pages site and regenerate `feed.xml` from every published episode. [UC2 2]
+R13. WHEN the operator merges a review pull request, the publish job SHALL attach the episode's MP3
+to a GitHub Release for that episode and regenerate `feed.xml` on the Pages site from every
+published episode. [UC2 2]
 R14. IF the operator closes a review pull request without merging it, THEN the pipeline SHALL
 publish nothing from it. [UC2 1a]
 R15. The feed item's publication date SHALL be the merge time. [UC2 3]
@@ -153,7 +154,8 @@ editor". [UC2 3]
 R17. WHEN an item is added, the feed SHALL keep every earlier item byte for byte. [UC2 Accept]
 R18. The feed SHALL be valid RSS 2.0 with the iTunes namespace, and SHALL carry `itunes:block` set
 to `yes` until the show is submitted to directories. [UC2 Accept]
-R19. The Pages site SHALL serve each episode MP3 with 200, and answer a ranged request with 206.
+R19. Each episode's MP3 URL in the feed SHALL answer 200, following redirects, and answer a ranged
+request with 206.
 [UC2 Accept]
 R20. IF the publish job fails, THEN the feed SHALL stay as it was before the merge. [UC2 2a]
 R21. No API key or signing key SHALL appear in the repository, a pull request, a run log or an
@@ -171,8 +173,10 @@ episode artifact; keys SHALL come from Actions secrets.
   notes and the episode's metadata; it is what the review pull request adds and what the publish
   job reads. `feed.xml` is never edited in a pull request: it is regenerated at publish from every
   published episode, so several open pull requests never conflict (D-01 Q5, Q6).
-- **Published MP3s live in the repository's Pages content**, not Git LFS (rejected, D-01 research
-  §4) and not Actions artifacts, which expire. The audio preview in the pull request is an Actions
+- **Published MP3s are GitHub Release assets**, one release per episode (operator, 2027-01-01), so
+  the audio stays out of git history and Pages' 1 GB cap holds only the feed and notes; not Git LFS
+  (rejected, D-01 research §4) and not Actions artifacts, which expire. The MP3 URL is a GitHub
+  download address, not podcast.agranado.com. The audio preview in the pull request is an Actions
   artifact, public to signed-in GitHub users (D-01 decisions, Q6 consequences).
 - **The operator chose a public repository** (2027-01-01). The ticket that first creates it and
   pushes to it asks the operator before doing so.
@@ -237,13 +241,7 @@ P3, P12, P13) are reference, not code to copy.
 - Publishing without the operator's merge — *later*, reopened only by the operator's decision on the
   review record (D-01 Q1).
 
-## 11. Open Issues
-
-1. GitHub Pages caps a site at 1 GB; at about 4 MB an episode that lasts about eight months.
-   Options: move to Transistor before then; prune old episodes; an object store.
-   Next step: a question to the operator, asked 2027-01-01.
-
-## 12. Further Notes
+## 11. Further Notes
 
 - Depends on nothing. PRD-02, PRD-03 and PRD-07 build on its pull request and episode folder.
 - Prior art: D-01 research.md §4 and the prototype table (P3 loudness, P6 TLDR feed, P12 Gemini

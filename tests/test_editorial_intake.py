@@ -68,6 +68,13 @@ def test_the_original_text_is_the_article_body() -> None:
     assert "News" not in text.split("\n\n")
 
 
+# episode/R3: an original with no `<article>` still gives its paragraphs.
+def test_an_original_with_no_article_gives_the_page_paragraphs() -> None:
+    page = "<html><body><p>First  paragraph.</p><div><p>Second one.</p></div></body></html>"
+
+    assert article_text(page) == "First paragraph.\n\nSecond one."
+
+
 class _Pages:
     def __init__(self, pages: dict[str, str]) -> None:
         self.pages = pages

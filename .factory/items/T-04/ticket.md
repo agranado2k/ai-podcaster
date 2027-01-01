@@ -40,6 +40,9 @@ Test-tier: R7 manual
 Test-tier: R8 suite
 Test-tier: R9 suite
 Test-tier: R10 suite
+Accept-test: R8 tests/test_audio_finishing.py::test_the_mastered_episode_measures_minus_16_lufs_with_true_peak_at_or_below_minus_2_dbtp
+Accept-test: R9 tests/test_audio_finishing.py::test_the_episode_mp3_carries_id3_tags_for_title_day_show_and_ai_disclosure
+Accept-test: R10 tests/test_audio_finishing.py::test_the_episode_mp3_carries_a_c2pa_manifest_signed_with_the_project_certificate
 Tier: implementer
 Confidence: medium
 Label: none

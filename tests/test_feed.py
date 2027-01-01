@@ -6,6 +6,7 @@ episode/R17 (earlier items byte for byte), episode/R18 (RSS 2.0, iTunes, itunes:
 """
 import json
 import re
+import xml.etree.ElementTree as ET
 from datetime import datetime
 from pathlib import Path
 
@@ -76,3 +77,13 @@ def test_items_follow_the_merge_time_when_it_disagrees_with_the_folder_order(
 def test_a_published_episode_refuses_a_merge_time_without_a_zone() -> None:
     with pytest.raises(ValidationError):
         PublishedEpisode(day="2027-01-04", merged_at=datetime(2027, 1, 4, 18, 30))
+
+
+def test_a_folder_name_with_xml_characters_is_escaped_in_the_item(tmp_path: Path) -> None:
+    publish(tmp_path, "a&b<c", "2027-01-04T18:30:00Z")
+
+    item = ET.fromstring(build_feed(tmp_path)).find("channel/item")
+
+    assert item is not None
+    assert item.findtext("guid") == "a&b<c"
+    assert item.findtext("title") == "Episode a&b<c"

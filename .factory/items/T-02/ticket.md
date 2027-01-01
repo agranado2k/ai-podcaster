@@ -10,6 +10,10 @@ deps: [T-01]
 priority: 3
 stages:
   - {stage: ready, at: 2027-01-01T22:19Z}
+tests:
+  commit: "31bf82b28f868e89be3d0ed1fa0b240e04a2eb2e"
+  by: "agranado"
+  at: 2027-01-01T23:24Z
 ---
 
 # T-02 · Feed rebuild from published episode folders
@@ -42,3 +46,8 @@ Confidence: high
 Label: ready-for-agent
 Risk: low
 Risk-confidence: high
+Accept-test: R15 tests/test_feed_acceptance.py::test_r15_item_publication_date_is_the_merge_time
+Accept-test: R16 tests/test_feed_acceptance.py::test_r16_item_description_carries_the_ai_disclosure_and_human_review
+Accept-test: R17 tests/test_feed_acceptance.py::test_r17_adding_an_episode_keeps_every_earlier_item_byte_for_byte
+Accept-test: R18 tests/test_feed_acceptance.py::test_r18_feed_is_rss_2_with_the_itunes_namespace_and_blocked
+Accept-test: R18 tests/test_feed_acceptance.py::test_r18_the_feed_stage_writes_the_rebuilt_feed

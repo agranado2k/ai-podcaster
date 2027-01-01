@@ -1,7 +1,7 @@
 ---
 id: D-01
 type: discovery
-title: Fully automated daily AI news podcast
+title: Reviewed daily AI news podcast
 parent: ai-podcaster
 stage: shaped
 created: 2026-12-26

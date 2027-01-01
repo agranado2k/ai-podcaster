@@ -146,7 +146,11 @@
 #   AGENT_HARNESSES='<the agent CLIs you actually have>'
 #   AGENT_TIER_REVIEWER='<an agent harness other than your implementer's>:<model id>'
 #
-AGENT_HARNESSES=''
+AGENT_HARNESSES='codex'
+# The reviewer runs on OpenAI through the Codex CLI, headless and read-only, so a
+# review never shares the implementer's model family (operator, 2027-01-01).
+AGENT_HARNESS_CODEX_CMD='codex exec --ephemeral --sandbox read-only {model_flag} - < {prompt_file}'
+AGENT_HARNESS_CODEX_MODEL_FLAG='-m {model}'
 
 # EACH DECLARED AGENT HARNESS NEEDS AN INVOCATION before anything can be
 # dispatched to it. This is the fact adapters/claude-code/README.md says cannot
@@ -293,7 +297,7 @@ AGENT_CASCADE_MECHANICAL=''
 # ---------------------------------------------------------------------------
 # 4. REVIEWER — adversarial reading of a finished diff, in fresh context
 # ---------------------------------------------------------------------------
-AGENT_TIER_REVIEWER=''
+AGENT_TIER_REVIEWER='codex:gpt-6-luna'
 #
 # Its ordered FALLBACK: the next answers, tried in order, when the one above
 # is the session's own model (the caller names that in AGENT_SESSION_MODEL)

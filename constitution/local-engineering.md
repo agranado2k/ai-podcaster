@@ -1,37 +1,3 @@
-<!--
-  TEMPLATE — constitution/local-engineering.md
-
-  Distilled from a production repo's article of the same name, with every
-  project specific replaced by a double-brace mark. To adopt it:
-
-    1. Replace every {{MARK}} with the real thing, or delete the bullet. An
-       empty promise in a standing instruction is worse than a missing one:
-       every agent session loads it and believes it.
-    2. Rename this file to `local-engineering.md` (drop `.template`).
-    3. Point the root AGENTS.md's article layer at the new `.md` path.
-
-  From that moment the docs gate holds this file to the same standard as the
-  root manual: every `code span` naming a repo path must resolve, every slash
-  command in a code span must resolve to a skill directory under
-  `.agents/skills/`, and an article the root never references is reported as
-  unreachable. Marks left unstamped fail the gate too — that is the point,
-  `.template` is the only exemption.
-
-  That rule applies to THIS comment block as well: the gate reads code spans, it
-  does not skip HTML comments. Naming a command here that your project does not
-  ship would fail the gate the moment you drop the `.template` suffix.
-
-  WRITING FOR THE GATE: put a path in a code span of its own (`scripts/foo.sh`),
-  not embedded in a longer span (`sh scripts/foo.sh`) — the validator matches
-  whole spans, so an embedded path is silently unchecked.
-
-  This article is for the STACK. Process (commits, merges, review, logging)
-  goes in local-workflow.md. Portable rules that hold regardless of stack are
-  already in shared-invariants.md (the lifecycle) and shared-code-craft.md (the
-  code itself) — point at them, never restate them (one home per rule, shared
-  invariant §11).
--->
-
 # Local engineering — this stack's style, architecture, and boundaries
 
 Project-specific elaboration of the root `AGENTS.md`. Read it before writing
@@ -40,9 +6,9 @@ portable reasoning behind several of these rules is in `shared-invariants.md`.
 
 ## The stack
 
-- **Language / runtime**: {{LANGUAGE_AND_RUNTIME}}
-- **Layout**: {{SOURCE_LAYOUT}}
-- **Package / dependency manager**: {{PACKAGE_MANAGER}}
+- **Language / runtime**: Python 3.13 (ADR-0002); CPU-only torch, in the jobs that use it only; Rust only as the pinned c2patool binary.
+- **Layout**: `src/podcaster/` holds one package per context of ADR-0001 (`editorial`, `gates`, `audio`, `publishing`, `review_record`, `shell`) and the `podcaster` command; tests live in `tests/`.
+- **Package / dependency manager**: uv, locked by `uv.lock`; CI installs with `uv sync --locked`, so a dependency change without its lock change fails.
 
 ## Style
 
@@ -52,10 +18,10 @@ portable reasoning behind several of these rules is in `shared-invariants.md`.
      rules are already in `shared-code-craft.md` — point at them, never
      restate them. This section holds only what is STACK-specific. -->
 
-- {{STYLE_RULE_1}}
-- {{STYLE_RULE_2}}
-- **No side effects in {{PURE_LAYER}}** — push all I/O to the edges.
-- **Enforcement**: `{{LINT_COMMAND}}` and `{{TYPECHECK_COMMAND}}` fail the build.
+- **Records are strict, frozen pydantic models** — `extra="forbid"`, so a misspelt field in an episode folder file fails loudly instead of passing (ADR-0001, the rejected tolerant reader).
+- **Every adapter sits behind a `Protocol`** its context owns, and a test passes a fake through it; no test calls a model, the network or GitHub.
+- **No side effects in a context's core — anything that is not an adapter** — push all I/O to the edges.
+- **Enforcement**: `uv run lint-imports` and `uv run pyright` fail the build.
 
 ## Architecture
 
@@ -85,11 +51,11 @@ that shape is what the gate reads.
      usually "see the context map in the glossary" — or `none — <reason>`
      while the project is one context. -->
 
-- **Boundaries**: {{ARCHITECTURE_BOUNDARIES}}
-- **Data access**: {{DATA_ACCESS_PATTERN}}
+- **Boundaries**: a context never imports another context's code; it reads the file that context wrote in the episode folder. The independence contract in `pyproject.toml` is that rule, and CI runs it.
+- **Data access**: the episode folder is the only store: one file per stage, written by that stage and read by the ones after it. No database.
 - **Names come from the glossary** — code, tests, commits, PR titles. A new term
   is added to the glossary in the *same* change that introduces it.
-- **Explicit non-goals**: {{REJECTED_PATTERNS}} — do not introduce them without
+- **Explicit non-goals**: a shared domain-model package, one LLM abstraction over the writer and the checker, a DI container, an event bus, a workflow engine, a database or repository pattern, a provider plugin registry (ADR-0001) — do not introduce them without
   a written decision record reversing this line.
 
 ## Test tiers
@@ -99,9 +65,9 @@ distinct signal; naming which one you ran is part of reporting a change.
 
 | Tier | Command | What it proves |
 | --- | --- | --- |
-| Unit / pure logic | `{{UNIT_TEST_COMMAND}}` | {{UNIT_TEST_SCOPE}} |
-| Integration | `{{INTEGRATION_TEST_COMMAND}}` | {{INTEGRATION_TEST_SCOPE}} |
-| End-to-end | `{{E2E_TEST_COMMAND}}` | {{E2E_TEST_SCOPE}} |
+| Unit / pure logic | `uv run pytest -q` | each context's pure functions and its stage through fakes at its Protocols |
+| Context contract | `uv run lint-imports` | the contexts still import nothing of one another |
+| Types | `uv run pyright` | strict types across every package; a real end-to-end run is the episode workflow, by hand, once it exists |
 | Docs gate | `scripts/check.sh` | the manual layer still describes reality |
 | Gate self-tests | `scripts/docs-conformance/test/` | the gate itself can still fail |
 
@@ -115,13 +81,13 @@ The line below is a decision made at stack-setup time, out loud, and it has
 exactly two honest forms: a named tool with its on-demand command, or an
 explicit `none — <the reason>`. Silence is neither.
 
-**Mutation decision**: {{MUTATION_DECISION}}
+**Mutation decision**: none — the packages hold no logic yet; `/housekeeping` reopens this once one context has real decisions in it.
 
 ## Infrastructure
 
-- **Everything as code**: {{INFRA_AS_CODE_POLICY}}
-- **All {{INFRA_TOOL}} invocations go through `{{INFRA_WRAPPER}}`** — {{INFRA_WRAPPER_REASON}}.
-- {{INFRA_DELIVERY_POLICY}}
+- **Everything as code**: every job is a GitHub Actions workflow in `.github/workflows/`; nothing is set up by clicking except the Actions secrets and branch protection, which the operator sets.
+- **All GitHub API invocations go through `src/podcaster/shell/`** — the Workflow shell is the one context that talks to GitHub, so a GitHub change touches one package (ADR-0001).
+- **Keys live in Actions secrets and in `~/.config/ai-podcaster/` on the operator's machine**, never in the repo, a log or a PR.
 
 ## Boundaries — what this repo is NOT
 
@@ -131,9 +97,9 @@ explicit `none — <the reason>`. Silence is neither.
 - **Not a place to fetch and execute remote code.** Never pipe the network into
   a shell. (The root states this as a hard rule; it is repeated here only as the
   boundary list's first member.)
-- **Not a place to add dependencies casually.** {{DEPENDENCY_POLICY}}
+- **Not a place to add dependencies casually.** A new runtime dependency names, in its PR, the job it serves and why the standard library does not; torch and its kin stay out of the default install.
 - **Not a place to bypass the gates.** `PUSH_WITHOUT_DOCS=1` is the documented
   escape hatch for `.githooks/pre-push`, and it prints a loud warning into the
   push output. It does not end the matter: a bypass only defers the failure to
   CI, where the same check runs again where reviewers can see it.
-- **Not a place to {{LOCAL_BOUNDARY}}**.
+- **Not a place to clone any voice but the operator's own, or publish an episode the operator has not merged**.

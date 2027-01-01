@@ -1,0 +1,37 @@
+name: CI
+
+# The stack's checks (constitution/local-engineering.md): the tests, the
+# strict type check and the import contract that keeps ADR-0001's contexts
+# apart. On a push to main it also runs the docs gate, which docs-gate.yml
+# runs on every pull request against the base's policy.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Tests, types and contexts
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install uv
+        run: pip install -q uv==0.14.0
+      - name: Install the project
+        run: uv sync --locked
+      - name: Tests
+        run: uv run pytest -q
+      - name: Types
+        run: uv run pyright
+      - name: Contexts stay apart
+        run: uv run lint-imports
+      - name: Docs gate
+        if: github.event_name == 'push'
+        run: sh scripts/check.sh

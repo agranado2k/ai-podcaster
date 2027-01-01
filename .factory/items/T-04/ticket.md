@@ -3,13 +3,14 @@ id: T-04
 type: ticket
 title: "Audio: voice, master, tag and sign the episode"
 parent: PRD-01
-stage: ready
+stage: build
 created: 2027-01-01
 updated: 2027-01-01
 deps: [T-01]
 priority: 3
 stages:
   - {stage: ready, at: 2027-01-01T22:19Z}
+  - {stage: build, at: 2027-01-01T23:31Z}
 tests:
   commit: "0bec5db7375a61705ced7c8c0b0c13062d02e5ee"
   by: "agranado"

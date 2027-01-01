@@ -21,6 +21,12 @@ def test_without_a_key_the_stage_stops_before_reading_anything(
 ) -> None:
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
 
+    class _NoFetch:
+        def fetch(self, url: str) -> str:
+            pytest.fail(f"fetched {url} before the key check")
+
+    monkeypatch.setattr("podcaster.editorial.fetcher.HttpFetcher", _NoFetch)
+
     status = main(["editorial", "script", "--date", "2027-01-04", "--folder", str(tmp_path)])
 
     assert status == 2

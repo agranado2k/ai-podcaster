@@ -3,7 +3,7 @@ id: T-01
 type: ticket
 title: "Project setup: Python skeleton, context contracts, CI and the public repository"
 parent: PRD-01
-stage: build
+stage: review
 created: 2027-01-01
 updated: 2027-01-01
 deps: []
@@ -11,6 +11,9 @@ priority: 3
 stages:
   - {stage: ready, at: 2027-01-01T22:19Z}
   - {stage: build, at: 2027-01-01T22:43Z}
+  - {stage: review, at: 2027-01-01T22:49Z}
+links:
+  pr: "#1"
 ---
 
 # T-01 · Project setup: Python skeleton, context contracts, CI and the public repository

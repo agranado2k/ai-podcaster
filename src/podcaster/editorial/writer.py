@@ -1,6 +1,6 @@
 """The writer port, and its Anthropic adapter: the original's text in, the raw reply out."""
 import os
-from typing import Protocol
+from typing import Any, Protocol
 
 WRITER_MODEL = "claude-opus-5-6"
 
@@ -36,14 +36,19 @@ def prompt(*, headline: str, source_url: str, original_text: str) -> str:
 
 
 class AnthropicWriter:
-    """The writer through the Anthropic API, the key read from `ANTHROPIC_API_KEY`."""
+    """The writer through the Anthropic API, the key read from `ANTHROPIC_API_KEY`.
 
-    def __init__(self, model: str = WRITER_MODEL) -> None:
-        import anthropic  # the live adapter alone needs the SDK
+    `client` stands in for the SDK's client; left out, one is made from the key.
+    """
 
-        if not os.environ.get("ANTHROPIC_API_KEY"):
-            raise RuntimeError("ANTHROPIC_API_KEY is not set")
-        self._client = anthropic.Anthropic()
+    def __init__(self, model: str = WRITER_MODEL, client: Any = None) -> None:
+        if client is None:
+            import anthropic  # the live adapter alone needs the SDK
+
+            if not os.environ.get("ANTHROPIC_API_KEY"):
+                raise RuntimeError("ANTHROPIC_API_KEY is not set")
+            client = anthropic.Anthropic()
+        self._client = client
         self._model = model
 
     def write(self, *, headline: str, source_url: str, original_text: str) -> str:

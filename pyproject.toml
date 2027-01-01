@@ -32,9 +32,6 @@ pythonVersion = "3.13"
 root = "tests/test_feed_acceptance.py"
 reportUnnecessaryIsInstance = false
 
-[[tool.pyright.executionEnvironments]]
-root = "."
-
 [tool.importlinter]
 root_package = "podcaster"
 

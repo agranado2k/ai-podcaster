@@ -109,7 +109,7 @@ R42. The watermark SHALL be inaudible at the level measured in P15: at least 25 
 
 ## 8. Testing Decisions
 
-Tests check detection and blocking, not the model. Seams (proposed, to confirm with the operator):
+Tests check detection and blocking, not the model. Seams (confirmed by the operator, 2027-01-01):
 
 1. **Mark and detect on the real model** with a 30-second clip: marked, re-encoded and unmarked.
    `suite` tier. Covers R36, R37, R41, R42.
@@ -138,8 +138,6 @@ Tests check detection and blocking, not the model. Seams (proposed, to confirm w
    Options: the standard runner; a larger runner; embedding chunks in parallel.
    Next step: a `/prototype` timing on a runner as the first ticket; it blocks the rest and may
    reopen this PRD.
-2. These seams are unconfirmed by the operator.
-   Next step: a question to the operator before tickets are cut.
 
 ## 12. Further Notes
 

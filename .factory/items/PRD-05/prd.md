@@ -131,6 +131,11 @@ R12. IF a publish job fails, THEN it SHALL open an alert issue, and the feed SHA
   and on the phone, so no new service or credential is added.
 - **The feed is rebuilt at publish from every published episode**, never edited in a pull request
   (PRD-01), which is what makes R2 and R4 hold.
+- **The operator starts runs by hand for now** (operator, 2027-01-01); the schedule (R1) is built
+  but its reliability is not measured in advance, so P8's delays are not needed.
+- **The merge is the only publishing gate**: no deployment-environment approval beside it
+  (operator, 2027-01-01).
+- **No outside check if GitHub itself is down** (operator, 2027-01-01): the gap is accepted.
 - **Kokoro runs on the runner** as the free last resort (D-01 P4: 0.5× real time on 2 cores; a
   4-core runner is expected to be faster [inference]).
 - **ElevenLabs on the Starter plan** covers fallback days (40,000 credits, about 15 episodes a month
@@ -138,8 +143,7 @@ R12. IF a publish job fails, THEN it SHALL open an alert issue, and the feed SHA
 
 ## 8. Testing Decisions
 
-Tests check what the operator sees: pull requests, issues and the feed. Seams (proposed, to confirm
-with the operator):
+Tests check what the operator sees: pull requests, issues and the feed. Seams (confirmed by the operator, 2027-01-01):
 
 1. **The voice chain with faked voices**: main works, main fails, two fail, all fail. `suite` tier.
    Covers R5–R7.
@@ -159,25 +163,13 @@ with the operator):
 - Publishing without the operator's merge — *later*, the operator's decision on the review record
   (D-01 Q1).
 - Transistor and the directories — *later*, when the show is listed.
-- A dead-man's switch outside GitHub — *later*; see Open Issues.
+- A dead-man's switch outside GitHub — *later*, if a missed morning goes unnoticed (operator chose
+  none, 2027-01-01).
 
 ## 11. Open Issues
 
-1. GitHub can start scheduled runs late or drop them (S-460); the spike's delay measurement (P8) was
-   not read before the spike repository is deleted.
-   Options: read P8's delays; run at 04:30 to leave margin; both.
-   Next step: read P8's run history as the first ticket, before the spike repository is deleted.
-2. If GitHub Actions is down, the heartbeat is down too, and no alert opens.
-   Options: an outside check (a free uptime service polling the feed); accept the gap.
-   Next step: a question to the operator.
-3. Whether the publish job should also need the operator's approval on a deployment environment,
-   as a second lock beside the merge (D-01 decisions, Q6 consequences).
-   Options: merge only (one click); merge plus environment approval (two).
-   Next step: a question to the operator; recommended: merge only, since only the operator can merge.
-4. Pages' 1 GB limit (PRD-01 Open Issue 3) arrives in about eight months of daily episodes.
+1. Pages' 1 GB limit (PRD-01 Open Issue 3) arrives in about eight months of daily episodes.
    Next step: a question to the operator before month six.
-5. These seams are unconfirmed by the operator.
-   Next step: a question to the operator before tickets are cut.
 
 ## 12. Further Notes
 

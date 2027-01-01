@@ -168,6 +168,10 @@ episode artifact; keys SHALL come from Actions secrets.
 - **Published MP3s live in the repository's Pages content**, not Git LFS (rejected, D-01 research
   §4) and not Actions artifacts, which expire. The audio preview in the pull request is an Actions
   artifact, public to signed-in GitHub users (D-01 decisions, Q6 consequences).
+- **The public repository is approved** (operator, 2027-01-01): an agent may create it and push
+  to it at the ticket that first needs it.
+- **The writer's key is in place**: the operator gave an Anthropic key, kept in
+  `~/.config/ai-podcaster/anthropic.key` locally and as an Actions secret in the repository.
 - **Three providers behind three ports**: the writer (Claude Opus 5.6 through the Anthropic API,
   research §4, about $10 a month), the voice (Gemini 3.8 Flash TTS, operator 2027-01-01), and
   later the checker (OpenAI, PRD-02). Each port has a fake for tests; the live adapters are the
@@ -231,17 +235,11 @@ P3, P12, P13) are reference, not code to copy.
 
 1. The language, the code's structure and its test tooling are not chosen.
    Options: Python (every spike, AudioSeal and Whisper are Python), or another stack.
-   Next step: a `/design-brief` ticket first, with the operator's yes; it blocks every other ticket.
-2. The writer needs an Anthropic API key, which the operator has not yet given.
-   Options: a key in `~/.config/ai-podcaster/anthropic.key` locally and an Actions secret; or
-   another writer from a provider other than OpenAI.
-   Next step: ask the operator when the live contract check (seam 5) is reached.
-3. GitHub Pages caps a site at 1 GB; at about 4 MB an episode that lasts about eight months.
+   Next step: `/design-brief`, comparing Python and Rust, started at the operator's request
+   (2027-01-01); it blocks every other ticket.
+2. GitHub Pages caps a site at 1 GB; at about 4 MB an episode that lasts about eight months.
    Options: move to Transistor before then; prune old episodes; an object store.
-   Next step: a question to the operator at PRD-05, or when the show is listed.
-4. Creating the public repository and pushing to it is an outward action.
-   Options: the operator creates it, or approves an agent creating it.
-   Next step: ask the operator at the ticket that first pushes.
+   Next step: a question to the operator, asked 2027-01-01.
 
 ## 12. Further Notes
 

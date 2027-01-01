@@ -104,8 +104,7 @@ R6. The summary SHALL never change a pull request or its labels.
 
 ## 8. Testing Decisions
 
-Tests check labels, replies and the summary's numbers. Seams (proposed, to confirm with the
-operator):
+Tests check labels, replies and the summary's numbers. Seams (confirmed by the operator, 2027-01-01):
 
 1. **Comment handling with a faked GitHub**: each of the five labels, no label, a label mid-comment.
    `suite` tier. Covers R1, R2.
@@ -125,12 +124,7 @@ operator):
   PRD (D-01 Q1).
 - Listener feedback and complaints — *later*; complaints already raise a law flag (PRD-03).
 
-## 11. Open Issues
-
-1. These seams are unconfirmed by the operator.
-   Next step: a question to the operator before tickets are cut.
-
-## 12. Further Notes
+## 11. Further Notes
 
 - Depends on PRD-01 (the review pull requests). It can be built any time after PRD-01, earlier than
   its place in the order if the operator wants the count to start sooner (D-01 Q9).

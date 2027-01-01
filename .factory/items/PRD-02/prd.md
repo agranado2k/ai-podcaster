@@ -158,7 +158,7 @@ R13. Each check SHALL log its cost in US dollars for the run.
 ## 8. Testing Decisions
 
 Tests check the statuses, tables and blocked merges the operator sees, not the checker's prompt.
-Seams (proposed, to confirm with the operator):
+Seams (confirmed by the operator, 2027-01-01):
 
 1. **The check stage with the checker faked**: recorded replies for all-supported, one
    contradicted, an API failure and a reply outside the schema; assert each status and table.
@@ -193,9 +193,6 @@ Prior art: D-01's `p9_checker.py` spike and its key (reference, not code to copy
 1. The Whisper model size and its time on a GitHub runner are unmeasured.
    Options: tiny, base or small; measured on an 8-minute episode.
    Next step: a `/prototype` spike as the first ticket; it shapes the audio-check ticket.
-2. These seams are unconfirmed by the operator.
-   Options: as listed in §8, or changed.
-   Next step: a question to the operator before tickets are cut.
 
 ## 12. Further Notes
 

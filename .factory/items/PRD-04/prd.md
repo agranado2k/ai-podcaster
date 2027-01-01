@@ -137,13 +137,20 @@ the intake keeps for that date (R22–R31), in place of TLDR AI's first allowlis
 - **Ranking is the writer's**, asked to rank the kept stories for a tech-curious listener with a
   reason each; the reasons are what the pull request shows for dropped stories. A rule-based rank is
   an alternative if the review record shows the writer ranking badly.
+- **How each blog is read**, from a check on 2027-01-01 (D-01 decisions): an RSS feed for OpenAI,
+  Google DeepMind, the Google AI blog and Google Research, Microsoft Research, Mistral and Hugging
+  Face, all answering 200 with dated items; the dated index page for Anthropic, Meta AI and
+  DeepSeek, which publish no feed (Meta's newest post was July 2026); **xAI refuses automated
+  reading** (403), so it is listed but skipped, and the pull request names it, until it offers a
+  feed. OpenAI's and Microsoft's feeds are large (about 900 and 440 KB), so the intake sends
+  conditional requests.
 - **The allowlist and the lab list are separate files**: the lab list says where to look, the
   allowlist says which sites may be cited.
 
 ## 8. Testing Decisions
 
 Tests check the episode the operator and listener get: the stories, their count and order, the
-length, the chapters and the notes. Seams (proposed, to confirm with the operator):
+length, the chapters and the notes. Seams (confirmed by the operator, 2027-01-01):
 
 1. **The intake with recorded feeds**: a TLDR issue and nine recorded blog feeds, with duplicates,
    paywalled and off-list items, and one unreadable feed. `suite` tier. Covers R22–R26, R31.
@@ -167,15 +174,9 @@ length, the chapters and the notes. Seams (proposed, to confirm with the operato
 
 ## 11. Open Issues
 
-1. Which of the nine blogs have a readable feed is unknown; xAI and DeepSeek mostly announce on X
-   and GitHub.
-   Options: an RSS feed, a sitemap, or the blog's index page; recorded as missing when none works.
-   Next step: a `/prototype` spike of each blog as the first ticket; it shapes the intake tickets.
-2. Merging "the same event" across differently worded items may be unreliable.
+1. Merging "the same event" across differently worded items may be unreliable.
    Options: same canonical URL only; or the writer judging sameness; or both.
-   Next step: measured in the intake spike on a week of recorded items.
-3. These seams are unconfirmed by the operator.
-   Next step: a question to the operator before tickets are cut.
+   Next step: measured by the first intake ticket on a week of recorded items.
 
 ## 12. Further Notes
 

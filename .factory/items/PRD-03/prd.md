@@ -159,6 +159,9 @@ R17. The rules file SHALL be loadable as an agent skill in this repository.
   the status re-evaluates on every edit of the body, and git and GitHub keep who ticked what and when.
 - **The rules file cites its sources**: each rule names the official text it rests on and the D-01
   source id (research.md §2.7–§2.8), and the watch list is the set of those texts.
+- **The seeded law set is the operator's**: the operator writes a few invented cases, at least
+  one per flag category, and an OpenAI model reviews them for coverage and realism before they
+  become test data (operator, 2027-01-01). Invented names only.
 - **The watch compares normalised text**, not raw HTML, so layout changes do not raise issues; the
   issue shows the changed passages as data.
 
@@ -194,12 +197,6 @@ confirm with the operator):
 
 ## 11. Open Issues
 
-1. The seeded law set does not exist.
-   Options: invent one case per category, as P9 did for facts.
-   Next step: the first ticket writes it, with invented names only.
-2. These seams are unconfirmed by the operator.
-   Options: as listed in §8, or changed.
-   Next step: a question to the operator before tickets are cut.
 
 ## 12. Further Notes
 

@@ -10,6 +10,10 @@ deps: [T-01]
 priority: 3
 stages:
   - {stage: ready, at: 2027-01-01T22:19Z}
+tests:
+  commit: "9359c6e39e0233ec098b91d35a1f6cfd5efcd455"
+  by: "agranado"
+  at: 2027-01-01T23:25Z
 ---
 
 # T-03 · Editorial: one TLDR story to a validated script
@@ -50,3 +54,12 @@ Confidence: high
 Label: ready-for-agent
 Risk: low
 Risk-confidence: medium
+Accept-test: R1 tests/test_editorial_script_stage.py::test_intake_takes_the_first_story_whose_original_is_on_the_allowlist
+Accept-test: R2 tests/test_editorial_script_stage.py::test_a_day_with_no_issue_stops_without_a_script
+Accept-test: R2 tests/test_editorial_script_stage.py::test_an_issue_with_no_usable_original_stops_and_logs_each_story_skipped
+Accept-test: R3 tests/test_editorial_script_stage.py::test_the_writer_is_given_the_original_text_and_never_the_tldr_summary
+Accept-test: R4 tests/test_editorial_script_stage.py::test_every_story_sentence_in_the_script_names_its_source
+Accept-test: R5 tests/test_editorial_script_stage.py::test_the_script_opens_with_the_spoken_ai_notice
+Accept-test: R5 tests/test_editorial_script_stage.py::test_the_intro_after_the_notice_names_the_day_covered
+Accept-test: R6 tests/test_editorial_script_stage.py::test_a_reply_with_a_sentence_missing_its_source_stops_without_a_script
+Accept-test: R6 tests/test_editorial_script_stage.py::test_a_reply_that_is_not_a_script_stops_without_a_script

@@ -12,6 +12,12 @@ CONTEXTS = {
 }
 
 
+def write_feed(args: argparse.Namespace) -> None:
+    from podcaster.publishing import build_feed
+
+    args.out.write_bytes(build_feed(args.episodes))
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="podcaster", description=__doc__)
     sub = parser.add_subparsers(dest="context", metavar="<context>")
@@ -20,11 +26,11 @@ def main(argv: list[str] | None = None) -> int:
     feed = publishing.add_parser("feed", help="write feed.xml from the episode folders")
     feed.add_argument("episodes", type=Path, help="the directory of episode folders")
     feed.add_argument("--out", type=Path, required=True, help="where to write feed.xml")
+    feed.set_defaults(run=write_feed)
     args = parser.parse_args(argv)
-    if args.context == "publishing" and args.stage == "feed":
-        from podcaster.publishing import build_feed
-
-        args.out.write_bytes(build_feed(args.episodes))
+    run = getattr(args, "run", None)
+    if run is not None:
+        run(args)
     elif args.context is None:
         parser.print_help()
     return 0

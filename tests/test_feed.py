@@ -87,3 +87,8 @@ def test_a_folder_name_with_xml_characters_is_escaped_in_the_item(tmp_path: Path
     assert item is not None
     assert item.findtext("guid") == "a&b<c"
     assert item.findtext("title") == "Episode a&b<c"
+
+
+def test_a_missing_episodes_directory_fails_loudly(tmp_path: Path) -> None:
+    with pytest.raises(FileNotFoundError):
+        build_feed(tmp_path / "missing")

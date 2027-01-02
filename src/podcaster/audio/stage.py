@@ -1,6 +1,5 @@
 """`podcaster audio finish`: from the folder's `script.json` to its signed `episode.mp3` and
 `audio.json` — voice, master, tag, sign, in that order (PRD-01 R7-R10)."""
-import subprocess
 import tempfile
 from datetime import date
 from pathlib import Path
@@ -8,12 +7,14 @@ from pathlib import Path
 from pydantic import BaseModel, ConfigDict
 
 from podcaster.audio.finishing import (
+    C2paSigning,
     EpisodeTags,
+    FfmpegMastering,
+    FfmpegTagging,
+    Mastering,
     SigningCredentials,
-    master,
-    measure,
-    sign,
-    tag,
+    Signing,
+    Tagging,
 )
 from podcaster.audio.script import read_script
 from podcaster.audio.voice import Voice
@@ -39,14 +40,20 @@ class AudioRecord(BaseModel):
     signed: bool
 
 
-def _duration(audio: Path) -> float:
-    return float(subprocess.run(
-        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(audio)],
-        capture_output=True, text=True, check=True,
-    ).stdout.strip())
+_MASTERING = FfmpegMastering()
+_TAGGING = FfmpegTagging()
+_SIGNING = C2paSigning()
 
 
-def finish(folder: Path, voice: Voice, credentials: SigningCredentials) -> AudioRecord:
+def finish(
+    folder: Path,
+    voice: Voice,
+    credentials: SigningCredentials,
+    *,
+    mastering: Mastering = _MASTERING,
+    tagging: Tagging = _TAGGING,
+    signing: Signing = _SIGNING,
+) -> AudioRecord:
     """Voice the folder's script, master it, tag it and sign it into `episode.mp3`, then write
     `audio.json`. The voice's own audio is the signature's parent ingredient, so a manifest the
     voice signed is kept; it is not left in the folder."""
@@ -57,17 +64,17 @@ def finish(folder: Path, voice: Voice, credentials: SigningCredentials) -> Audio
         voiced = Path(work) / "voice.wav"
         voiced.write_bytes(voice.speak(script.spoken_text()))
         staged = Path(work) / EPISODE_FILE
-        master(voiced.read_bytes(), staged)
-        tag(staged, tags)
-        loudness = measure(staged)
-        sign(staged, credentials, parent=voiced)
+        mastering.master(voiced.read_bytes(), staged)
+        tagging.tag(staged, tags)
+        loudness = mastering.measure(staged)
+        signing.sign(staged, credentials, parent=voiced)
         record = AudioRecord(
             episode=EPISODE_FILE,
             day=script.day,
             title=tags.title,
             show=tags.show,
             voice=voice.name,
-            duration_seconds=round(_duration(staged), 3),
+            duration_seconds=round(mastering.duration(staged), 3),
             integrated_lufs=loudness.integrated_lufs,
             true_peak_dbtp=loudness.true_peak_dbtp,
             signed=True,

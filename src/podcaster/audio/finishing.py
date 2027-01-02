@@ -11,6 +11,7 @@ import subprocess
 import tempfile
 from datetime import date
 from pathlib import Path
+from typing import Protocol
 
 from pydantic import BaseModel, ConfigDict
 
@@ -182,3 +183,64 @@ def sign(mp3: Path, credentials: SigningCredentials, *, parent: Path | None = No
         if run.returncode != 0:
             raise SigningError(f"c2patool exited {run.returncode}: {run.stderr.strip()[-500:]}")
         shutil.move(signed, mp3)
+
+
+def duration(audio: Path) -> float:
+    """An audio file's duration in seconds, as ffprobe reads it."""
+    return float(subprocess.run(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(audio)],
+        capture_output=True, text=True, check=True,
+    ).stdout.strip())
+
+
+class Mastering(Protocol):
+    """Audio's mastering port (R8): the gain and limiter, and the measurements the record keeps."""
+
+    def master(self, voiced: bytes, out: Path) -> None: ...
+
+    def measure(self, audio: Path) -> Loudness: ...
+
+    def duration(self, audio: Path) -> float: ...
+
+
+class Tagging(Protocol):
+    """Audio's tagging port (R9)."""
+
+    def tag(self, mp3: Path, tags: EpisodeTags) -> None: ...
+
+
+class Signing(Protocol):
+    """Audio's signing port (R10)."""
+
+    def sign(
+        self, mp3: Path, credentials: SigningCredentials, *, parent: Path | None = None
+    ) -> None: ...
+
+
+class FfmpegMastering:
+    """The mastering port over ffmpeg and ffprobe."""
+
+    def master(self, voiced: bytes, out: Path) -> None:
+        master(voiced, out)
+
+    def measure(self, audio: Path) -> Loudness:
+        return measure(audio)
+
+    def duration(self, audio: Path) -> float:
+        return duration(audio)
+
+
+class FfmpegTagging:
+    """The tagging port over ffmpeg."""
+
+    def tag(self, mp3: Path, tags: EpisodeTags) -> None:
+        tag(mp3, tags)
+
+
+class C2paSigning:
+    """The signing port over the pinned c2patool."""
+
+    def sign(
+        self, mp3: Path, credentials: SigningCredentials, *, parent: Path | None = None
+    ) -> None:
+        sign(mp3, credentials, parent=parent)

@@ -191,3 +191,69 @@ def test_a_quiet_voice_with_sharp_peaks_is_still_mastered_to_minus_16_lufs_under
 
     loudness = measure(mastered)
     assert -16.5 <= loudness.integrated_lufs <= -15.5 and loudness.true_peak_dbtp <= -2.0, loudness
+
+
+class _FakeFinishing:
+    """Mastering, tagging and signing in one fake: it records each call and writes stand-in bytes."""
+
+    def __init__(self) -> None:
+        self.calls: list[tuple[str, Any]] = []
+
+    def master(self, voiced: bytes, out: Path) -> None:
+        self.calls.append(("master", voiced))
+        out.write_bytes(b"mastered")
+
+    def measure(self, audio: Path) -> Any:
+        from podcaster.audio import Loudness
+
+        self.calls.append(("measure", audio.read_bytes()))
+        return Loudness(integrated_lufs=-16.1, true_peak_dbtp=-2.4)
+
+    def duration(self, audio: Path) -> float:
+        return 8.0
+
+    def tag(self, mp3: Path, tags: Any) -> None:
+        self.calls.append(("tag", tags.title))
+        mp3.write_bytes(mp3.read_bytes() + b"+tagged")
+
+    def sign(self, mp3: Path, credentials: Any, *, parent: Path | None = None) -> None:
+        self.calls.append(("sign", parent.read_bytes() if parent else None))
+        mp3.write_bytes(mp3.read_bytes() + b"+signed")
+
+
+class _FakeVoice:
+    name = "fake"
+
+    def speak(self, text: str) -> bytes:
+        return b"RIFF the voice's own audio"
+
+
+def test_finish_voices_masters_tags_then_signs_with_the_voices_audio_as_parent_through_its_seams(
+    tmp_path: Path,
+) -> None:
+    from podcaster.audio import SigningCredentials
+    from podcaster.audio.stage import finish
+
+    folder = tmp_path / "2026-12-31"
+    _write_script(folder, {"sentences": [{"text": NOTICE, "source": ISSUE_URL}]})
+    fake = _FakeFinishing()
+    credentials = SigningCredentials(certificate=tmp_path / "c.pem", private_key=tmp_path / "k.pem")
+
+    record = finish(
+        folder, _FakeVoice(), credentials, mastering=fake, tagging=fake, signing=fake
+    )
+
+    assert (
+        fake.calls,
+        (folder / "episode.mp3").read_bytes(),
+        json.loads((folder / "audio.json").read_text()),
+    ) == (
+        [
+            ("master", b"RIFF the voice's own audio"),
+            ("tag", "Episode 2026-12-31"),
+            ("measure", b"mastered+tagged"),
+            ("sign", b"RIFF the voice's own audio"),
+        ],
+        b"mastered+tagged+signed",
+        record.model_dump(mode="json"),
+    )

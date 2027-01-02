@@ -63,9 +63,10 @@ def finish(
     episode = folder / EPISODE_FILE
     with tempfile.TemporaryDirectory(dir=folder, prefix=".audio-") as work:
         voiced = Path(work) / "voice.wav"
-        voiced.write_bytes(voice.speak(script.spoken_text()))
+        spoken = voice.speak(script.spoken_text())
+        voiced.write_bytes(spoken)
         staged = Path(work) / EPISODE_FILE
-        mastering.master(voiced.read_bytes(), staged)
+        mastering.master(spoken, staged)
         tagging.tag(staged, tags)
         loudness = mastering.measure(staged)
         signing.sign(staged, credentials, parent=voiced)

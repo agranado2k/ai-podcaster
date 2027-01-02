@@ -43,16 +43,17 @@ class Script(BaseModel):
 def read_script(folder: Path) -> Script:
     """Read `script.json` from the episode folder. The day covered is the script's own `day`,
     else the folder's name, which is that day in ISO form."""
+    path = folder / "script.json"
     try:
-        parsed = _ScriptFile.model_validate_json((folder / "script.json").read_bytes())
+        parsed = _ScriptFile.model_validate_json(path.read_bytes())
     except ValidationError as error:
-        raise ValueError(f"{folder / 'script.json'} is not a script: {error}") from error
+        raise ValueError(f"{path} is not a script: {error}") from error
     if parsed.day is not None:
         return Script(day=parsed.day, sentences=parsed.sentences)
     try:
         day = date.fromisoformat(folder.name)
     except ValueError as error:
         raise ValueError(
-            f"{folder / 'script.json'} names no day, and the folder name {folder.name!r} is not one"
+            f"{path} names no day, and the folder name {folder.name!r} is not one"
         ) from error
     return Script(day=day, sentences=parsed.sentences)

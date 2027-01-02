@@ -18,6 +18,10 @@ DEFAULT_KEY_FILE = Path.home() / ".config" / "ai-podcaster" / "gemini.key"
 
 Transport = Callable[[str, dict[str, str], bytes], bytes]
 
+_REQUEST_TIMEOUT_SECONDS = 300
+# The PCM rate Gemini TTS answers at when its mime type names none.
+_GEMINI_PCM_RATE = 24000
+
 
 class VoiceError(RuntimeError):
     """The voice could not speak; the message says why, and never holds the key."""
@@ -48,7 +52,7 @@ class ToneVoice:
 
 def _https_post(url: str, headers: dict[str, str], body: bytes) -> bytes:
     request = urllib.request.Request(url, data=body, headers=headers, method="POST")
-    with urllib.request.urlopen(request, timeout=300) as response:  # noqa: S310 — fixed https URL
+    with urllib.request.urlopen(request, timeout=_REQUEST_TIMEOUT_SECONDS) as response:  # noqa: S310 — fixed https URL
         return response.read()
 
 
@@ -112,7 +116,7 @@ def _audio_from_reply(reply: dict[str, Any]) -> bytes:
                 return audio
             rate = next(
                 (int(p.split("=", 1)[1]) for p in mime.split(";") if p.strip().startswith("rate=")),
-                24000,
+                _GEMINI_PCM_RATE,
             )
             return _wav(audio, rate=rate)
     reasons = [c.get("finishReason") for c in reply.get("candidates", [])]

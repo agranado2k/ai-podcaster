@@ -49,10 +49,6 @@ def _render_args(source: Path, gain_db: float, out: Path) -> list[str]:
     ]
 
 
-def _render(source: Path, gain_db: float, out: Path) -> None:
-    _ffmpeg(*_render_args(source, gain_db, out))
-
-
 def master(voiced: bytes, out: Path) -> None:
     """Master the voice's audio into an MP3 at `out` (R8): a gain to −16 LUFS integrated and a
     true-peak limiter, the gain corrected from the encoded MP3's own measurement until it lands
@@ -62,7 +58,7 @@ def master(voiced: bytes, out: Path) -> None:
         source.write_bytes(voiced)
         gain = TARGET_LUFS - measure(source, input_format="wav").integrated_lufs
         for _ in range(_RENDERS):
-            _render(source, gain, out)
+            _ffmpeg(*_render_args(source, gain, out))
             miss = TARGET_LUFS - measure(out).integrated_lufs
             if abs(miss) <= _LOUDNESS_TOLERANCE:
                 return

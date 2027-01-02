@@ -92,9 +92,9 @@ def _wav(pcm: bytes, *, rate: int, channels: int = 1, bits: int = 16) -> bytes:
 class GeminiVoice:
     """Gemini 3.8 Flash TTS, voice Charon: the whole script in one request (D-01 spike P12)."""
 
-    name = "gemini-3.8-flash-tts/Charon"
     model = "gemini-3.8-flash-tts"
     voice = "Charon"
+    name = f"{model}/{voice}"
     direction = "Read this as a calm, clear British newsreader:\n\n"
 
     def __init__(self, *, api_key: str, transport: Transport = _https_post) -> None:

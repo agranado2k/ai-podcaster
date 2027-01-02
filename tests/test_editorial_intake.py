@@ -44,7 +44,11 @@ def test_the_issue_is_found_by_its_publication_date() -> None:
     feed = _fixture("tldr-ai-rss.xml")
 
     assert issue_url(feed, date(2026, 12, 31)) == "https://tldr.tech/ai/2026-12-31"
-    assert issue_url(feed, date(2027, 1, 1)) is None
+
+
+# episode/R2: a day the feed does not list has no issue.
+def test_a_day_the_feed_does_not_list_has_no_issue_url() -> None:
+    assert issue_url(_fixture("tldr-ai-rss.xml"), date(2027, 1, 1)) is None
 
 
 # episode/R1: the issue's stories are TLDR's own tagged links, in order, tracking removed.

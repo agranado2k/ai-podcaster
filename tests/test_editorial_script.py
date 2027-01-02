@@ -31,6 +31,12 @@ def test_the_notice_comes_first_and_the_intro_second() -> None:
 
     assert [s.text for s in script.sentences[:2]] == [SPOKEN_AI_NOTICE, intro(DAY)]
     assert "4 January 2027" in script.sentences[1].text
+
+
+# episode/R5: the script records the day it covers.
+def test_the_script_records_the_day_it_covers() -> None:
+    script = _script(_reply({"text": "A lab launched a model.", "source": ORIGINAL}))
+
     assert script.day == DAY
 
 

@@ -28,8 +28,7 @@ def script_stage(
     except (NoStory, WriterFailed, ScriptRefused) as reason:
         log.warning("stopped without a script: %s", reason)
         return 1
-    (episode_folder / "script.json").write_text(
-        script.model_dump_json(indent=2) + "\n", encoding="utf-8"
-    )
-    log.info("wrote %s", episode_folder / "script.json")
+    path = episode_folder / "script.json"
+    path.write_text(script.model_dump_json(indent=2) + "\n", encoding="utf-8")
+    log.info("wrote %s", path)
     return 0

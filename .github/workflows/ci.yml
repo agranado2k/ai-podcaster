@@ -31,6 +31,7 @@ jobs:
       # c2patool 0.27.23 for the signing tests (PRD-01 R10): the release asset, checked
       # against a pinned SHA-256 before it is unpacked, never piped into a shell.
       - name: Install c2patool
+        shell: bash
         env:
           C2PATOOL_URL: https://github.com/contentauth/c2pa-rs/releases/download/c2patool-v0.27.23/c2patool-v0.27.23-x86_64-unknown-linux-gnu.tar.gz
           C2PATOOL_SHA256: 7b8a09f85eeb4c8fe96ce00ffb6985209ebbb05fc39d6c13224a8b33547ba2a4

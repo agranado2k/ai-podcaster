@@ -307,7 +307,11 @@ class _FakeFinishing:
 class _FakeVoice:
     name = "fake"
 
+    def __init__(self) -> None:
+        self.heard: list[str] = []
+
     def speak(self, text: str) -> bytes:
+        self.heard.append(text)
         return b"RIFF the voice's own audio"
 
 
@@ -470,3 +474,20 @@ def test_the_tag_arguments_write_id3v2_4_title_date_show_and_the_ai_notice_over_
         "-metadata", f"comment={AI_NOTICE}",
         "out.mp3",
     ]
+
+
+def test_finish_hands_the_voice_the_scripts_sentences_in_order_as_one_text(tmp_path: Path) -> None:
+    from podcaster.audio import SigningCredentials
+    from podcaster.audio.stage import finish
+
+    folder = tmp_path / "2026-12-31"
+    _write_script(folder, {"sentences": [
+        {"text": NOTICE, "source": ISSUE_URL},
+        {"text": "An open-weights model arrived today.", "source": STORY_URL},
+    ]})
+    voice, fake = _FakeVoice(), _FakeFinishing()
+    credentials = SigningCredentials(certificate=tmp_path / "c.pem", private_key=tmp_path / "k.pem")
+
+    finish(folder, voice, credentials, mastering=fake, tagging=fake, signing=fake)
+
+    assert voice.heard == [f"{NOTICE} An open-weights model arrived today."]

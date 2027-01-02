@@ -59,6 +59,13 @@ def test_the_issue_lists_its_stories_in_order_without_sponsors() -> None:
     assert stories[1].headline == "An open-weights model arrives (4 minute read)"
 
 
+# episode/R1: only tracking parameters are removed from a story's URL.
+def test_a_story_url_keeps_its_parameters_that_are_not_tracking() -> None:
+    page = '<a href="https://a.example/x?id=7&utm_source=tldrai&utm_medium=email">A story</a>'
+
+    assert [s.url for s in issue_stories(page)] == ["https://a.example/x?id=7"]
+
+
 # episode/R3: the original's text is its article's paragraphs, never the page's navigation.
 def test_the_original_text_is_the_article_body() -> None:
     text = article_text(_fixture("original-open-weights-model.html"))

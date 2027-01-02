@@ -84,8 +84,22 @@ page of explanation, that page is an ADR and the entry points at it.
 
 - **voice** — the text-to-speech provider that reads the script: Gemini,
   then ElevenLabs, then Kokoro. Port. Ref: PRD-01, PRD-05.
+- **tone voice** — the voice port's fake: a generated tone in place of speech,
+  for tests and dry runs (`PODCASTER_VOICE=tone`). Ref: PRD-01 R7.
 - **mastering** — loudness to −16 LUFS with a limiter. Ref: PRD-01 R8.
 - **watermark** — the AudioSeal mark in the sound itself. Ref: PRD-06.
+- **signature** — the C2PA manifest on the episode MP3, signed with the
+  project's signing certificate; the voice's own audio is its parent
+  ingredient. Ref: PRD-01 R10.
+  - _Avoid_: watermark (that is in the sound; the signature is beside it).
+- **signing certificate** — the leaf certificate the signature is made with,
+  issued by the project's own CA, whose key stays offline. Ref: PRD-01 R10.
+- **tags** — the episode MP3's ID3 tags: title, day covered, show name and
+  the AI-disclosure comment. Ref: PRD-01 R9.
+- **audio record** — `audio.json`, what Audio made, for the gates and
+  Publishing to read. Ref: PRD-01 R7-R10.
+- **finish** — Audio's stage, `podcaster audio finish`: voice, master, tag and
+  sign the script into the episode MP3 and the audio record. Ref: PRD-01 R7-R10.
 
 ## Publishing
 

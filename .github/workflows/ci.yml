@@ -26,6 +26,22 @@ jobs:
         run: pip install -q uv==0.14.0
       - name: Install the project
         run: uv sync --locked
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      # c2patool 0.27.23 for the signing tests (PRD-01 R10): the release asset, checked
+      # against a pinned SHA-256 before it is unpacked, never piped into a shell.
+      - name: Install c2patool
+        shell: bash
+        env:
+          C2PATOOL_URL: https://github.com/contentauth/c2pa-rs/releases/download/c2patool-v0.27.23/c2patool-v0.27.23-x86_64-unknown-linux-gnu.tar.gz
+          C2PATOOL_SHA256: 7b8a09f85eeb4c8fe96ce00ffb6985209ebbb05fc39d6c13224a8b33547ba2a4
+        run: |
+          dir="$RUNNER_TEMP/c2patool"
+          mkdir -p "$dir"
+          curl -fsSL -o "$dir/c2patool.tar.gz" "$C2PATOOL_URL"
+          echo "$C2PATOOL_SHA256  $dir/c2patool.tar.gz" | sha256sum -c -
+          tar -xzf "$dir/c2patool.tar.gz" -C "$dir" c2patool/c2patool
+          echo "C2PATOOL=$dir/c2patool/c2patool" >> "$GITHUB_ENV"
       - name: Tests
         run: uv run pytest -q
       - name: Types

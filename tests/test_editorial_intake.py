@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 
 from podcaster.editorial.intake import (
+    TLDR_AI_FEED,
     NoStory,
     article_text,
     issue_stories,
@@ -104,16 +105,13 @@ class _Pages:
         return self.pages[url]
 
 
-_FEED = "https://tldr.tech/api/rss/ai"
-
-
 # episode/R2: a day with no issue stops intake, naming the day, before any issue page is read.
 def test_a_day_with_no_issue_is_no_story() -> None:
-    pages = _Pages({_FEED: _fixture("tldr-ai-rss.xml")})
+    pages = _Pages({TLDR_AI_FEED: _fixture("tldr-ai-rss.xml")})
 
     with pytest.raises(NoStory, match="no issue for 2027-01-01"):
         take_story(date(2027, 1, 1), pages, frozenset({"example.org"}))
-    assert pages.read == [_FEED]
+    assert pages.read == [TLDR_AI_FEED]
 
 
 # episode/R2: an original with no readable text is skipped like an unreadable one.
@@ -122,7 +120,7 @@ def test_an_original_with_no_text_is_skipped(caplog: pytest.LogCaptureFixture) -
     issue = '<a href="https://a.example.org/x?utm_source=tldrai">A story</a>'
     pages = _Pages(
         {
-            _FEED: _fixture("tldr-ai-rss.xml"),
+            TLDR_AI_FEED: _fixture("tldr-ai-rss.xml"),
             "https://tldr.tech/ai/2026-12-31": issue,
             "https://a.example.org/x": "<html><body></body></html>",
         }

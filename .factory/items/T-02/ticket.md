@@ -3,17 +3,21 @@ id: T-02
 type: ticket
 title: Feed rebuild from published episode folders
 parent: PRD-01
-stage: ready
+stage: review
 created: 2027-01-01
 updated: 2027-01-01
 deps: [T-01]
 priority: 3
 stages:
   - {stage: ready, at: 2027-01-01T22:19Z}
+  - {stage: build, at: 2027-01-01T23:27Z}
+  - {stage: review, at: 2027-01-01T23:33Z}
 tests:
   commit: "31bf82b28f868e89be3d0ed1fa0b240e04a2eb2e"
   by: "agranado"
   at: 2027-01-01T23:24Z
+links:
+  pr: "#5"
 ---
 
 # T-02 · Feed rebuild from published episode folders

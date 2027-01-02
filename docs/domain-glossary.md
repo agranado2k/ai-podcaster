@@ -92,6 +92,12 @@ page of explanation, that page is an ADR and the entry points at it.
   - _Avoid_: watermark (that is in the sound; the signature is beside it).
 - **signing certificate** — the leaf certificate the signature is made with,
   issued by the project's own CA, whose key stays offline. Ref: PRD-01 R10.
+- **tags** — the episode MP3's ID3 tags: title, day covered, show name and
+  the AI-disclosure comment. Ref: PRD-01 R9.
+- **audio record** — `audio.json`, what Audio made, for the gates and
+  Publishing to read. Ref: PRD-01 R7-R10.
+- **finish** — Audio's stage, `podcaster audio finish`: voice, master, tag and
+  sign the script into the episode MP3 and the audio record. Ref: PRD-01 R7-R10.
 
 ## Publishing
 

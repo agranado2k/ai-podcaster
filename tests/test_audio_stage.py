@@ -447,3 +447,26 @@ def test_the_finish_command_exits_1_naming_what_is_missing_when_it_cannot_sign(
     )
 
     assert (run.returncode, "PODCASTER_SIGNING_CERT" in run.stderr, run.stdout) == (1, True, "")
+
+
+def test_the_tag_arguments_write_id3v2_4_title_date_show_and_the_ai_notice_over_a_copied_stream(
+) -> None:
+    from podcaster.audio import AI_NOTICE, EpisodeTags
+    from podcaster.audio import finishing
+
+    args = finishing._tag_args(  # pyright: ignore[reportPrivateUsage]
+        Path("in.mp3"),
+        EpisodeTags(title="Episode 2026-12-31", day=date(2026, 12, 31), show="ai-podcaster"),
+        Path("out.mp3"),
+    )
+
+    assert args == [
+        "-v", "error", "-y", "-i", "in.mp3", "-map", "0:a", "-c", "copy",
+        "-map_metadata", "-1", "-id3v2_version", "4",
+        "-metadata", "title=Episode 2026-12-31",
+        "-metadata", "date=2026-12-31",
+        "-metadata", "album=ai-podcaster",
+        "-metadata", "artist=ai-podcaster",
+        "-metadata", f"comment={AI_NOTICE}",
+        "out.mp3",
+    ]

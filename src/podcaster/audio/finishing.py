@@ -38,15 +38,19 @@ def _last_json_object(text: str) -> dict[str, str]:
     return json.loads(text[text.rindex("{") : text.rindex("}") + 1])
 
 
-def _render(source: Path, gain_db: float, out: Path) -> None:
+def _render_args(source: Path, gain_db: float, out: Path) -> list[str]:
     chain = (
         f"aresample=192000,volume={gain_db:.2f}dB,"
         f"alimiter=limit={_LIMIT:.4f}:level=false:attack=1:release=50,aresample=44100"
     )
-    _ffmpeg(
+    return [
         "-v", "error", "-y", "-i", str(source), "-af", chain,
         "-ac", "1", "-c:a", "libmp3lame", "-b:a", "128k", str(out),
-    )
+    ]
+
+
+def _render(source: Path, gain_db: float, out: Path) -> None:
+    _ffmpeg(*_render_args(source, gain_db, out))
 
 
 def master(voiced: bytes, out: Path) -> None:
@@ -93,20 +97,24 @@ class EpisodeTags(BaseModel):
     show: str
 
 
+def _tag_args(mp3: Path, tags: EpisodeTags, tagged: Path) -> list[str]:
+    return [
+        "-v", "error", "-y", "-i", str(mp3), "-map", "0:a", "-c", "copy",
+        "-map_metadata", "-1", "-id3v2_version", "4",
+        "-metadata", f"title={tags.title}",
+        "-metadata", f"date={tags.day.isoformat()}",
+        "-metadata", f"album={tags.show}",
+        "-metadata", f"artist={tags.show}",
+        "-metadata", f"comment={AI_NOTICE}",
+        str(tagged),
+    ]
+
+
 def tag(mp3: Path, tags: EpisodeTags) -> None:
     """Write the episode's ID3 tags into `mp3`, in place, the audio itself copied untouched."""
     tagged = mp3.with_name(f".{mp3.name}.tagged.mp3")
     try:
-        _ffmpeg(
-            "-v", "error", "-y", "-i", str(mp3), "-map", "0:a", "-c", "copy",
-            "-map_metadata", "-1", "-id3v2_version", "4",
-            "-metadata", f"title={tags.title}",
-            "-metadata", f"date={tags.day.isoformat()}",
-            "-metadata", f"album={tags.show}",
-            "-metadata", f"artist={tags.show}",
-            "-metadata", f"comment={AI_NOTICE}",
-            str(tagged),
-        )
+        _ffmpeg(*_tag_args(mp3, tags, tagged))
         tagged.replace(mp3)
     finally:
         tagged.unlink(missing_ok=True)

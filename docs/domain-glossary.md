@@ -84,6 +84,8 @@ page of explanation, that page is an ADR and the entry points at it.
 
 - **voice** — the text-to-speech provider that reads the script: Gemini,
   then ElevenLabs, then Kokoro. Port. Ref: PRD-01, PRD-05.
+- **tone voice** — the voice port's fake: a generated tone in place of speech,
+  for tests and dry runs (`PODCASTER_VOICE=tone`). Ref: PRD-01 R7.
 - **mastering** — loudness to −16 LUFS with a limiter. Ref: PRD-01 R8.
 - **watermark** — the AudioSeal mark in the sound itself. Ref: PRD-06.
 - **signature** — the C2PA manifest on the episode MP3, signed with the

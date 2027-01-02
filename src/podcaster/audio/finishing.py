@@ -9,9 +9,10 @@ import os
 import shutil
 import subprocess
 import tempfile
-from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
+
+from pydantic import BaseModel, ConfigDict
 
 AI_NOTICE = (
     "This episode was written and voiced by AI from public sources, and reviewed by a human editor."
@@ -63,8 +64,9 @@ def master(voiced: bytes, out: Path) -> None:
             gain += miss
 
 
-@dataclass(frozen=True)
-class Loudness:
+class Loudness(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
     integrated_lufs: float
     true_peak_dbtp: float
 
@@ -74,13 +76,16 @@ def measure(audio: Path) -> Loudness:
     measured = _last_json_object(
         _ffmpeg("-i", str(audio), "-af", "loudnorm=print_format=json", "-f", "null", "-")
     )
-    return Loudness(float(measured["input_i"]), float(measured["input_tp"]))
+    return Loudness(
+        integrated_lufs=float(measured["input_i"]), true_peak_dbtp=float(measured["input_tp"])
+    )
 
 
-@dataclass(frozen=True)
-class EpisodeTags:
+class EpisodeTags(BaseModel):
     """What the episode's ID3 tags say (R9): its title, the day covered and the show's name.
     The AI-disclosure comment is fixed text, the spoken notice, and not the caller's to word."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
 
     title: str
     day: date
@@ -106,10 +111,11 @@ def tag(mp3: Path, tags: EpisodeTags) -> None:
         tagged.unlink(missing_ok=True)
 
 
-@dataclass(frozen=True)
-class SigningCredentials:
+class SigningCredentials(BaseModel):
     """The project's signing certificate (PEM, the leaf first, then any intermediates) and its
     EC P-256 private key (PEM, PKCS#8). Issued by the project's own CA, whose key stays offline."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
 
     certificate: Path
     private_key: Path

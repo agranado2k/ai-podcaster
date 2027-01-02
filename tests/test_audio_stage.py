@@ -70,6 +70,22 @@ def test_a_script_with_a_misspelt_field_is_refused(tmp_path: Path) -> None:
         read_script(folder)
 
 
+def test_a_script_with_no_sentences_is_refused(tmp_path: Path) -> None:
+    folder = tmp_path / "2026-12-31"
+    _write_script(folder, {"sentences": []})
+
+    with pytest.raises(ValueError, match="no sentences"):
+        read_script(folder)
+
+
+def test_a_script_without_a_day_in_a_folder_not_named_for_one_is_refused(tmp_path: Path) -> None:
+    folder = tmp_path / "latest"
+    _write_script(folder, {"sentences": [{"text": NOTICE, "source": ISSUE_URL}]})
+
+    with pytest.raises(ValueError, match="names no day"):
+        read_script(folder)
+
+
 def test_the_tone_voice_is_chosen_by_name(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("PODCASTER_VOICE", "tone")
 
@@ -83,7 +99,7 @@ def test_an_unknown_voice_is_refused(monkeypatch: pytest.MonkeyPatch) -> None:
         voice_from_environment()
 
 
-def test_the_gemini_voice_needs_its_key_and_never_names_the_key_when_it_is_missing(
+def test_the_gemini_voice_without_a_key_is_refused_naming_where_to_put_one(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
     monkeypatch.setenv("PODCASTER_VOICE", "gemini")
@@ -94,26 +110,64 @@ def test_the_gemini_voice_needs_its_key_and_never_names_the_key_when_it_is_missi
         voice_from_environment()
 
 
+def test_the_gemini_voice_is_the_default_and_takes_its_key_from_gemini_api_key(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from podcaster.audio import voice
+
+    monkeypatch.delenv("PODCASTER_VOICE", raising=False)
+    monkeypatch.setenv("GEMINI_API_KEY", "not-a-real-key")
+
+    chosen = voice_from_environment()
+
+    assert (chosen.name, voice._gemini_key()) == (  # pyright: ignore[reportPrivateUsage]
+        "gemini-3.8-flash-tts/Charon", "not-a-real-key"
+    )
+
+
+def test_the_gemini_key_comes_from_the_file_gemini_api_key_file_names(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    from podcaster.audio import voice
+
+    key_file = tmp_path / "gemini.key"
+    key_file.write_text("not-a-real-key-from-a-file\n")
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.setenv("GEMINI_API_KEY_FILE", str(key_file))
+
+    assert voice._gemini_key() == "not-a-real-key-from-a-file"  # pyright: ignore[reportPrivateUsage]
+
+
+def test_a_failed_gemini_request_is_refused_without_the_key_in_the_message() -> None:
+    def unreachable(url: str, headers: dict[str, str], body: bytes) -> bytes:
+        raise OSError("connection refused")
+
+    with pytest.raises(VoiceError, match="request failed") as refused:
+        GeminiVoice(api_key="not-a-real-key", transport=unreachable).speak("Hello.")
+
+    assert "not-a-real-key" not in str(refused.value)
+
+
 class _FakeGemini:
     """Records the one request the adapter makes and answers with a Gemini-shaped reply."""
 
-    def __init__(self, pcm: bytes) -> None:
+    def __init__(self, pcm: bytes, mime: str = "audio/L16;codec=pcm;rate=16000") -> None:
         self.pcm = pcm
+        self.mime = mime
         self.requests: list[tuple[str, dict[str, str], dict[str, Any]]] = []
 
     def __call__(self, url: str, headers: dict[str, str], body: bytes) -> bytes:
         self.requests.append((url, headers, json.loads(body)))
         return json.dumps({"candidates": [{"content": {"parts": [{"inlineData": {
-            "mimeType": "audio/L16;codec=pcm;rate=24000",
+            "mimeType": self.mime,
             "data": base64.b64encode(self.pcm).decode(),
         }}]}}]}).encode()
 
 
-def test_the_gemini_voice_asks_for_charon_on_gemini_3_8_flash_tts_and_answers_with_wav() -> None:
-    pcm = struct.pack("<4h", 0, 1000, -1000, 0)
-    fake = _FakeGemini(pcm)
+def test_the_gemini_voice_asks_for_charon_on_gemini_3_8_flash_tts_with_the_key_in_a_header() -> None:
+    fake = _FakeGemini(b"")
 
-    wav = GeminiVoice(api_key="not-a-real-key", transport=fake).speak("Hello.")
+    GeminiVoice(api_key="not-a-real-key", transport=fake).speak("Hello.")
 
     url, headers, body = fake.requests[0]
     voice_name = body["generationConfig"]["speechConfig"]["voiceConfig"]["prebuiltVoiceConfig"][
@@ -126,8 +180,37 @@ def test_the_gemini_voice_asks_for_charon_on_gemini_3_8_flash_tts_and_answers_wi
         voice_name,
         body["generationConfig"]["responseModalities"],
         "Hello." in body["contents"][0]["parts"][0]["text"],
-        wav[:4], wav[8:12], struct.unpack("<I", wav[24:28])[0], wav[-len(pcm):],
-    ) == (True, False, "not-a-real-key", "Charon", ["AUDIO"], True, b"RIFF", b"WAVE", 24000, pcm)
+    ) == (True, False, "not-a-real-key", "Charon", ["AUDIO"], True)
+
+
+def test_the_gemini_voices_pcm_is_answered_as_wav_at_the_rate_the_reply_names() -> None:
+    pcm = struct.pack("<4h", 0, 1000, -1000, 0)
+
+    wav = GeminiVoice(api_key="not-a-real-key", transport=_FakeGemini(pcm)).speak("Hello.")
+
+    assert (wav[:4], wav[8:12], struct.unpack("<I", wav[24:28])[0], wav[-len(pcm):]) == (
+        b"RIFF", b"WAVE", 16000, pcm,
+    )
+
+
+def test_a_gemini_reply_that_is_already_wav_is_answered_unchanged() -> None:
+    wav = b"RIFF\x00\x00\x00\x00WAVE the voice's own file"
+
+    answered = GeminiVoice(
+        api_key="not-a-real-key", transport=_FakeGemini(wav, mime="audio/wav")
+    ).speak("Hello.")
+
+    assert answered == wav
+
+
+def test_a_gemini_reply_with_undecodable_audio_is_refused() -> None:
+    def garbled(url: str, headers: dict[str, str], body: bytes) -> bytes:
+        return json.dumps({"candidates": [{"content": {"parts": [{"inlineData": {
+            "mimeType": "audio/wav", "data": "not base64!",
+        }}]}}]}).encode()
+
+    with pytest.raises(VoiceError, match="undecodable"):
+        GeminiVoice(api_key="not-a-real-key", transport=garbled).speak("Hello.")
 
 
 def test_a_gemini_reply_without_audio_is_refused() -> None:
@@ -228,9 +311,7 @@ class _FakeVoice:
         return b"RIFF the voice's own audio"
 
 
-def test_finish_voices_masters_tags_then_signs_with_the_voices_audio_as_parent_through_its_seams(
-    tmp_path: Path,
-) -> None:
+def _finish_through_fakes(tmp_path: Path) -> tuple[Path, _FakeFinishing, Any]:
     from podcaster.audio import SigningCredentials
     from podcaster.audio.stage import finish
 
@@ -238,16 +319,16 @@ def test_finish_voices_masters_tags_then_signs_with_the_voices_audio_as_parent_t
     _write_script(folder, {"sentences": [{"text": NOTICE, "source": ISSUE_URL}]})
     fake = _FakeFinishing()
     credentials = SigningCredentials(certificate=tmp_path / "c.pem", private_key=tmp_path / "k.pem")
+    record = finish(folder, _FakeVoice(), credentials, mastering=fake, tagging=fake, signing=fake)
+    return folder, fake, record
 
-    record = finish(
-        folder, _FakeVoice(), credentials, mastering=fake, tagging=fake, signing=fake
-    )
 
-    assert (
-        fake.calls,
-        (folder / "episode.mp3").read_bytes(),
-        json.loads((folder / "audio.json").read_text()),
-    ) == (
+def test_finish_voices_masters_tags_then_signs_with_the_voices_audio_as_parent_through_its_seams(
+    tmp_path: Path,
+) -> None:
+    folder, fake, _ = _finish_through_fakes(tmp_path)
+
+    assert (fake.calls, (folder / "episode.mp3").read_bytes()) == (
         [
             ("master", b"RIFF the voice's own audio"),
             ("tag", "Episode 2026-12-31"),
@@ -255,7 +336,27 @@ def test_finish_voices_masters_tags_then_signs_with_the_voices_audio_as_parent_t
             ("sign", b"RIFF the voice's own audio"),
         ],
         b"mastered+tagged+signed",
-        record.model_dump(mode="json"),
+    )
+
+
+def test_finish_writes_audio_json_with_the_episode_the_day_the_voice_and_the_measurements(
+    tmp_path: Path,
+) -> None:
+    folder, _, record = _finish_through_fakes(tmp_path)
+
+    assert (json.loads((folder / "audio.json").read_text()), record.model_dump(mode="json")) == (
+        expected := {
+            "episode": "episode.mp3",
+            "day": "2026-12-31",
+            "title": "Episode 2026-12-31",
+            "show": "ai-podcaster",
+            "voice": "fake",
+            "duration_seconds": 8.0,
+            "integrated_lufs": -16.1,
+            "true_peak_dbtp": -2.4,
+            "signed": True,
+        },
+        expected,
     )
 
 
@@ -287,3 +388,62 @@ def test_finish_writes_the_episode_when_the_temporary_directory_is_on_another_fi
     finish(folder, _FakeVoice(), credentials, mastering=fake, tagging=fake, signing=fake)
 
     assert (folder / "episode.mp3").read_bytes() == b"mastered+tagged+signed"
+
+
+def test_signing_needs_both_the_certificate_and_the_key_from_the_environment(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from podcaster.audio import SigningCredentials, SigningError
+
+    monkeypatch.setenv("PODCASTER_SIGNING_CERT", "/nowhere/cert.pem")
+    monkeypatch.delenv("PODCASTER_SIGNING_KEY", raising=False)
+
+    with pytest.raises(SigningError, match="PODCASTER_SIGNING_KEY"):
+        SigningCredentials.from_environment()
+
+
+def test_signing_without_c2patool_is_refused(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    from podcaster.audio.finishing import SigningError, c2patool
+
+    monkeypatch.delenv("C2PATOOL", raising=False)
+    monkeypatch.setenv("PATH", str(tmp_path))
+
+    with pytest.raises(SigningError, match="c2patool not found"):
+        c2patool()
+
+
+def test_a_c2patool_that_fails_is_refused_with_its_exit_code_and_message(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    from podcaster.audio import SigningCredentials, SigningError, sign
+
+    failing = tmp_path / "c2patool"
+    failing.write_text("#!/bin/sh\necho 'no signing today' >&2\nexit 3\n")
+    failing.chmod(0o755)
+    monkeypatch.setenv("C2PATOOL", str(failing))
+    mp3 = tmp_path / "episode.mp3"
+    mp3.write_bytes(b"mastered")
+    credentials = SigningCredentials(certificate=tmp_path / "c.pem", private_key=tmp_path / "k.pem")
+
+    with pytest.raises(SigningError, match="exited 3: no signing today"):
+        sign(mp3, credentials)
+
+
+def test_the_finish_command_exits_1_naming_what_is_missing_when_it_cannot_sign(
+    tmp_path: Path,
+) -> None:
+    import os
+    import subprocess
+    import sys
+
+    folder = tmp_path / "2026-12-31"
+    _write_script(folder, {"sentences": [{"text": NOTICE, "source": ISSUE_URL}]})
+    env = {k: v for k, v in os.environ.items() if not k.startswith("PODCASTER_SIGNING_")}
+    env["PODCASTER_VOICE"] = "tone"
+
+    run = subprocess.run(
+        [sys.executable, "-m", "podcaster", "audio", "finish", str(folder)],
+        capture_output=True, text=True, env=env, check=False,
+    )
+
+    assert (run.returncode, "PODCASTER_SIGNING_CERT" in run.stderr, run.stdout) == (1, True, "")

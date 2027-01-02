@@ -110,19 +110,19 @@ def test_the_gemini_voice_without_a_key_is_refused_naming_where_to_put_one(
         voice_from_environment()
 
 
-def test_the_gemini_voice_is_the_default_and_takes_its_key_from_gemini_api_key(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    from podcaster.audio import voice
-
+def test_the_gemini_voice_is_the_default(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv("PODCASTER_VOICE", raising=False)
     monkeypatch.setenv("GEMINI_API_KEY", "not-a-real-key")
 
-    chosen = voice_from_environment()
+    assert voice_from_environment().name == "gemini-3.8-flash-tts/Charon"
 
-    assert (chosen.name, voice._gemini_key()) == (  # pyright: ignore[reportPrivateUsage]
-        "gemini-3.8-flash-tts/Charon", "not-a-real-key"
-    )
+
+def test_the_gemini_key_comes_from_gemini_api_key(monkeypatch: pytest.MonkeyPatch) -> None:
+    from podcaster.audio import voice
+
+    monkeypatch.setenv("GEMINI_API_KEY", "not-a-real-key")
+
+    assert voice._gemini_key() == "not-a-real-key"  # pyright: ignore[reportPrivateUsage]
 
 
 def test_the_gemini_key_comes_from_the_file_gemini_api_key_file_names(
@@ -339,22 +339,29 @@ class _FakeVoice:
         return b"RIFF the voice's own audio"
 
 
-def _finish_through_fakes(tmp_path: Path) -> tuple[Path, _FakeFinishing, Any]:
+def _finish_through_fakes(
+    tmp_path: Path,
+    sentences: list[dict[str, str]] | None = None,
+    fake: _FakeFinishing | None = None,
+) -> tuple[Path, _FakeFinishing, _FakeVoice, Any]:
+    """Run `finish` on a folder `2026-12-31` holding `sentences` (the notice alone by default),
+    through a fake voice and fake finishing; answer the folder, the fakes and the record."""
     from podcaster.audio import SigningCredentials
     from podcaster.audio.stage import finish
 
     folder = tmp_path / "2026-12-31"
-    _write_script(folder, {"sentences": [{"text": NOTICE, "source": ISSUE_URL}]})
-    fake = _FakeFinishing()
+    _write_script(folder, {"sentences": sentences or [{"text": NOTICE, "source": ISSUE_URL}]})
+    fake = fake or _FakeFinishing()
+    voice = _FakeVoice()
     credentials = SigningCredentials(certificate=tmp_path / "c.pem", private_key=tmp_path / "k.pem")
-    record = finish(folder, _FakeVoice(), credentials, mastering=fake, tagging=fake, signing=fake)
-    return folder, fake, record
+    record = finish(folder, voice, credentials, mastering=fake, tagging=fake, signing=fake)
+    return folder, fake, voice, record
 
 
 def test_finish_voices_masters_tags_then_signs_with_the_voices_audio_as_parent_through_its_seams(
     tmp_path: Path,
 ) -> None:
-    folder, fake, _ = _finish_through_fakes(tmp_path)
+    folder, fake, _, _ = _finish_through_fakes(tmp_path)
 
     assert (fake.calls, (folder / "episode.mp3").read_bytes()) == (
         [
@@ -370,7 +377,7 @@ def test_finish_voices_masters_tags_then_signs_with_the_voices_audio_as_parent_t
 def test_finish_writes_audio_json_with_the_episode_the_day_the_voice_and_the_measurements(
     tmp_path: Path,
 ) -> None:
-    folder, _, record = _finish_through_fakes(tmp_path)
+    folder, _, _, record = _finish_through_fakes(tmp_path)
 
     assert (json.loads((folder / "audio.json").read_text()), record.model_dump(mode="json")) == (
         expected := {
@@ -394,11 +401,6 @@ def test_finish_writes_the_episode_when_the_temporary_directory_is_on_another_fi
     import errno
     import tempfile
 
-    from podcaster.audio import SigningCredentials
-    from podcaster.audio.stage import finish
-
-    folder = tmp_path / "2026-12-31"
-    _write_script(folder, {"sentences": [{"text": NOTICE, "source": ISSUE_URL}]})
     elsewhere = tmp_path / "elsewhere"
     elsewhere.mkdir()
     monkeypatch.setattr(tempfile, "tempdir", str(elsewhere))
@@ -410,10 +412,8 @@ def test_finish_writes_the_episode_when_the_temporary_directory_is_on_another_fi
         return plain_replace(self, target)
 
     monkeypatch.setattr(Path, "replace", replace_within_one_filesystem)
-    fake = _FakeFinishing()
-    credentials = SigningCredentials(certificate=tmp_path / "c.pem", private_key=tmp_path / "k.pem")
 
-    finish(folder, _FakeVoice(), credentials, mastering=fake, tagging=fake, signing=fake)
+    folder, _, _, _ = _finish_through_fakes(tmp_path)
 
     assert (folder / "episode.mp3").read_bytes() == b"mastered+tagged+signed"
 
@@ -501,18 +501,10 @@ def test_the_tag_arguments_write_id3v2_4_title_date_show_and_the_ai_notice_over_
 
 
 def test_finish_hands_the_voice_the_scripts_sentences_in_order_as_one_text(tmp_path: Path) -> None:
-    from podcaster.audio import SigningCredentials
-    from podcaster.audio.stage import finish
-
-    folder = tmp_path / "2026-12-31"
-    _write_script(folder, {"sentences": [
+    _, _, voice, _ = _finish_through_fakes(tmp_path, [
         {"text": NOTICE, "source": ISSUE_URL},
         {"text": "An open-weights model arrived today.", "source": STORY_URL},
-    ]})
-    voice, fake = _FakeVoice(), _FakeFinishing()
-    credentials = SigningCredentials(certificate=tmp_path / "c.pem", private_key=tmp_path / "k.pem")
-
-    finish(folder, voice, credentials, mastering=fake, tagging=fake, signing=fake)
+    ])
 
     assert voice.heard == [f"{NOTICE} An open-weights model arrived today."]
 

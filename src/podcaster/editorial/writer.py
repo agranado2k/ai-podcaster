@@ -41,7 +41,7 @@ class AnthropicWriter:
     `client` stands in for the SDK's client; left out, one is made from the key.
     """
 
-    def __init__(self, model: str = WRITER_MODEL, client: Any = None) -> None:
+    def __init__(self, client: Any = None) -> None:
         if client is None:
             import anthropic  # the live adapter alone needs the SDK
 
@@ -49,11 +49,10 @@ class AnthropicWriter:
                 raise RuntimeError("ANTHROPIC_API_KEY is not set")
             client = anthropic.Anthropic()
         self._client = client
-        self._model = model
 
     def write(self, *, headline: str, source_url: str, original_text: str) -> str:
         response = self._client.beta.messages.create(
-            model=self._model,
+            model=WRITER_MODEL,
             max_tokens=16000,
             output_config={"effort": "medium"},
             betas=["server-side-fallback-2026-07-01"],

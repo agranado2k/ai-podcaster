@@ -79,7 +79,7 @@ def test_a_sentence_citing_another_url_is_refused() -> None:
         (json.dumps({"lines": []}), "sentences is missing"),
         (
             json.dumps({"sentences": [{"text": "x", "source": ORIGINAL, "tone": "calm"}]}),
-            "not a script",
+            r"sentences\.0\.tone",
         ),
     ],
 )

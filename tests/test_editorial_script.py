@@ -9,6 +9,7 @@ from podcaster.editorial.script import (
     Script,
     ScriptRefused,
     intro,
+    read_script,
     script_from_reply,
 )
 
@@ -102,4 +103,4 @@ def test_the_script_round_trips_through_its_file() -> None:
     text = script.model_dump_json()
 
     assert json.loads(text)["day"] == "2027-01-04"
-    assert Script.model_validate_json(text) == script
+    assert read_script(text) == script

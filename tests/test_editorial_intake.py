@@ -30,12 +30,18 @@ def test_the_allowlist_reads_one_site_per_line() -> None:
     assert sites == {"lab.example.com", "news.example.org"}
 
 
-# episode/R1: a site's subdomains are on the allowlist with it; a look-alike host is not.
-def test_a_subdomain_is_on_the_allowlist_and_a_look_alike_is_not() -> None:
+# episode/R1: a site and its subdomains are on the allowlist.
+def test_a_site_and_its_subdomain_are_on_the_allowlist() -> None:
     sites = frozenset({"example.com"})
 
     assert on_allowlist("https://blog.example.com/post", sites)
     assert on_allowlist("https://example.com/post", sites)
+
+
+# episode/R1: a look-alike host is not on the allowlist.
+def test_a_look_alike_host_is_not_on_the_allowlist() -> None:
+    sites = frozenset({"example.com"})
+
     assert not on_allowlist("https://notexample.com/post", sites)
     assert not on_allowlist("https://example.com.evil.net/post", sites)
 

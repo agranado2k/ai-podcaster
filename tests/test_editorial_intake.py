@@ -65,7 +65,13 @@ def test_the_original_text_is_the_article_body() -> None:
 
     assert text.startswith("A research group released the weights")
     assert "forty thousand hours" in text
-    assert "News" not in text.split("\n\n")
+
+
+# episode/R3: a paragraph outside the `<article>` is left out when the page has one.
+def test_paragraphs_outside_the_article_are_left_out() -> None:
+    page = "<body><p>Subscribe now.</p><article><p>The story.</p></article><p>Footer.</p></body>"
+
+    assert article_text(page) == "The story."
 
 
 # episode/R3: an original with no `<article>` still gives its paragraphs.

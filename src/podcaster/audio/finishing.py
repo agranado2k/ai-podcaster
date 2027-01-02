@@ -44,7 +44,7 @@ def _render_args(source: Path, gain_db: float, out: Path) -> list[str]:
         f"alimiter=limit={_LIMIT:.4f}:level=false:attack=1:release=50,aresample=44100"
     )
     return [
-        "-v", "error", "-y", "-i", str(source), "-af", chain,
+        "-v", "error", "-y", "-f", "wav", "-i", str(source), "-af", chain,
         "-ac", "1", "-c:a", "libmp3lame", "-b:a", "128k", str(out),
     ]
 
@@ -60,7 +60,7 @@ def master(voiced: bytes, out: Path) -> None:
     with tempfile.TemporaryDirectory() as work:
         source = Path(work) / "voiced.wav"
         source.write_bytes(voiced)
-        gain = TARGET_LUFS - measure(source).integrated_lufs
+        gain = TARGET_LUFS - measure(source, input_format="wav").integrated_lufs
         for _ in range(_RENDERS):
             _render(source, gain, out)
             miss = TARGET_LUFS - measure(out).integrated_lufs
@@ -76,11 +76,15 @@ class Loudness(BaseModel):
     true_peak_dbtp: float
 
 
-def measure(audio: Path) -> Loudness:
-    """Measure an audio file's integrated loudness and true peak, as R8 states them."""
-    measured = _last_json_object(
-        _ffmpeg("-i", str(audio), "-af", "loudnorm=print_format=json", "-f", "null", "-")
-    )
+def _measure_args(audio: Path, *, input_format: str | None = None) -> list[str]:
+    forced = ["-f", input_format] if input_format else []
+    return [*forced, "-i", str(audio), "-af", "loudnorm=print_format=json", "-f", "null", "-"]
+
+
+def measure(audio: Path, *, input_format: str | None = None) -> Loudness:
+    """Measure an audio file's integrated loudness and true peak, as R8 states them.
+    `input_format` names the demuxer, where ffmpeg should not guess it from the content."""
+    measured = _last_json_object(_ffmpeg(*_measure_args(audio, input_format=input_format)))
     return Loudness(
         integrated_lufs=float(measured["input_i"]), true_peak_dbtp=float(measured["input_tp"])
     )

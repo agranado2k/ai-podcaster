@@ -134,7 +134,7 @@ def _audio_from_reply(reply: dict[str, Any]) -> bytes:
             except (KeyError, binascii.Error) as error:
                 raise VoiceError(f"Gemini TTS answered undecodable audio: {error}") from None
             mime: str = inline.get("mimeType", "")
-            if mime.startswith("audio/wav") or audio[:4] == b"RIFF":
+            if audio[:4] == b"RIFF" and audio[8:12] == b"WAVE":
                 return audio
             rate = next(
                 (int(p.split("=", 1)[1]) for p in mime.split(";") if p.strip().startswith("rate=")),

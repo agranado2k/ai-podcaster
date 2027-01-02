@@ -515,3 +515,27 @@ def test_finish_hands_the_voice_the_scripts_sentences_in_order_as_one_text(tmp_p
     finish(folder, voice, credentials, mastering=fake, tagging=fake, signing=fake)
 
     assert voice.heard == [f"{NOTICE} An open-weights model arrived today."]
+
+
+def test_a_gemini_reply_labelled_wav_that_is_not_wav_is_wrapped_as_pcm_not_passed_on() -> None:
+    not_wav = b"#EXTM3U\n#EXT-X-MEDIA-SEQUENCE:0\n"
+
+    answered = GeminiVoice(
+        api_key="not-a-real-key", transport=_FakeGemini(not_wav, mime="audio/wav")
+    ).speak("Hello.")
+
+    assert (answered[:4], answered[8:12], answered[-len(not_wav):]) == (b"RIFF", b"WAVE", not_wav)
+
+
+def test_the_voices_audio_is_read_as_wav_by_name_never_by_ffmpegs_guess() -> None:
+    from podcaster.audio import finishing
+
+    render = finishing._render_args(  # pyright: ignore[reportPrivateUsage]
+        Path("voiced.wav"), -3.0, Path("out.mp3")
+    )
+    measure = finishing._measure_args(  # pyright: ignore[reportPrivateUsage]
+        Path("voiced.wav"), input_format="wav"
+    )
+
+    assert (render[render.index("-i") - 2 : render.index("-i")],
+            measure[measure.index("-i") - 2 : measure.index("-i")]) == (["-f", "wav"], ["-f", "wav"])

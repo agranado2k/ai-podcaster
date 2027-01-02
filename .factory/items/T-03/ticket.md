@@ -3,17 +3,21 @@ id: T-03
 type: ticket
 title: "Editorial: one TLDR story to a validated script"
 parent: PRD-01
-stage: ready
+stage: review
 created: 2027-01-01
 updated: 2027-01-01
 deps: [T-01]
 priority: 3
 stages:
   - {stage: ready, at: 2027-01-01T22:19Z}
+  - {stage: build, at: 2027-01-01T23:28Z}
+  - {stage: review, at: 2027-01-01T23:41Z}
 tests:
   commit: "9359c6e39e0233ec098b91d35a1f6cfd5efcd455"
   by: "agranado"
   at: 2027-01-01T23:25Z
+links:
+  pr: "#6"
 ---
 
 # T-03 · Editorial: one TLDR story to a validated script

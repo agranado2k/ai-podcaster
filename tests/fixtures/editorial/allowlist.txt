@@ -1,0 +1,4 @@
+# Sites whose originals may be cited, one per line (hand-written fixture).
+news.example.org
+lab.example.com
+press.example.org

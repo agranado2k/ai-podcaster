@@ -1,0 +1,17 @@
+# The allowlist: the sites whose original articles the script may cite, one per line.
+# The operator owns this file. A site's subdomains are on the list with it
+# (example.com covers blog.example.com). Lines after a # are comments.
+# PRD-01 R1; the glossary's "allowlist".
+
+anthropic.com
+openai.com
+deepmind.google
+blog.google
+ai.meta.com
+huggingface.co
+mistral.ai
+arxiv.org
+techcrunch.com
+theverge.com
+arstechnica.com
+reuters.com

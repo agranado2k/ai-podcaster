@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Hand-written fixture in the shape of https://tldr.tech/api/rss/ai: one item per issue. -->
+<rss version="2.0">
+  <channel>
+    <title>TLDR AI</title>
+    <link>https://tldr.tech/ai</link>
+    <description>TLDR AI newsletter</description>
+    <item>
+      <title>Open weights, agent benchmarks</title>
+      <link>https://tldr.tech/ai/2026-12-31</link>
+      <guid>https://tldr.tech/ai/2026-12-31</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>
+      <description>TLDR AI for 2026-12-31</description>
+    </item>
+    <item>
+      <title>Chip deals and threads</title>
+      <link>https://tldr.tech/ai/2026-12-30</link>
+      <guid>https://tldr.tech/ai/2026-12-30</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+      <description>TLDR AI for 2026-12-30</description>
+    </item>
+  </channel>
+</rss>

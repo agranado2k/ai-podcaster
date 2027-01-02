@@ -7,6 +7,8 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, ValidationError
 
+_STRICT = ConfigDict(extra="forbid", frozen=True, strict=True)
+
 SPOKEN_AI_NOTICE = (
     "This episode was written and voiced by AI from public sources, and reviewed by a human editor."
 )
@@ -15,7 +17,7 @@ SPOKEN_AI_NOTICE = (
 class Sentence(BaseModel):
     """One sentence of the script and the URL of the source it rests on."""
 
-    model_config = ConfigDict(extra="forbid", frozen=True, strict=True)
+    model_config = _STRICT
 
     text: str
     source: str
@@ -24,7 +26,7 @@ class Sentence(BaseModel):
 class Script(BaseModel):
     """`script.json`: the day covered and its sentences, the notice first and the intro second."""
 
-    model_config = ConfigDict(extra="forbid", frozen=True, strict=True)
+    model_config = _STRICT
 
     version: Literal[1]
     day: date
@@ -32,7 +34,7 @@ class Script(BaseModel):
 
 
 class _Reply(BaseModel):
-    model_config = ConfigDict(extra="forbid", frozen=True, strict=True)
+    model_config = _STRICT
 
     sentences: tuple[Sentence, ...]
 

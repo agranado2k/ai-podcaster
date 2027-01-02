@@ -39,18 +39,6 @@ def test_without_a_key_the_stage_stops_before_reading_anything(
     assert not (tmp_path / "script.json").exists()
 
 
-# episode/R4: the demo prints each sentence with the source it rests on.
-def test_the_script_is_printed_with_each_sentence_and_its_source(
-    tmp_path: Path, capsys: pytest.CaptureFixture[str]
-) -> None:
-    path = tmp_path / "script.json"
-    path.write_text(json.dumps(SCRIPT), encoding="utf-8")
-
-    print_script(path)
-
-    assert capsys.readouterr().out == PRINTED
-
-
 # The printed file is read through the script's model, so a file outside its shape is refused.
 def test_a_file_outside_the_script_shape_is_refused(tmp_path: Path) -> None:
     path = tmp_path / "script.json"

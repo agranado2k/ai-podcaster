@@ -57,3 +57,40 @@ def test_a_file_outside_the_script_shape_is_refused(tmp_path: Path) -> None:
 
     with pytest.raises(ScriptRefused, match="version"):
         print_script(path)
+
+
+def _stub_stage(monkeypatch: pytest.MonkeyPatch, status: int) -> None:
+    def stage(*, episode_folder: Path, **_: object) -> int:
+        if status == 0:
+            sentences = [{"text": "One.", "source": "https://a.example/1"}]
+            script = {"version": 1, "day": "2027-01-04", "sentences": sentences}
+            (episode_folder / "script.json").write_text(json.dumps(script), encoding="utf-8")
+        return status
+
+    monkeypatch.setattr("podcaster.editorial.script_stage", stage)
+    monkeypatch.setattr("podcaster.editorial.writer.AnthropicWriter", lambda: object())
+    monkeypatch.setattr("podcaster.editorial.fetcher.HttpFetcher", lambda: object())
+
+
+# episode/R4: a run that wrote the script prints it, each sentence over its source.
+def test_a_run_that_wrote_the_script_prints_it(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    _stub_stage(monkeypatch, 0)
+    folder = tmp_path / "episode"
+
+    status = main(["editorial", "script", "--date", "2027-01-04", "--folder", str(folder)])
+
+    assert status == 0
+    assert capsys.readouterr().out == "One.\n    https://a.example/1\n"
+
+
+def test_a_run_that_stopped_prints_nothing_and_returns_its_status(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    _stub_stage(monkeypatch, 1)
+
+    status = main(["editorial", "script", "--date", "2027-01-04", "--folder", str(tmp_path)])
+
+    assert status == 1
+    assert capsys.readouterr().out == ""

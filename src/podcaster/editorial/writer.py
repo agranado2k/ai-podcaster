@@ -3,6 +3,9 @@ import os
 from typing import Any, Protocol
 
 WRITER_MODEL = "claude-opus-5-6"
+WRITER_MAX_TOKENS = 16000
+WRITER_EFFORT = "medium"
+WRITER_BETAS = ["server-side-fallback-2026-07-01"]
 
 INSTRUCTIONS = """\
 You write one story of a daily AI news podcast, to be read aloud.
@@ -53,9 +56,9 @@ class AnthropicWriter:
     def write(self, *, headline: str, source_url: str, original_text: str) -> str:
         response = self._client.beta.messages.create(
             model=WRITER_MODEL,
-            max_tokens=16000,
-            output_config={"effort": "medium"},
-            betas=["server-side-fallback-2026-07-01"],
+            max_tokens=WRITER_MAX_TOKENS,
+            output_config={"effort": WRITER_EFFORT},
+            betas=WRITER_BETAS,
             fallbacks="default",
             system=INSTRUCTIONS,
             messages=[

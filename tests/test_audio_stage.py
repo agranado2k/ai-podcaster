@@ -231,11 +231,12 @@ def test_the_default_transport_posts_the_body_with_its_headers_and_answers_the_r
 
     sent: list[tuple[urllib.request.Request, float]] = []
 
-    def fake_urlopen(request: urllib.request.Request, timeout: float) -> io.BytesIO:
-        sent.append((request, timeout))
-        return io.BytesIO(b"the reply")
+    class FakeOpener:
+        def open(self, request: urllib.request.Request, timeout: float) -> io.BytesIO:
+            sent.append((request, timeout))
+            return io.BytesIO(b"the reply")
 
-    monkeypatch.setattr(urllib.request, "urlopen", fake_urlopen)
+    monkeypatch.setattr(voice, "_OPENER", FakeOpener())
 
     reply = voice._https_post(  # pyright: ignore[reportPrivateUsage]
         "https://example.invalid/tts", {"content-type": "application/json"}, b"{}"
@@ -246,6 +247,29 @@ def test_the_default_transport_posts_the_body_with_its_headers_and_answers_the_r
         reply, request.get_method(), request.full_url, request.data,
         request.get_header("Content-type"), timeout,
     ) == (b"the reply", "POST", "https://example.invalid/tts", b"{}", "application/json", 300)
+
+
+def test_the_default_transport_refuses_a_redirect_so_the_key_header_is_never_resent() -> None:
+    import http.client
+    import io
+    import urllib.error
+    import urllib.request
+
+    from podcaster.audio import voice
+
+    handlers: list[Any] = getattr(voice._OPENER, "handlers")  # pyright: ignore[reportPrivateUsage]
+    redirecting = [h for h in handlers if isinstance(h, urllib.request.HTTPRedirectHandler)]
+    request = urllib.request.Request(
+        "https://example.invalid/tts", data=b"{}", headers={"x-goog-api-key": "not-a-real-key"},
+        method="POST",
+    )
+
+    with pytest.raises(urllib.error.HTTPError, match="refused a redirect") as refused:
+        redirecting[0].redirect_request(
+            request, io.BytesIO(), 302, "Found", http.client.HTTPMessage(), "http://elsewhere.invalid/"
+        )
+
+    assert (len(redirecting), isinstance(refused.value, OSError)) == (1, True)
 
 
 # A quiet voice with sharp bursts — speech's shape: far below −16 LUFS, yet peaking near full

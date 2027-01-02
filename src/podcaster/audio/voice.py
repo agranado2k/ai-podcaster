@@ -9,6 +9,7 @@ import json
 import os
 import struct
 import subprocess
+import urllib.error
 import urllib.request
 from collections.abc import Callable
 from pathlib import Path
@@ -50,9 +51,30 @@ class ToneVoice:
         ).stdout
 
 
+class _RefuseRedirects(urllib.request.HTTPRedirectHandler):
+    """urllib resends every header but the content ones on a redirect, the key's included: so the
+    Gemini request follows none, and a 3xx is an error."""
+
+    def redirect_request(
+        self,
+        req: urllib.request.Request,
+        fp: Any,
+        code: int,
+        msg: str,
+        headers: Any,
+        newurl: str,
+    ) -> None:
+        raise urllib.error.HTTPError(
+            req.full_url, code, f"refused a redirect to {newurl}", headers, fp
+        )
+
+
+_OPENER = urllib.request.build_opener(_RefuseRedirects)
+
+
 def _https_post(url: str, headers: dict[str, str], body: bytes) -> bytes:
     request = urllib.request.Request(url, data=body, headers=headers, method="POST")
-    with urllib.request.urlopen(request, timeout=_REQUEST_TIMEOUT_SECONDS) as response:  # noqa: S310 — fixed https URL
+    with _OPENER.open(request, timeout=_REQUEST_TIMEOUT_SECONDS) as response:
         return response.read()
 
 

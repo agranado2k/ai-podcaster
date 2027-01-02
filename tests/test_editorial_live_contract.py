@@ -13,7 +13,7 @@ from pathlib import Path
 
 import pytest
 
-from podcaster.editorial.intake import TLDR_AI_FEED, issue_stories
+from podcaster.editorial.intake import TLDR_AI_FEED, issue_stories, issue_url
 
 pytestmark = pytest.mark.skipif(
     os.environ.get("PODCASTER_LIVE") != "1", reason="live contract check: set PODCASTER_LIVE=1"
@@ -27,13 +27,17 @@ RECORDED_ISSUE = "https://tldr.tech/ai/2026-12-31"
 # episode/R1: TLDR AI's feed and its latest issue page still have the shape intake reads.
 def test_tldr_ai_still_has_the_shape_intake_reads() -> None:
     import xml.etree.ElementTree as ElementTree
+    from email.utils import parsedate_to_datetime
 
     from podcaster.editorial.fetcher import HttpFetcher
 
     fetcher = HttpFetcher()
-    items = list(ElementTree.fromstring(fetcher.fetch(TLDR_AI_FEED)).iter("item"))
-    assert items, "the feed lists no issue"
-    latest = (items[0].findtext("link") or "").strip()
+    feed = fetcher.fetch(TLDR_AI_FEED)
+    first = next(ElementTree.fromstring(feed).iter("item"), None)
+    assert first is not None, "the feed lists no issue"
+    day = parsedate_to_datetime(first.findtext("pubDate") or "").date()
+    latest = issue_url(feed, day)
+    assert latest, f"intake finds no issue in the feed for {day.isoformat()}"
     assert issue_stories(fetcher.fetch(latest)), f"{latest} tags no story"
 
 

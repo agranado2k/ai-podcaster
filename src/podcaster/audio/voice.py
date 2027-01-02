@@ -22,6 +22,7 @@ Transport = Callable[[str, dict[str, str], bytes], bytes]
 _REQUEST_TIMEOUT_SECONDS = 300
 # The PCM rate Gemini TTS answers at when its mime type names none.
 _GEMINI_PCM_RATE = 24000
+_MAX_PCM_RATE = 192000
 
 
 class VoiceError(RuntimeError):
@@ -136,13 +137,21 @@ def _audio_from_reply(reply: dict[str, Any]) -> bytes:
             mime: str = inline.get("mimeType", "")
             if audio[:4] == b"RIFF" and audio[8:12] == b"WAVE":
                 return audio
-            rate = next(
-                (int(p.split("=", 1)[1]) for p in mime.split(";") if p.strip().startswith("rate=")),
-                _GEMINI_PCM_RATE,
-            )
-            return _wav(audio, rate=rate)
+            return _wav(audio, rate=_pcm_rate(mime))
     reasons = [c.get("finishReason") for c in reply.get("candidates", [])]
     raise VoiceError(f"Gemini TTS answered no audio (finish reasons: {reasons})")
+
+
+def _pcm_rate(mime: str) -> int:
+    """The sample rate a PCM mime type names, else Gemini's own; refused outside 1 Hz-192 kHz."""
+    named = next(
+        (p.split("=", 1)[1].strip() for p in mime.split(";") if p.strip().startswith("rate=")), None
+    )
+    if named is None:
+        return _GEMINI_PCM_RATE
+    if not named.isdigit() or not 0 < int(named) <= _MAX_PCM_RATE:
+        raise VoiceError(f"Gemini TTS answered audio at an impossible rate: {named[:20]!r}")
+    return int(named)
 
 
 def _gemini_key() -> str:

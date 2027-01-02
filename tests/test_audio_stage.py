@@ -573,3 +573,10 @@ def test_a_gemini_reply_naming_no_rate_is_answered_as_wav_at_24000() -> None:
 
     assert struct.unpack("<I", wav[24:28])[0] == 24000
 
+
+@pytest.mark.parametrize("rate", ["0", "-8000", "4294967296", "fast"])
+def test_a_gemini_reply_naming_an_impossible_rate_is_refused(rate: str) -> None:
+    fake = _FakeGemini(b"\x00\x00", mime=f"audio/L16;codec=pcm;rate={rate}")
+
+    with pytest.raises(VoiceError, match="rate"):
+        GeminiVoice(api_key="not-a-real-key", transport=fake).speak("Hello.")

@@ -71,6 +71,10 @@ page of explanation, that page is an ADR and the entry points at it.
 - **original** — the article a story's TLDR AI link points to, read for the
   story's facts; TLDR's own summary never is. Ref: PRD-01 R3.
   - _Avoid_: summary (TLDR's words about the original, not the original).
+- **issue** — one day's TLDR AI newsletter, found in its feed by publication
+  date; its tagged links are the day's candidate stories. Ref: PRD-01 R1, R2.
+- **fetcher** — what reads a page by URL, as text, for intake: the feed, an
+  issue and an original. Port, with a recorded fake for tests. Ref: PRD-01 R1.
 
 ## Gates
 

@@ -65,6 +65,8 @@ page of explanation, that page is an ADR and the entry points at it.
   spoken AI notice. Value object, `script.json`. Ref: PRD-01 R4, R5.
 - **spoken AI notice** — the fixed first line of every script, not the
   writer's to word. Ref: PRD-01 §7.
+- **intro** — the script's second line, after the spoken AI notice, naming the
+  day the episode covers; fixed text, not the writer's. Ref: PRD-01 R5.
 - **writer** — the model that turns a story's original into the script's
   story sentences: Claude Opus 5.6 through the Anthropic API. Port, with a fake
   for tests. Ref: PRD-01 §7.

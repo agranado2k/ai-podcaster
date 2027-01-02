@@ -8,6 +8,10 @@ from podcaster.__main__ import main
 from podcaster.editorial.cli import print_script
 from podcaster.editorial.script import ScriptRefused
 
+SENTENCES = [{"text": "One.", "source": "https://a.example/1"}]
+SCRIPT = {"version": 1, "day": "2027-01-04", "sentences": SENTENCES}
+PRINTED = "One.\n    https://a.example/1\n"
+
 
 def test_the_editorial_group_offers_the_script_stage(capsys: pytest.CaptureFixture[str]) -> None:
     with pytest.raises(SystemExit) as exit_:
@@ -40,20 +44,18 @@ def test_the_script_is_printed_with_each_sentence_and_its_source(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     path = tmp_path / "script.json"
-    sentences = [{"text": "One.", "source": "https://a.example/1"}]
-    script = {"version": 1, "day": "2027-01-04", "sentences": sentences}
-    path.write_text(json.dumps(script), encoding="utf-8")
+    path.write_text(json.dumps(SCRIPT), encoding="utf-8")
 
     print_script(path)
 
-    assert capsys.readouterr().out == "One.\n    https://a.example/1\n"
+    assert capsys.readouterr().out == PRINTED
 
 
 # The printed file is read through the script's model, so a file outside its shape is refused.
 def test_a_file_outside_the_script_shape_is_refused(tmp_path: Path) -> None:
     path = tmp_path / "script.json"
-    sentences = [{"text": "One.", "source": "https://a.example/1"}]
-    path.write_text(json.dumps({"day": "2027-01-04", "sentences": sentences}), encoding="utf-8")
+    unversioned = {"day": "2027-01-04", "sentences": SENTENCES}
+    path.write_text(json.dumps(unversioned), encoding="utf-8")
 
     with pytest.raises(ScriptRefused, match="version"):
         print_script(path)
@@ -62,9 +64,7 @@ def test_a_file_outside_the_script_shape_is_refused(tmp_path: Path) -> None:
 def _stub_stage(monkeypatch: pytest.MonkeyPatch, status: int) -> None:
     def stage(*, episode_folder: Path, **_: object) -> int:
         if status == 0:
-            sentences = [{"text": "One.", "source": "https://a.example/1"}]
-            script = {"version": 1, "day": "2027-01-04", "sentences": sentences}
-            (episode_folder / "script.json").write_text(json.dumps(script), encoding="utf-8")
+            (episode_folder / "script.json").write_text(json.dumps(SCRIPT), encoding="utf-8")
         return status
 
     monkeypatch.setattr("podcaster.editorial.script_stage", stage)
@@ -82,7 +82,7 @@ def test_a_run_that_wrote_the_script_prints_it(
     status = main(["editorial", "script", "--date", "2027-01-04", "--folder", str(folder)])
 
     assert status == 0
-    assert capsys.readouterr().out == "One.\n    https://a.example/1\n"
+    assert capsys.readouterr().out == PRINTED
 
 
 def test_a_run_that_stopped_prints_nothing_and_returns_its_status(

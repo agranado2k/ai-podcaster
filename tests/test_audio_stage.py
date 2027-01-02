@@ -257,3 +257,33 @@ def test_finish_voices_masters_tags_then_signs_with_the_voices_audio_as_parent_t
         b"mastered+tagged+signed",
         record.model_dump(mode="json"),
     )
+
+
+def test_finish_writes_the_episode_when_the_temporary_directory_is_on_another_filesystem(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import errno
+    import tempfile
+
+    from podcaster.audio import SigningCredentials
+    from podcaster.audio.stage import finish
+
+    folder = tmp_path / "2026-12-31"
+    _write_script(folder, {"sentences": [{"text": NOTICE, "source": ISSUE_URL}]})
+    elsewhere = tmp_path / "elsewhere"
+    elsewhere.mkdir()
+    monkeypatch.setattr(tempfile, "tempdir", str(elsewhere))
+    plain_replace = Path.replace
+
+    def replace_within_one_filesystem(self: Path, target: Any) -> Path:
+        if self.is_relative_to(elsewhere) != Path(target).is_relative_to(elsewhere):
+            raise OSError(errno.EXDEV, "Invalid cross-device link")
+        return plain_replace(self, target)
+
+    monkeypatch.setattr(Path, "replace", replace_within_one_filesystem)
+    fake = _FakeFinishing()
+    credentials = SigningCredentials(certificate=tmp_path / "c.pem", private_key=tmp_path / "k.pem")
+
+    finish(folder, _FakeVoice(), credentials, mastering=fake, tagging=fake, signing=fake)
+
+    assert (folder / "episode.mp3").read_bytes() == b"mastered+tagged+signed"

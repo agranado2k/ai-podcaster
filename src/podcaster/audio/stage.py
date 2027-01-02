@@ -56,11 +56,12 @@ def finish(
 ) -> AudioRecord:
     """Voice the folder's script, master it, tag it and sign it into `episode.mp3`, then write
     `audio.json`. The voice's own audio is the signature's parent ingredient, so a manifest the
-    voice signed is kept; it is not left in the folder."""
+    voice signed is kept; it is not left in the folder. The work is staged in a hidden directory
+    inside the folder, so the finished episode is renamed into place on the same filesystem."""
     script = read_script(folder)
     tags = EpisodeTags(title=f"Episode {script.day.isoformat()}", day=script.day, show=SHOW)
     episode = folder / EPISODE_FILE
-    with tempfile.TemporaryDirectory() as work:
+    with tempfile.TemporaryDirectory(dir=folder, prefix=".audio-") as work:
         voiced = Path(work) / "voice.wav"
         voiced.write_bytes(voice.speak(script.spoken_text()))
         staged = Path(work) / EPISODE_FILE

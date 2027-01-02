@@ -72,11 +72,11 @@ def issue_stories(issue_html: str) -> list[IssueStory]:
     """The issue's stories in order: the links TLDR tags as its own, tracking removed."""
     parser = _LinkParser()
     parser.feed(issue_html)
-    stories: list[IssueStory] = []
-    for href, text in parser.links:
-        if _TLDR_STORY_TAG in parse_qsl(urlsplit(href).query):
-            stories.append(IssueStory(headline=" ".join(text.split()), url=_untracked(href)))
-    return stories
+    return [
+        IssueStory(headline=" ".join(text.split()), url=_untracked(href))
+        for href, text in parser.links
+        if _TLDR_STORY_TAG in parse_qsl(urlsplit(href).query)
+    ]
 
 
 def article_text(page_html: str) -> str:

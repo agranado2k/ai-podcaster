@@ -531,3 +531,45 @@ def test_the_voices_audio_is_read_as_wav_by_name_never_by_ffmpegs_guess() -> Non
 
     assert (render[render.index("-i") - 2 : render.index("-i")],
             measure[measure.index("-i") - 2 : measure.index("-i")]) == (["-f", "wav"], ["-f", "wav"])
+
+
+class _FailingSigning(_FakeFinishing):
+    def sign(self, mp3: Path, credentials: Any, *, parent: Path | None = None) -> None:
+        from podcaster.audio import SigningError
+
+        raise SigningError("c2patool exited 1: no signing today")
+
+
+def test_a_signing_failure_in_finish_leaves_the_folder_as_it_was(tmp_path: Path) -> None:
+    from podcaster.audio import SigningError
+
+    with pytest.raises(SigningError):
+        _finish_through_fakes(tmp_path, fake=_FailingSigning())
+
+    assert sorted(p.name for p in (tmp_path / "2026-12-31").iterdir()) == ["script.json"]
+
+
+def test_duration_reads_an_mp3s_length_in_seconds(tmp_path: Path) -> None:
+    import subprocess
+
+    from podcaster.audio.finishing import duration
+
+    mp3 = tmp_path / "tone.mp3"
+    subprocess.run(
+        ["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "sine=frequency=220:duration=8",
+         "-ac", "1", "-c:a", "libmp3lame", "-b:a", "128k", str(mp3)],
+        check=True,
+    )
+
+    assert abs(duration(mp3) - 8.0) <= 0.1
+
+
+def test_a_gemini_reply_naming_no_rate_is_answered_as_wav_at_24000() -> None:
+    pcm = struct.pack("<4h", 0, 1000, -1000, 0)
+
+    wav = GeminiVoice(
+        api_key="not-a-real-key", transport=_FakeGemini(pcm, mime="audio/L16;codec=pcm")
+    ).speak("Hello.")
+
+    assert struct.unpack("<I", wav[24:28])[0] == 24000
+

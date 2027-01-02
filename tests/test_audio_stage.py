@@ -43,8 +43,13 @@ def test_the_reader_takes_editorials_script_with_its_day_and_a_source_on_every_s
 
     script = read_script(folder)
 
-    assert (script.day, script.spoken_text().split(" ")[0], len(script.sentences)) == (
-        date(2026, 12, 31), "This", 3,
+    assert (script.day, [(s.text, s.source) for s in script.sentences]) == (
+        date(2026, 12, 31),
+        [
+            (NOTICE, ISSUE_URL),
+            ("Welcome to the show for the thirty-first of December 2026.", ISSUE_URL),
+            ("An open-weights model arrived today.", STORY_URL),
+        ],
     )
 
 
@@ -65,13 +70,15 @@ def test_a_script_with_a_misspelt_field_is_refused(tmp_path: Path) -> None:
         read_script(folder)
 
 
-def test_the_tone_voice_is_chosen_by_name_and_an_unknown_voice_is_refused(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
+def test_the_tone_voice_is_chosen_by_name(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("PODCASTER_VOICE", "tone")
+
     assert voice_from_environment().name == "tone"
 
+
+def test_an_unknown_voice_is_refused(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("PODCASTER_VOICE", "robot")
+
     with pytest.raises(VoiceError, match="robot"):
         voice_from_environment()
 
@@ -129,6 +136,33 @@ def test_a_gemini_reply_without_audio_is_refused() -> None:
 
     with pytest.raises(VoiceError, match="no audio"):
         GeminiVoice(api_key="not-a-real-key", transport=no_audio).speak("Hello.")
+
+
+def test_the_default_transport_posts_the_body_with_its_headers_and_answers_the_reply(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    import io
+    import urllib.request
+
+    from podcaster.audio import voice
+
+    sent: list[tuple[urllib.request.Request, float]] = []
+
+    def fake_urlopen(request: urllib.request.Request, timeout: float) -> io.BytesIO:
+        sent.append((request, timeout))
+        return io.BytesIO(b"the reply")
+
+    monkeypatch.setattr(urllib.request, "urlopen", fake_urlopen)
+
+    reply = voice._https_post(  # pyright: ignore[reportPrivateUsage]
+        "https://example.invalid/tts", {"content-type": "application/json"}, b"{}"
+    )
+
+    request, timeout = sent[0]
+    assert (
+        reply, request.get_method(), request.full_url, request.data,
+        request.get_header("Content-type"), timeout,
+    ) == (b"the reply", "POST", "https://example.invalid/tts", b"{}", "application/json", 300)
 
 
 # A quiet voice with sharp bursts — speech's shape: far below −16 LUFS, yet peaking near full
